@@ -44,6 +44,9 @@ The site was last served at `http://127.0.0.1:3000`.
 - Responsive review at 1440, 1024, 768, 390 and 320 px.
 - Reduced-motion review completed.
 - Dev server may be stopped between sessions; restart with `npm run dev`.
+- Live preview: https://hossamalafandi.github.io/Todecore-Studio-Website/ — public GitHub
+  Pages deployment from the public repo `hossamalafandi/Todecore-Studio-Website`.
+  Every push to `main` deploys via `.github/workflows/deploy.yml`.
 
 ## User preferences from the build conversation
 

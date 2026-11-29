@@ -26,6 +26,21 @@ npm run lint       # ESLint
 npm run typecheck  # tsc project build
 ```
 
+## Deploy
+
+The live site is on GitHub Pages:
+
+**https://hossamalafandi.github.io/Todecore-Studio-Website/**
+
+Repo: `hossamalafandi/Todecore-Studio-Website` (public).
+
+Deployment is automatic: pushing to `main` runs `.github/workflows/deploy.yml`, which
+builds with `npm run build:pages` (Vite base `/Todecore-Studio-Website/`) and publishes
+the `dist` folder. There is no separate `gh-pages` branch to maintain.
+
+Because the site is served from a repo subpath, the base path in `build:pages` must match
+the repository name. Local `npm run dev` and `npm run build` stay at `/`.
+
 No environment variables are required. An internet connection is required because all
 photography and the Experience walkthrough are hosted remotely.
 
