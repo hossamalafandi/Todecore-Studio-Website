@@ -1,0 +1,51 @@
+:root {
+  color-scheme: dark;
+
+  /* Palette */
+  --ink: #080807;
+  --charcoal: #11110f;
+  --surface: #181714;
+  --white: #f2f0eb;
+  --sand: #c7bead;
+  --muted: #918c82;
+  --line: rgba(242, 240, 235, 0.16);
+  --line-strong: rgba(242, 240, 235, 0.28);
+  --signal: #b4552d;
+  --glass: rgba(17, 17, 15, 0.58);
+  --glass-border: rgba(242, 240, 235, 0.14);
+
+  /* Type */
+  --font-sans: "Lexend Variable", "Lexend", system-ui, sans-serif;
+
+  --fs-display: clamp(3rem, 12vw, 12rem);
+  --fs-h2: clamp(2.8rem, 7vw, 8.2rem);
+  --fs-h3: clamp(2rem, 4.4vw, 4.6rem);
+  --fs-h4: clamp(1.35rem, 2vw, 2rem);
+  --fs-lead: clamp(1.08rem, 1.4vw, 1.35rem);
+  --fs-body: 1rem;
+  --fs-small: 0.82rem;
+  --fs-meta: 0.7rem;
+
+  /* Space */
+  --gutter: clamp(1.25rem, 5vw, 6rem);
+  --section-space: clamp(6.5rem, 13vw, 13rem);
+  --space-1: 0.5rem;
+  --space-2: 0.75rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.25rem;
+  --space-6: 3.5rem;
+  --space-7: 5rem;
+  --space-8: 7rem;
+
+  /* Layout */
+  --max-width: 1760px;
+  --header-height: 84px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 220ms;
+  --dur-mid: 480ms;
+  --dur-slow: 900ms;
+}

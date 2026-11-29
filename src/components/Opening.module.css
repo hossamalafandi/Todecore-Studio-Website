@@ -1,0 +1,19 @@
+.opening {
+  position: relative;
+  display: grid;
+  grid-template-areas: "stage";
+  min-height: 100svh;
+  background: var(--ink);
+  isolation: isolate;
+}
+
+.opening > * {
+  grid-area: stage;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opening {
+    display: flex;
+    flex-direction: column;
+  }
+}

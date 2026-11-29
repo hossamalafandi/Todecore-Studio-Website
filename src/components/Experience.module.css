@@ -1,0 +1,334 @@
+.section {
+  position: relative;
+  padding-top: var(--section-space);
+  padding-bottom: var(--section-space);
+  background: var(--charcoal);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-inline: var(--gutter);
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.range {
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 35fr) minmax(0, 57fr);
+  gap: clamp(3rem, 8vw, 9rem);
+  align-items: center;
+  padding: clamp(3rem, 6vw, 6rem) var(--gutter) 0;
+}
+
+.copy {
+  max-width: 36ch;
+}
+
+.kicker {
+  color: var(--sand);
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.title {
+  margin-top: clamp(1.25rem, 2.5vw, 2rem);
+  margin-bottom: 1.5rem;
+  color: var(--white);
+  font-size: clamp(2.3rem, 4.3vw, 4.7rem);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 0.94;
+  text-wrap: balance;
+}
+
+.description {
+  color: var(--sand);
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.65;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin-top: 1.75rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.6rem;
+  font-weight: 400;
+  letter-spacing: 0.09em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.tags li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.tags li + li::before {
+  content: "/";
+  color: var(--line-strong);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.watch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.7rem 0.95rem;
+  border: 1px solid var(--line-strong);
+  color: var(--white);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  touch-action: manipulation;
+  transition:
+    background-color var(--dur-mid) var(--ease-out),
+    border-color var(--dur-mid) var(--ease-out),
+    color var(--dur-mid) var(--ease-out);
+}
+
+.watch svg {
+  width: 0.8rem;
+  height: 0.8rem;
+  transition: transform var(--dur-mid) var(--ease-out);
+}
+
+.watch:hover {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--ink);
+}
+
+.watch:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.note {
+  max-width: 30ch;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+.frame {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 0.65rem;
+}
+
+.frameBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.2rem 0.2rem 0.65rem;
+  color: var(--muted);
+  font-size: 0.58rem;
+  font-weight: 400;
+  letter-spacing: 0.09em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--sand);
+}
+
+.liveDot {
+  width: 5px;
+  height: 5px;
+  background: var(--signal);
+  border-radius: 50%;
+}
+
+.player {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--line);
+  background: #000;
+  touch-action: manipulation;
+}
+
+.poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.66) saturate(0.9) contrast(1.03);
+  transition:
+    transform 900ms var(--ease-out),
+    filter 700ms var(--ease-out);
+}
+
+.player:hover .poster {
+  transform: scale(1.025);
+  filter: brightness(0.76) saturate(0.95) contrast(1.02);
+}
+
+.playerScrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, rgba(8, 8, 7, 0.72) 0%, transparent 52%),
+    rgba(8, 8, 7, 0.08);
+}
+
+.play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border: 1px solid rgba(242, 240, 235, 0.65);
+  background: rgba(8, 8, 7, 0.32);
+  color: var(--white);
+  transform: translate(-50%, -50%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    background-color var(--dur-mid) var(--ease-out),
+    border-color var(--dur-mid) var(--ease-out),
+    color var(--dur-mid) var(--ease-out),
+    transform var(--dur-mid) var(--ease-out);
+}
+
+.play svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  margin-left: 2px;
+}
+
+.player:hover .play,
+.player:focus-visible .play {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--ink);
+  transform: translate(-50%, -50%) scale(1.04);
+}
+
+.playLabel {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  color: var(--white);
+  font-size: 0.58rem;
+  font-weight: 400;
+  letter-spacing: 0.09em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.frameCaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.65rem;
+  padding: 0.65rem 0.2rem 0.1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.56rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.frameCaption a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -0.75rem -0.4rem -0.75rem 0;
+  color: var(--sand);
+  touch-action: manipulation;
+}
+
+.frameCaption svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .copy {
+    max-width: 46ch;
+  }
+
+  .title {
+    font-size: clamp(2.6rem, 7vw, 4.2rem);
+  }
+
+  .frame {
+    margin-top: 0.5rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .header {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .range {
+    text-align: left;
+  }
+
+  .grid {
+    padding-top: 2.5rem;
+  }
+
+  .frameBar {
+    font-size: 0.55rem;
+  }
+
+  .play {
+    width: 56px;
+    height: 56px;
+  }
+
+  .frameCaption {
+    font-size: 0.52rem;
+  }
+}

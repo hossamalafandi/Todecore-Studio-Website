@@ -1,0 +1,26 @@
+.logo {
+  display: inline-flex;
+  align-items: flex-start;
+  color: inherit;
+  font-weight: 800;
+  letter-spacing: -0.065em;
+  line-height: 0.9;
+  text-transform: uppercase;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.type {
+  display: block;
+}
+
+.copyright {
+  display: block;
+  margin-left: 0.14em;
+  margin-top: 0.02em;
+  font-size: 0.24em;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1;
+  transform: translateY(0.02em);
+}

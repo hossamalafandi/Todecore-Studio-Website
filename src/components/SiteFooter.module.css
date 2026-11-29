@@ -1,0 +1,64 @@
+.footer {
+  position: relative;
+  overflow: hidden;
+  padding: 1.5rem var(--gutter) 0;
+  background: var(--ink);
+  border-top: 1px solid var(--line);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-bottom: 1.5rem;
+  color: var(--muted);
+  font-size: 0.58rem;
+  font-weight: 400;
+  letter-spacing: 0.09em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.wordmark {
+  height: 0.6em;
+  overflow: hidden;
+  color: var(--white);
+  font-size: clamp(3.2rem, 18vw, 22rem);
+  line-height: 0.72;
+  text-align: center;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.legal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0 1.1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.55rem;
+  font-weight: 400;
+  letter-spacing: 0.09em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+@media (max-width: 700px) {
+  .top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  .legal {
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+  }
+
+  .wordmark {
+    font-size: clamp(3.2rem, 17vw, 9rem);
+  }
+}

@@ -1,0 +1,144 @@
+.intro {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  overflow: hidden;
+  background: var(--ink);
+  isolation: isolate;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.logoStage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem var(--gutter) 6rem;
+}
+
+.logo {
+  color: var(--white);
+  font-size: clamp(2.6rem, 6.4vw, 7rem);
+}
+
+.scrollCue {
+  position: absolute;
+  bottom: max(1.5rem, env(safe-area-inset-bottom));
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--sand);
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.scrollCue svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  animation: introCue 2.4s var(--ease-in-out) infinite;
+}
+
+.quoteLines {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.line {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  opacity: 0;
+  text-align: center;
+  transform: translateY(-50%);
+}
+
+.lineInner {
+  display: block;
+  color: var(--white);
+  font-size: clamp(2.8rem, 8.8vw, 9rem);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+  will-change: transform;
+}
+
+@keyframes introCue {
+  0%,
+  100% {
+    transform: translateY(-2px);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(3px);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 820px) {
+  .lineInner {
+    font-size: clamp(2.2rem, 8.4vw, 4.8rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    min-height: auto;
+    pointer-events: auto;
+  }
+
+  .logoStage {
+    position: relative;
+    min-height: 75svh;
+    padding: 2rem var(--gutter) 0;
+  }
+
+  .scrollCue {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    margin-top: 2.5rem;
+    transform: none;
+  }
+
+  .scrollCue svg {
+    animation: none;
+  }
+
+  .quoteLines {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 3rem var(--gutter) 6rem;
+  }
+
+  .line {
+    position: relative;
+    top: auto;
+    right: auto;
+    left: auto;
+    overflow: visible;
+    opacity: 1;
+    text-align: center;
+    transform: none;
+  }
+}
