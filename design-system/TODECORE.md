@@ -90,14 +90,17 @@ short technical labels, never used as a decorative eyebrow on every section.
 
 ## Section order
 
-1. Hero — identity + architectural proposition
-2. Intro — pre-hero logo, scroll cue and one-line-at-a-time quote sequence; static fallback for reduced motion
-3. Studio — typographic manifesto + interior image reveal
-4. Selected work — pinned horizontal project gallery
-5. Capabilities — architecture + interiors, supported by visualization/technical/site
-6. Approach — pinned process scene, four stages
-7. Experience — TODECORE Experience, secondary capability
-8. Contact + footer — invitation, studio details, final wordmark
+1. Hero — full-screen architectural identity, present from first load
+2. Studio — statement, studio copy, founder Hossam Alafandi, facts and image
+3. Services — architecture + interiors, supported by visualization/technical/site
+4. Selected Projects — pinned horizontal project gallery; each panel opens a case study
+5. Approach — pinned process scene, four stages
+6. Experience — TODECORE Experience, secondary capability
+7. Contact + footer — invitation, studio details, final wordmark
+
+The former logo → quote → hero opening is parked and not part of the current order.
+Project case studies live at `/work/al-rashed`, `/work/marine-research-center` and
+`/work/ab-residence`.
 
 ## Honest content rules
 

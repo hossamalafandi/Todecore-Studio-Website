@@ -1,11 +1,17 @@
 import { useLayoutEffect, useRef } from "react";
+import { site } from "../data/site";
+import { media } from "../data/media";
 import { gsap, prefersReducedMotion } from "../lib/motion";
 import { ResponsiveImage } from "./ResponsiveImage";
-import { media } from "../data/media";
 import styles from "./StudioIntro.module.css";
 
 const studioDetail = media.studioDetail;
+const founder = site.founder;
 
+/**
+ * A full introduction to the studio: position, philosophy, founder and the
+ * facts that frame the practice, followed by one large architectural image.
+ */
 export function StudioIntro() {
   const rootRef = useRef<HTMLElement>(null);
   const statementRef = useRef<HTMLHeadingElement>(null);
@@ -42,14 +48,14 @@ export function StudioIntro() {
         },
       });
 
-      gsap.from("[data-studio-capability]", {
-        y: 14,
+      gsap.from("[data-studio-detail]", {
+        y: 18,
         autoAlpha: 0,
-        duration: 0.7,
-        stagger: 0.08,
+        duration: 0.8,
+        stagger: 0.12,
         ease: "power3.out",
         scrollTrigger: {
-          trigger: "[data-studio-capabilities]",
+          trigger: "[data-studio-details]",
           start: "top 88%",
           once: true,
         },
@@ -60,7 +66,7 @@ export function StudioIntro() {
           imageFrameRef.current,
           { clipPath: "inset(0 12% 0 12%)" },
           {
-            clipPath: "inset(0 0% 0 0%)",
+            clipPath: "inset(0 0% 0 0)",
             ease: "none",
             scrollTrigger: {
               trigger: imageWrapRef.current,
@@ -128,21 +134,30 @@ export function StudioIntro() {
           </div>
         </div>
 
-        <ul className={styles.capabilities} data-studio-capabilities>
-          {[
-            "Architectural design",
-            "Interior design",
-            "3D visualization",
-            "Technical coordination",
-          ].map((capability, index) => (
-            <li key={capability} data-studio-capability>
-              <span className={styles.capabilityIndex}>
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              {capability}
-            </li>
-          ))}
-        </ul>
+        <div className={styles.studioFoot} data-studio-details>
+          <div className={styles.founder} data-studio-detail>
+            <p className={styles.founderLabel}>{founder.role}</p>
+            <p className={styles.founderName}>{founder.name}</p>
+            <p className={styles.founderNote}>
+              TODECORE is led by its founder, {founder.name}.
+            </p>
+          </div>
+
+          <dl className={styles.facts} data-studio-detail>
+            <div>
+              <dt>Based</dt>
+              <dd>{site.location}</dd>
+            </div>
+            <div>
+              <dt>Working</dt>
+              <dd>{site.availability}</dd>
+            </div>
+            <div>
+              <dt>Disciplines</dt>
+              <dd>Architecture / Interiors / Visualization</dd>
+            </div>
+          </dl>
+        </div>
       </div>
 
       <div className={styles.imageBlock} ref={imageWrapRef}>

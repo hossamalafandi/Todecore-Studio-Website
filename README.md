@@ -20,10 +20,11 @@ npm run dev
 Open the printed local URL. Other commands:
 
 ```bash
-npm run build      # type-check + production build
-npm run preview    # preview the production build
-npm run lint       # ESLint
-npm run typecheck  # tsc project build
+npm run build       # type-check + production build
+npm run build:pages # GitHub Pages build (base + 404 fallback)
+npm run preview     # preview the production build
+npm run lint        # ESLint
+npm run typecheck   # tsc project build
 ```
 
 ## Deploy
@@ -35,8 +36,9 @@ The live site is on GitHub Pages:
 Repo: `hossamalafandi/Todecore-Studio-Website` (public).
 
 Deployment is automatic: pushing to `main` runs `.github/workflows/deploy.yml`, which
-builds with `npm run build:pages` (Vite base `/Todecore-Studio-Website/`) and publishes
-the `dist` folder. There is no separate `gh-pages` branch to maintain.
+builds with `npm run build:pages` (Vite base `/Todecore-Studio-Website/`), copies
+`index.html` to `404.html` so deep project URLs boot the router, and publishes `dist`.
+There is no separate `gh-pages` branch to maintain.
 
 Because the site is served from a repo subpath, the base path in `build:pages` must match
 the repository name. Local `npm run dev` and `npm run build` stay at `/`.
@@ -50,6 +52,7 @@ photography and the Experience walkthrough are hosted remotely.
 - Vite 8
 - GSAP 3.15 + ScrollTrigger
 - Lenis 1.3 smooth scrolling
+- React Router 7 (home + project case-study routes)
 - Lexend Variable via Fontsource
 - No Three.js, WebGL, UI kit, or CSS framework
 
@@ -66,11 +69,12 @@ The UI UX Pro Max design-system query was used for its "Scroll-Triggered Storyte
 pattern and anti-pattern checklist. Its suggested Brutalism/Archivo direction was
 deliberately overridden by the brief's Lexend, near-black, architectural art direction.
 
-The first screen is the **Opening**: only the TODECOR© logo and a scroll cue. Scrolling
-then reveals “Real artists”, “in the name” and “of architecture” one at a time, each
-replacing the previous line. When the quote finishes it dissolves in place and the Hero
-is revealed underneath — the page never scrolls down to a separate hero section. The
-fixed site header mounts with that reveal, so navigation arrives with the hero.
+The first screen is the **Hero**: full-screen architectural imagery and the TODECORE
+statement, with the fixed site header present from load. The old logo/quote opening
+(logo → “Real artists” → “in the name” → “of architecture” → hero reveal) is **parked**:
+its code remains in `Opening.tsx`, `Intro.tsx` and `data/quote.ts` but it is not mounted.
+The home now moves Hero → Studio → Services → Selected Projects → Approach → Experience →
+Contact, and each project opens its own `/work/<slug>` case study.
 
 ## Design references studied
 
@@ -86,27 +90,32 @@ These were used as principles, not templates. No reference imagery or copy is re
 
 ```
 src/
-  App.tsx
-  main.tsx
+  App.tsx                 routes, header, scroll manager, footer
+  main.tsx                BrowserRouter + base path
   components/
-    SiteHeader.tsx        fixed glass nav + mobile overlay menu (mounted with hero reveal)
+    SiteHeader.tsx        fixed glass nav + mobile overlay menu (all routes)
     Logo.tsx              typographic TODECOR© wordmark
-    Opening.tsx           pinned quote intro + in-place hero reveal
-    Intro.tsx             quote overlay (logo, scroll cue, three lines)
     Hero.tsx              full-screen slideshow, primary statement
-    StudioIntro.tsx       parked — not mounted (Studio section removed)
-    Projects.tsx          pinned horizontal archive / vertical fallback
+    StudioIntro.tsx       studio introduction, philosophy, founder, image
     Services.tsx          Architecture + Interiors, supporting capabilities
+    Projects.tsx          pinned horizontal project gallery / vertical fallback
+    ProjectPage.tsx       /work/<slug> case study: facts, overview, gallery, next
     Approach.tsx          pinned four-stage process scene / static fallback
     Experience.tsx        TODECORE Experience + walkthrough poster
     Contact.tsx           closing invitation and contact
+    NotFound.tsx          404 page
+    ScrollManager.tsx     route scroll + hash restoration
+    HomePage.tsx          home section order
     SiteFooter.tsx        oversized closing wordmark
     ResponsiveImage.tsx
     Icons.tsx
+    Opening.tsx           PARKED quote intro (not mounted)
+    Intro.tsx             PARKED quote overlay (not mounted)
   data/
     media.ts              all remote image/video URLs
     image.ts              Imgur URL helper
-    site.ts               projects, capabilities, approach, navigation, copy
+    site.ts               projects, galleries, capabilities, approach, navigation
+    quote.ts              PARKED quote lines
   hooks/
     useSmoothScroll.ts
     useActiveSection.ts
@@ -115,7 +124,19 @@ src/
   styles/
     tokens.css            colour/type/space tokens
     global.css            reset, accessibility, shared utilities
+
+scripts/
+  copy-404.mjs            GitHub Pages SPA fallback
 ```
+
+### Routes
+
+- `/` — the home sequence.
+- `/work/al-rashed`, `/work/marine-research-center`, `/work/ab-residence` — project
+  case studies built from the existing project data and archive imagery.
+- `*` — 404.
+- GitHub Pages serves `404.html` (a copy of `index.html`) for deep project URLs; the
+  router then resolves the path.
 
 ## Media hosting
 
@@ -163,10 +184,12 @@ them on the homepage, add them to Imgur/Drive and update `media.ts`.
 - Inspected reduced-motion layouts at desktop.
 - Tested the mobile menu: focus moves to close, tab stays inside the dialog, Escape closes,
   focus returns to the menu button.
+- QA results below are the pre-restructure baseline. The new project routes, navigation
+  and 404 need a fresh Lighthouse/axe and width-matrix pass.
 - `npm run typecheck` — pass.
 - `npm run lint` — pass.
-- `npm run build` — pass. Production bundle: ~398 KB JS / 130 KB gzip, ~48 KB CSS /
-  10 KB gzip, fonts ~88 KB; zero bundled photography files (only the small favicon SVG).
+- `npm run build` — pass. Production bundle: ~445 KB JS / 145 KB gzip, ~55 KB CSS /
+  11 KB gzip, fonts ~88 KB; zero bundled photography files (only the small favicon SVG).
 - Lighthouse (production preview): **Accessibility 100, Best Practices 100, SEO 100**,
   no reported failures. Performance was not benchmarked by this tool.
 - axe-core: **0 violations** on desktop, mobile, and open mobile menu. The only incomplete

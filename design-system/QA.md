@@ -33,11 +33,13 @@ use measured dark scrims (hero, projects, approach, contact). Visual review at 1
   removed from the accessibility tree.
 - Selected-work gallery pins and moves horizontally on desktop; falls back to a vertical
   archive at ≤899px and under reduced motion.
-- The opening Intro appears before the Hero. It shows only the logo and scroll cue,
-  then “Real artists” → “in the name” → “of architecture” one line at a time, centered.
-  Each line leaves before the next appears; the full quote is never visible at once.
-  The site header is mounted only when the Hero approaches. Reduced motion shows the
-  complete static intro.
+- The homepage opens directly on the Hero; the parked logo/quote intro is not mounted.
+  The fixed site header is present from load, transparent over the hero, and fills once
+  the hero scrolls past the bar.
+- Project panels open their `/work/<slug>` case study. Deep links boot through the
+  GitHub Pages `404.html` fallback; “All projects” and header links return to the home
+  sections.
+- The header, project pages and 404 all keep the logo/contact destinations correct.
 - Approach pins and changes stages on desktop; falls back to a static four-stage sequence.
 - Smooth scrolling (Lenis) is disabled under reduced motion.
 - Skip link targets `<main tabIndex="-1">`.
@@ -54,7 +56,7 @@ Fixed during the pass:
 
 - Image-only links/buttons have accessible names; visible label text is included in names.
 - Removed a misleading wordmark `aria-label`; the visible text is now the accessible name.
-- Increased mobile menu heading size constraints to prevent "Capabilities" clipping.
+- Increased mobile menu heading size constraints to prevent long labels clipping.
 - Hid the header contact CTA below 1000px so it cannot collide with the mobile menu.
 - Added global `touch-action: manipulation`.
 - Added `main:focus` handling for the skip link.

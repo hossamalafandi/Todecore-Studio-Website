@@ -50,8 +50,9 @@ were not used because they contain visible Arabic timestamp watermarks.
    wordmark/monogram if one exists.
 9. **Legal.** Privacy policy, cookie/analytics position, and terms if a form or analytics
    is added.
-10. **Project detail content.** The homepage links to Contact rather than nonexistent
-    project pages. Supply project texts, drawing lists and image sets for case-study pages.
+10. **Project detail depth.** Case-study pages exist at `/work/<slug>` using the current
+    project descriptions and archive imagery. Supply additional approved texts, drawing
+    lists and image sets to deepen them.
 
 ## Replacing media
 

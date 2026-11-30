@@ -3,6 +3,7 @@ import {
   useRef,
   type MouseEvent,
 } from "react";
+import { Link } from "react-router-dom";
 import { projects } from "../data/site";
 import { gsap, prefersReducedMotion, scrollToHash } from "../lib/motion";
 import { ArrowRight, ArrowUpRight } from "./Icons";
@@ -117,11 +118,11 @@ export function Projects() {
   };
 
   return (
-    <section id="work" className={styles.section} ref={rootRef}>
+    <section id="projects" className={styles.section} ref={rootRef}>
       <div className={styles.header}>
         <div className={styles.headingRow}>
-          <p className="section-index">01 / Work</p>
-          <p className={styles.range}>Selected work / 2024–2026</p>
+          <p className="section-index">03 / Selected projects</p>
+          <p className={styles.range}>Projects / 2024–2026</p>
         </div>
 
         <div className={styles.headingGrid}>
@@ -130,17 +131,17 @@ export function Projects() {
               <span data-projects-line>Selected</span>
             </span>
             <span className={styles.line}>
-              <span data-projects-line>work.</span>
+              <span data-projects-line>projects.</span>
             </span>
           </h2>
 
           <div className={styles.headerCopy}>
             <p data-projects-copy>
               A working archive of built, academic and independent projects. Credits
-              and scope are noted on each panel.
+              and scope are noted on each project.
             </p>
             <p className={styles.scrollHint} data-projects-copy>
-              <span>Scroll to move through the archive</span>
+              <span>Scroll to move through the projects</span>
               <ArrowRight />
             </p>
           </div>
@@ -187,7 +188,17 @@ export function Projects() {
                   </div>
                 </dl>
                 <p className={styles.description}>{project.description}</p>
+                <span className={styles.panelCta}>
+                  View project
+                  <ArrowUpRight />
+                </span>
               </div>
+
+              <Link
+                to={`/work/${project.id}`}
+                className={styles.panelLink}
+                aria-label={`View the ${project.title} project`}
+              />
             </article>
           ))}
         </div>
@@ -201,7 +212,7 @@ export function Projects() {
       <div className={styles.archiveFooter}>
         <p>Built, academic and independent work in one archive.</p>
         <a href="#contact" className="text-link" onClick={handleIndex}>
-          Request the full index
+          Discuss a project
           <ArrowUpRight />
         </a>
       </div>

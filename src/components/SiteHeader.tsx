@@ -1,11 +1,13 @@
 import {
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type CSSProperties,
   type MouseEvent,
 } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { navigation, site } from "../data/site";
 import { useActiveSection } from "../hooks/useActiveSection";
 import { lockScroll, scrollToHash } from "../lib/motion";
@@ -24,37 +26,56 @@ export function SiteHeader() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
-  const active = useActiveSection(SECTION_IDS);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const onHome = location.pathname === "/";
+  const onProject = location.pathname.startsWith("/work/");
+  const sectionIds = useMemo(
+    () => (onHome ? SECTION_IDS : []),
+    [onHome],
+  );
+  const observedActive = useActiveSection(sectionIds);
+  const active = onHome ? observedActive : onProject ? "projects" : "";
+
+  const resolveHref = (href: string) =>
+    onHome ? href : `${import.meta.env.BASE_URL}${href}`;
+
+  const updateScrolled = useCallback(() => {
+    // The bar stays transparent while the page hero is under it. Once the
+    // hero has scrolled past, the filled state appears over the site content.
+    const top = document.getElementById("top");
+    if (!top) {
+      setScrolled(window.scrollY > 24);
+      return;
+    }
+
+    const barHeight = headerRef.current?.offsetHeight ?? 84;
+    setScrolled(top.getBoundingClientRect().bottom <= barHeight);
+  }, []);
 
   useEffect(() => {
     let frame = 0;
-    const update = () => {
-      frame = 0;
-
-      // Keep the bar transparent for the whole opening/hero scene. The filled
-      // state only starts once the hero has scrolled past the bar and the
-      // site content is underneath it.
-      const opening = document.getElementById("top");
-      if (!opening) {
-        setScrolled(window.scrollY > 24);
-        return;
-      }
-
-      const barHeight = headerRef.current?.offsetHeight ?? 84;
-      setScrolled(opening.getBoundingClientRect().bottom <= barHeight);
-    };
     const onScroll = () => {
       if (frame) return;
-      frame = requestAnimationFrame(update);
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        updateScrolled();
+      });
     };
 
-    update();
+    const initialFrame = requestAnimationFrame(updateScrolled);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(initialFrame);
       if (frame) cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [updateScrolled]);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(updateScrolled);
+    return () => cancelAnimationFrame(frame);
+  }, [location.pathname, updateScrolled]);
 
   useEffect(() => {
     if (!open) return;
@@ -114,9 +135,15 @@ export function SiteHeader() {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       setOpen(false);
-      window.setTimeout(() => scrollToHash(href), open ? 140 : 0);
+
+      if (onHome) {
+        window.setTimeout(() => scrollToHash(href), open ? 140 : 0);
+        return;
+      }
+
+      navigate(`/${href}`);
     },
-    [open],
+    [navigate, onHome, open],
   );
 
   return (
@@ -128,7 +155,7 @@ export function SiteHeader() {
       >
         <div className={styles.bar}>
           <a
-            href="#top"
+            href={resolveHref("#top")}
             className={styles.wordmark}
             onClick={(event) => handleAnchor(event, "#top")}
           >
@@ -143,7 +170,7 @@ export function SiteHeader() {
                 return (
                   <li key={item.href}>
                     <a
-                      href={item.href}
+                      href={resolveHref(item.href)}
                       className={`${styles.navLink} ${isActive ? styles.active : ""}`}
                       aria-current={isActive ? "true" : undefined}
                       onClick={(event) => handleAnchor(event, item.href)}
@@ -158,7 +185,7 @@ export function SiteHeader() {
 
           <div className={styles.actions}>
             <a
-              href="#contact"
+              href={resolveHref("#contact")}
               className={styles.contactLink}
               onClick={(event) => handleAnchor(event, "#contact")}
             >
@@ -213,7 +240,7 @@ export function SiteHeader() {
                   style={{ "--item-index": index } as CSSProperties}
                 >
                   <a
-                    href={item.href}
+                    href={resolveHref(item.href)}
                     onClick={(event) => handleAnchor(event, item.href)}
                   >
                     <span className={styles.mobileIndex}>

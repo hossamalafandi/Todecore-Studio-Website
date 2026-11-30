@@ -58,7 +58,7 @@ export function Experience() {
   return (
     <section id="experience" className={styles.section} ref={rootRef}>
       <div className={styles.header}>
-        <p className="section-index">04 / TODECORE Experience</p>
+        <p className="section-index">05 / TODECORE Experience</p>
         <p className={styles.range}>Interactive architectural presentation</p>
       </div>
 

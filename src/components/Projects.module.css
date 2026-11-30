@@ -99,6 +99,7 @@
 }
 
 .panel {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
@@ -236,6 +237,43 @@
   font-size: 0.9rem;
   font-weight: 300;
   line-height: 1.65;
+}
+
+.panelCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: flex-start;
+  margin-top: 0.35rem;
+  color: var(--sand);
+  font-size: 0.64rem;
+  font-weight: 400;
+  letter-spacing: 0.09em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.panelCta svg {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+.panel:hover .panelCta,
+.panel:focus-within .panelCta {
+  color: var(--white);
+}
+
+.panelLink {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  cursor: pointer;
+}
+
+.panelLink:focus-visible {
+  outline: 1px solid var(--white);
+  outline-offset: -5px;
 }
 
 .progress {

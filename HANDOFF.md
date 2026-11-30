@@ -28,21 +28,25 @@ The site was last served at `http://127.0.0.1:3000`.
 ## Current state
 
 - Working homepage is implemented, not a design document.
-- Homepage sections: Opening (quote intro + in-place Hero reveal) →
-  Selected Work → Capabilities → Approach → TODECORE Experience → Contact → Footer.
-- The Studio section was removed at the user's request, along with the “Technical
-  practice” note inside Capabilities. `StudioIntro.tsx` is parked but not mounted.
-- The first screen is the Opening only: logo + “Scroll to begin”. The fixed site header
-  is not mounted until the hero is revealed, so the intro is genuinely the first thing seen.
-- The quote is the intro of the opening scene. `Opening.tsx` owns the pinned sequence;
-  `Intro.tsx` is the quote overlay and `Hero.tsx` is the hero underneath. After the quote,
-  the intro dissolves and the hero appears in the same viewport — the page does not scroll
-  down to a separate hero section.
-- Production build, typecheck and lint pass.
-- Lighthouse (production preview): Accessibility 100, Best Practices 100, SEO 100.
-- axe-core: 0 violations on desktop, mobile, open mobile menu, and reduced motion.
-- Responsive review at 1440, 1024, 768, 390 and 320 px.
-- Reduced-motion review completed.
+- Homepage order: Hero → Studio → Services → Selected Projects → Approach →
+  TODECORE Experience → Contact → Footer.
+- The old logo/quote opening is **parked**: `Opening.tsx`, `Intro.tsx`,
+  `Opening.module.css`, `Intro.module.css` and `data/quote.ts` remain in the repo but are
+  not mounted. Do not delete them; the user may revive the sequence later.
+- The Hero is the first thing on load. The fixed site header is always mounted and stays
+  transparent over the hero; the black fill appears once the hero has scrolled past it.
+- The Studio section is active again, expanded into an introduction with the existing
+  studio copy, founder (Hossam Alafandi), studio facts and a large image.
+- Selected Projects panels link to `/work/<slug>` case studies. The case studies use the
+  existing project facts, descriptions and archive imagery only.
+- Routes: `/`, `/work/al-rashed`, `/work/marine-research-center`, `/work/ab-residence`,
+  and a 404. GitHub Pages serves `404.html` for deep links.
+- Production build, typecheck and lint pass after the restructure.
+- Previous QA baseline (pre-restructure): Lighthouse Accessibility 100, Best Practices
+  100, SEO 100; axe-core 0 violations; responsive review at 1440, 1024, 768, 390 and
+  320 px. Re-run Lighthouse/axe and the full width matrix for the new project routes.
+- Reduced-motion behaviour is preserved; the old quote intro's reduced-motion layout is
+  parked with it.
 - Dev server may be stopped between sessions; restart with `npm run dev`.
 - Live preview: https://hossamalafandi.github.io/Todecore-Studio-Website/ — public GitHub
   Pages deployment from the public repo `hossamalafandi/Todecore-Studio-Website`.
@@ -62,16 +66,20 @@ These are not all obvious from the code, so preserve them:
   character spacing (−0.065em), with a superscript ©. It must not include the
   “Architecture & design” descriptor. The full studio name remains TODECORE Studio in
   body copy and metadata.
-- **Quote effect:** the studio quote is “Real artists in the name of architecture”.
-  It is the **intro of the opening scene**, not a separate section.
-  First load: only the TODECOR© logo and “Scroll to begin”, with no site header.
-  Scroll: “Real artists” appears alone in the center, leaves upward, then “in the name”,
-  then “of architecture”. Each line replaces the previous one; the full quote is never
-  visible at once. After the quote, the black intro layer dissolves in place and the Hero
-  is revealed underneath in the same viewport; the fixed header mounts with that reveal.
-  The page must not scroll down to a second, separate hero section.
-  Implemented in `Opening.tsx` as a 440% pinned sequence. Reduced motion shows a static
-  intro with the complete quote, then the hero.
+- **Quote effect (parked, do not mount unless asked):** the studio quote is “Real artists
+  in the name of architecture”. The full logo → quote → hero sequence is preserved in
+  `Opening.tsx`, `Intro.tsx` and `data/quote.ts`, but the current homepage starts directly
+  with the hero. The old sequence: logo + “Scroll to begin”, then “Real artists” →
+  “in the name” → “of architecture” one line at a time, centered, each replacing the
+  previous; then the black layer dissolves to reveal the hero. Do not delete this code.
+- **Final homepage order:** Hero → Studio → Services → Selected Projects → Approach →
+  TODECORE Experience → Contact. Navigation: Studio / Services / Projects / Approach /
+  Experience / Contact.
+- **Founder:** the Studio section names Hossam Alafandi as founder. Do not invent a
+  biography, founding year or credentials beyond this.
+- **Project case studies:** `/work/al-rashed`, `/work/marine-research-center`,
+  `/work/ab-residence`. Use only the existing project facts, descriptions and archive
+  imagery; do not invent project narratives or credits.
 - **Header over the hero:** while the opening/hero scene is on screen the fixed header is
   transparent (no bar fill, only its soft top gradient). The black translucent fill appears
   only once the hero's bottom has scrolled past the bar and the site content is underneath.
@@ -118,17 +126,23 @@ Lenis, Fontsource Lexend. No Three.js/WebGL/UI kit/CSS framework.
 ## Important implementation notes
 
 - `src/data/media.ts` is the single media source of truth.
-- `src/data/site.ts` holds project/capability/approach/navigation copy.
-- `src/components/Opening.tsx` owns the opening intro. It renders the quote overlay
-  (`Intro.tsx`) above the hero (`Hero.tsx`) in one pinned grid stage, reveals
-  `Real artists` → `in the name` → `of architecture` one at a time in a centered absolute
-  stack, then dissolves the black intro in place to reveal the hero underneath. Each line
-  leaves before the next appears. The sequence is pinned for 440%.
-- `src/components/Hero.tsx` is the hero layer of that stage. It holds the slideshow only;
-  the opening timeline animates its media clip and text. After the pin it scrolls away
-  normally to the Selected Work section.
-- The site header is conditionally mounted in `App.tsx` when the opening timeline reaches
-  the hero reveal, so navigation arrives with the hero.
+- `src/data/site.ts` holds project/capability/approach/navigation copy, project galleries
+  and the founder name.
+- The old `Opening.tsx` quote intro is parked and not mounted. `Hero.tsx` is now the first
+  section, with its own entrance timeline, parallax and slideshow.
+- `src/components/StudioIntro.tsx` is active again: statement, studio copy, founder
+  (Hossam Alafandi), facts and a large image.
+- `src/components/SiteHeader.tsx` is always mounted. It stays transparent over the page
+  hero and gains the glass fill once the hero has scrolled past the bar. On project pages
+  it links back to `/#section` and lets `ScrollManager` do the hash scroll.
+- `src/components/Projects.tsx` panels are links to `/work/<slug>` case studies.
+- `src/components/ProjectPage.tsx` builds a case-study page from the existing project
+  data and archive gallery; `src/components/NotFound.tsx` handles 404s.
+- `src/components/ScrollManager.tsx` scrolls project pages to the top and honours hash
+  links after route changes.
+- `src/App.tsx` owns the routes; `src/main.tsx` wraps the app in a `BrowserRouter` whose
+  basename follows Vite's `BASE_URL`.
+- `scripts/copy-404.mjs` copies `index.html` to `404.html` for GitHub Pages deep links.
 - `src/components/Logo.tsx` is the TODECOR© wordmark. It is used in the header,
   mobile overlay, and giant footer.
 - The project gallery is a pinned horizontal archive at ≥900px and a vertical stack
@@ -152,8 +166,11 @@ Lenis, Fontsource Lexend. No Three.js/WebGL/UI kit/CSS framework.
 
 ## Known limitations
 
-- Single-page Vite app; no project detail routes, CMS, contact form, analytics.
-- Client-rendered content; add SSG/prerender before a production SEO launch.
+- Client-rendered React app with SPA routes; deep project links rely on the GitHub Pages
+  `404.html` fallback. Add SSG/prerender before a production SEO launch.
+- No CMS, contact form or analytics.
+- Case-study galleries reuse the existing archive imagery; Marine Research Center has
+  only two images and AB Residence has four.
 - The last horizontal project panel has no extra dwell after the pin.
 - Performance was not benchmarked by the Lighthouse tool used; bundle sizes are in
   the README.
@@ -161,6 +178,8 @@ Lenis, Fontsource Lexend. No Three.js/WebGL/UI kit/CSS framework.
 ## Suggested new-session prompt
 
 > Read `README.md`, `design-system/TODECORE.md`, `design-system/ASSETS.md`,
-> `design-system/QA.md`, and `HANDOFF.md`. Inspect the current TODECORE homepage.
-> Continue from the existing implementation without rebuilding from scratch. Preserve
-> the remote-media policy, the TODECOR© text logo, and the pre-hero intro quote sequence.
+> `design-system/QA.md`, `design-system/STRUCTURE.md`, and `HANDOFF.md`. Inspect the
+> current TODECORE site. Continue from the existing implementation without rebuilding
+> from scratch. Preserve the remote-media policy, the TODECOR© text logo, the current
+> Hero → Studio → Services → Projects → Approach → Experience → Contact order, and the
+> parked quote-intro code in `Opening.tsx` / `Intro.tsx`.

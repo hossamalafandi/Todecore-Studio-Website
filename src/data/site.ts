@@ -21,6 +21,7 @@ export type Project = {
   context: string;
   description: string;
   image: RemoteImage;
+  gallery: RemoteImage[];
 };
 
 export type Capability = {
@@ -46,6 +47,10 @@ export const site = {
   location: "Hama, Syria",
   timezone: "UTC+3",
   availability: "Working internationally",
+  founder: {
+    name: "Hossam Alafandi",
+    role: "Founder",
+  },
 };
 
 export const heroSlides: HeroSlide[] = [
@@ -82,6 +87,13 @@ export const projects: Project[] = [
     description:
       "A residential complex of villas and apartments, developed as a repeated urban block. The exterior architecture and interior collaboration were carried from design through completion.",
     image: media.projectAlRashed,
+    gallery: [
+      media.studioDetail,
+      media.heroAlRashed,
+      media.approachScene,
+      media.contactScene,
+      media.servicesArchitecture,
+    ],
   },
   {
     id: "marine-research-center",
@@ -95,6 +107,7 @@ export const projects: Project[] = [
     description:
       "A study in extending the life of an existing marine research building: preserving the old structure and integrating it with a new architectural mass for research, exhibitions and public programs.",
     image: media.projectMarine,
+    gallery: [media.heroMarine],
   },
   {
     id: "ab-residence",
@@ -108,6 +121,7 @@ export const projects: Project[] = [
     description:
       "A 150 m² apartment organized around warm materials, controlled light and practical storage. The interior was developed as a single material and spatial language across living, kitchen and private rooms.",
     image: media.projectAB,
+    gallery: [media.heroInterior, media.servicesInteriors, media.experiencePoster],
   },
 ];
 
@@ -193,7 +207,7 @@ export const approachStages: ApproachStage[] = [
 ];
 
 export const experience = {
-  eyebrow: "04 / TODECORE Experience",
+  eyebrow: "05 / TODECORE Experience",
   title: "Walk the building before it exists.",
   description:
     "TODECORE Experience is a real-time architectural presentation environment developed in Unreal Engine. Walk the space, test materials and finishes, and review dimensions with your team before construction begins.",
@@ -202,8 +216,9 @@ export const experience = {
 };
 
 export const navigation = [
-  { label: "Work", href: "#work" },
-  { label: "Capabilities", href: "#capabilities" },
+  { label: "Studio", href: "#studio" },
+  { label: "Services", href: "#services" },
+  { label: "Projects", href: "#projects" },
   { label: "Approach", href: "#approach" },
   { label: "Experience", href: "#experience" },
   { label: "Contact", href: "#contact" },

@@ -80,7 +80,7 @@ export function Contact() {
 
       <div className={styles.content}>
         <div className={styles.topline}>
-          <p className="section-index">05 / Contact</p>
+          <p className="section-index">06 / Contact</p>
           <p className={styles.location}>
             {site.location} <span aria-hidden="true">/</span> {site.timezone}
           </p>

@@ -112,7 +112,7 @@ export function Approach() {
     <section id="approach" className={styles.section} ref={rootRef}>
       <div className={styles.header}>
         <div className={styles.headingRow}>
-          <p className="section-index">03 / Approach</p>
+          <p className="section-index">04 / Our Approach</p>
           <p className={styles.range}>From first question to final detail</p>
         </div>
 

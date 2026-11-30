@@ -1,5 +1,6 @@
 import {
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type FocusEvent,
@@ -7,7 +8,7 @@ import {
 } from "react";
 import { heroSlides, site } from "../data/site";
 import { useMediaQuery } from "../hooks/useMediaQuery";
-import { scrollToHash } from "../lib/motion";
+import { gsap, scrollToHash } from "../lib/motion";
 import { ArrowDown, Pause, Play } from "./Icons";
 import { ResponsiveImage } from "./ResponsiveImage";
 import styles from "./Hero.module.css";
@@ -18,6 +19,9 @@ export function Hero() {
   const [paused, setPaused] = useState(false);
   const [hovering, setHovering] = useState(false);
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const rootRef = useRef<HTMLElement>(null);
+  const mediaRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
   const transitionTimer = useRef<number | null>(null);
 
   const slide = heroSlides[active];
@@ -53,6 +57,82 @@ export function Hero() {
     };
   }, []);
 
+  useLayoutEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const context = gsap.context(() => {
+      const timeline = gsap.timeline({
+        defaults: { ease: "power3.out" },
+      });
+
+      timeline
+        .from("[data-hero-media]", {
+          clipPath: "inset(8% 9% 10% 9%)",
+          duration: 1.55,
+          ease: "expo.inOut",
+        })
+        .from(
+          "[data-hero-top]",
+          { y: 14, autoAlpha: 0, duration: 0.7 },
+          0.18,
+        )
+        .from(
+          "[data-hero-line-inner]",
+          {
+            yPercent: 112,
+            duration: 1.05,
+            stagger: 0.11,
+            ease: "expo.out",
+          },
+          0.28,
+        )
+        .from(
+          "[data-hero-aside]",
+          { y: 18, autoAlpha: 0, duration: 0.85 },
+          0.7,
+        )
+        .from(
+          "[data-hero-bottom]",
+          { y: 12, autoAlpha: 0, duration: 0.8 },
+          0.82,
+        );
+    }, rootRef);
+
+    return () => context.revert();
+  }, []);
+
+  useLayoutEffect(() => {
+    const mm = gsap.matchMedia();
+
+    mm.add("(min-width: 900px) and (prefers-reduced-motion: no-preference)", () => {
+      const trigger = {
+        trigger: rootRef.current,
+        start: "top top",
+        end: "bottom top",
+        scrub: true,
+      };
+
+      gsap.to(mediaRef.current, {
+        yPercent: 8,
+        scale: 1.03,
+        ease: "none",
+        scrollTrigger: trigger,
+      });
+
+      gsap.to(contentRef.current, {
+        yPercent: -6,
+        opacity: 0.25,
+        ease: "none",
+        scrollTrigger: {
+          ...trigger,
+          end: "70% top",
+        },
+      });
+    });
+
+    return () => mm.revert();
+  }, []);
+
   const selectSlide = (index: number) => {
     if (index === active) return;
     setPrevious(active);
@@ -79,6 +159,8 @@ export function Hero() {
 
   return (
     <section
+      id="top"
+      ref={rootRef}
       className={styles.hero}
       aria-labelledby="hero-title"
       onMouseEnter={() => setHovering(true)}
@@ -86,7 +168,7 @@ export function Hero() {
       onFocusCapture={() => setHovering(true)}
       onBlurCapture={handleBlur}
     >
-      <div className={styles.media} data-hero-media>
+      <div className={styles.media} data-hero-media ref={mediaRef}>
         {heroSlides.map((item, index) => {
           const isActive = active === index;
           const isPrevious = previous === index;
@@ -110,7 +192,7 @@ export function Hero() {
         <div className={styles.scrim} aria-hidden="true" />
       </div>
 
-      <div className={styles.content}>
+      <div className={styles.content} ref={contentRef}>
         <div className={styles.topline} data-hero-top>
           <p className={styles.kicker}>Architecture &amp; design studio</p>
           <p className={styles.location}>
@@ -156,9 +238,9 @@ export function Hero() {
           </div>
 
           <a
-            href="#work"
+            href="#studio"
             className={styles.scrollCue}
-            onClick={(event) => handleScrollCue(event, "#work")}
+            onClick={(event) => handleScrollCue(event, "#studio")}
           >
             <span>Scroll to enter</span>
             <ArrowDown />

@@ -99,10 +99,10 @@ export function Services() {
   }, []);
 
   return (
-    <section id="capabilities" className={styles.section} ref={rootRef}>
+    <section id="services" className={styles.section} ref={rootRef}>
       <div className={styles.header}>
         <div className={styles.headingRow}>
-          <p className="section-index">02 / Capabilities</p>
+          <p className="section-index">02 / Services</p>
           <p className={styles.range}>Architecture &amp; interiors at the core</p>
         </div>
 
@@ -170,7 +170,8 @@ export function Services() {
         <div className={styles.supportHeader}>
           <p className="section-index">Supporting capabilities</p>
           <p className={styles.supportIntro}>
-            The layers that make the core work legible and buildable.
+            3D visualization and technical services that make the core work
+            legible and buildable.
           </p>
         </div>
 
