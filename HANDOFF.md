@@ -42,9 +42,12 @@ The site was last served at `http://127.0.0.1:3000`.
 - Routes: `/`, `/work/al-rashed`, `/work/marine-research-center`, `/work/ab-residence`,
   and a 404. GitHub Pages serves `404.html` for deep links.
 - Production build, typecheck and lint pass after the restructure.
-- Previous QA baseline (pre-restructure): Lighthouse Accessibility 100, Best Practices
-  100, SEO 100; axe-core 0 violations; responsive review at 1440, 1024, 768, 390 and
-  320 px. Re-run Lighthouse/axe and the full width matrix for the new project routes.
+- Live QA after the restructure: Lighthouse Accessibility 100, Best Practices 100,
+  SEO 100 on the home and the Al-Rashed case study. Manually checked the live home,
+  section order, header states, mobile menu, project panel links, next project, “All
+  projects”, and direct project URLs through the GitHub Pages 404 fallback.
+- The older axe/width-matrix baseline predates the new routes; re-run axe and the full
+  responsive matrix before a production launch.
 - Reduced-motion behaviour is preserved; the old quote intro's reduced-motion layout is
   parked with it.
 - Dev server may be stopped between sessions; restart with `npm run dev`.

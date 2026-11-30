@@ -184,8 +184,9 @@ them on the homepage, add them to Imgur/Drive and update `media.ts`.
 - Inspected reduced-motion layouts at desktop.
 - Tested the mobile menu: focus moves to close, tab stays inside the dialog, Escape closes,
   focus returns to the menu button.
-- QA results below are the pre-restructure baseline. The new project routes, navigation
-  and 404 need a fresh Lighthouse/axe and width-matrix pass.
+- Post-restructure Lighthouse (live GitHub Pages): **Accessibility 100, Best Practices
+  100, SEO 100** on the home and the Al-Rashed case study. The older results below are
+  the pre-restructure baseline; axe and the full width matrix still need a repeat.
 - `npm run typecheck` — pass.
 - `npm run lint` — pass.
 - `npm run build` — pass. Production bundle: ~445 KB JS / 145 KB gzip, ~55 KB CSS /
