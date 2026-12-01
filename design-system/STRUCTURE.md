@@ -42,7 +42,7 @@ Deliberately **not** in the launch build:
 | # | Section | Job | Current state | Structural notes |
 | --- | --- | --- | --- | --- |
 | 00 | Hero | Full-screen identity and introduction | built | appears immediately; quote intro parked |
-| 01 | Studio | Who TODECORE is, philosophy, founder | built | statement, copy, founder, facts (facade image removed) |
+| 01 | Studio | Who TODECORE is, philosophy | built | statement, copy, facts (facade image and founder removed) |
 | 02 | Services | Architecture + Interiors, plus support | built | 3D visualization and technical services as support |
 | 03 | Selected Projects | Proof through three projects | built | panels link to case studies |
 | 04 | Our Approach | Listen → Define → Resolve → Deliver | built | pinned scene works; mobile fallback static |
@@ -50,9 +50,9 @@ Deliberately **not** in the launch build:
 | 06 | Contact | Start a conversation | built | placeholder email |
 | — | Footer | Wordmark + legal | built | fine |
 
-The Studio section is active: it carries the studio position, philosophy, founder and
-facts. The former opening quote is parked in `Opening.tsx` / `Intro.tsx` and not mounted.
-The large facade image was removed at the user's request.
+The Studio section is active: it carries the studio position, philosophy and facts. The
+former opening quote is parked in `Opening.tsx` / `Intro.tsx` and not mounted. The large
+facade image and the founder block were removed at the user's request.
 
 ### Remaining structural work
 
@@ -109,10 +109,8 @@ scrolled past the bar. On project pages the same header links back to home secti
 - `location`, `year`, `scope[]`, `context`
 - `description` (used on the home and the case-study overview)
 - `image` (case-study hero) and `gallery[]` (existing archive images)
-- `site.founder` — name and role
 
-There is intentionally no invented `brief`/`response` copy or credits list yet. Add those
-only when the studio supplies approved text and image sets.
+There is intentionally no founder/personal block. Do not add one unless asked.
 
 Site settings to finalize:
 

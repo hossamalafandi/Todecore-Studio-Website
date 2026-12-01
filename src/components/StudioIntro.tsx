@@ -3,11 +3,9 @@ import { site } from "../data/site";
 import { gsap, prefersReducedMotion } from "../lib/motion";
 import styles from "./StudioIntro.module.css";
 
-const founder = site.founder;
-
 /**
- * A full introduction to the studio: position, philosophy, founder and the
- * facts that frame the practice.
+ * A full introduction to the studio: position, philosophy and the facts that
+ * frame the practice.
  */
 export function StudioIntro() {
   const rootRef = useRef<HTMLElement>(null);
@@ -96,14 +94,6 @@ export function StudioIntro() {
         </div>
 
         <div className={styles.studioFoot} data-studio-details>
-          <div className={styles.founder} data-studio-detail>
-            <p className={styles.founderLabel}>{founder.role}</p>
-            <p className={styles.founderName}>{founder.name}</p>
-            <p className={styles.founderNote}>
-              TODECORE is led by its founder, {founder.name}.
-            </p>
-          </div>
-
           <dl className={styles.facts} data-studio-detail>
             <div>
               <dt>Based</dt>

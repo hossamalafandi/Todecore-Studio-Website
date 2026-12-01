@@ -72,41 +72,10 @@
 }
 
 .studioFoot {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
-  gap: clamp(2rem, 6vw, 7rem);
-  align-items: start;
   margin-top: clamp(3rem, 6vw, 5rem);
   margin-inline: var(--gutter);
   padding-top: clamp(1.5rem, 3vw, 2.5rem);
   border-top: 1px solid var(--line);
-}
-
-.founderLabel {
-  margin-bottom: 0.6rem;
-  color: var(--muted);
-  font-size: 0.62rem;
-  font-weight: 400;
-  letter-spacing: 0.1em;
-  line-height: 1.5;
-  text-transform: uppercase;
-}
-
-.founderName {
-  color: var(--white);
-  font-size: clamp(1.6rem, 2.8vw, 2.6rem);
-  font-weight: 500;
-  letter-spacing: -0.045em;
-  line-height: 1;
-}
-
-.founderNote {
-  max-width: 28ch;
-  margin-top: 0.8rem;
-  color: var(--muted);
-  font-size: 0.82rem;
-  font-weight: 300;
-  line-height: 1.6;
 }
 
 .facts {
@@ -145,11 +114,6 @@
 
   .copy {
     max-width: 54ch;
-  }
-
-  .studioFoot {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2.5rem;
   }
 }
 

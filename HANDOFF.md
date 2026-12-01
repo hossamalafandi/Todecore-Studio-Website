@@ -36,8 +36,8 @@ The site was last served at `http://127.0.0.1:3000`.
 - The Hero is the first thing on load. The fixed site header is always mounted and stays
   transparent over the hero; the black fill appears once the hero has scrolled past it.
 - The Studio section is active again, expanded into an introduction with the existing
-  studio copy, founder (Hossam Alafandi) and studio facts. The large facade image was
-  removed at the user's request; do not re-add it.
+  studio copy and studio facts. The large facade image and the founder block were removed
+  at the user's request; do not re-add them.
 - Selected Projects panels link to `/work/<slug>` case studies. The case studies use the
   existing project facts, descriptions and archive imagery only.
 - Routes: `/`, `/work/al-rashed`, `/work/marine-research-center`, `/work/ab-residence`,
@@ -79,8 +79,9 @@ These are not all obvious from the code, so preserve them:
 - **Final homepage order:** Hero → Studio → Services → Selected Projects → Approach →
   TODECORE Experience → Contact. Navigation: Studio / Services / Projects / Approach /
   Experience / Contact.
-- **Founder:** the Studio section names Hossam Alafandi as founder. Do not invent a
-  biography, founding year or credentials beyond this.
+- **No founder block or personal name.** The founder block was added and then removed at
+  the user's request. Do not publish a founder name, portrait or biography unless the user
+  asks for it explicitly.
 - **Project case studies:** `/work/al-rashed`, `/work/marine-research-center`,
   `/work/ab-residence`. Use only the existing project facts, descriptions and archive
   imagery; do not invent project narratives or credits.
@@ -130,13 +131,13 @@ Lenis, Fontsource Lexend. No Three.js/WebGL/UI kit/CSS framework.
 ## Important implementation notes
 
 - `src/data/media.ts` is the single media source of truth.
-- `src/data/site.ts` holds project/capability/approach/navigation copy, project galleries
-  and the founder name.
+- `src/data/site.ts` holds project/capability/approach/navigation copy and project
+  galleries.
 - The old `Opening.tsx` quote intro is parked and not mounted. `Hero.tsx` is now the first
   section, with its own entrance timeline, parallax and slideshow.
-- `src/components/StudioIntro.tsx` is active again: statement, studio copy, founder
-  (Hossam Alafandi) and facts. The large facade image block was removed at the user's
-  request; do not re-add it.
+- `src/components/StudioIntro.tsx` is active again: statement, studio copy and facts.
+  The large facade image and the founder block were removed at the user's request; do
+  not re-add them.
 - `src/components/SiteHeader.tsx` is always mounted. It stays transparent over the page
   hero and gains the glass fill once the hero has scrolled past the bar. On project pages
   it links back to `/#section` and lets `ScrollManager` do the hash scroll.

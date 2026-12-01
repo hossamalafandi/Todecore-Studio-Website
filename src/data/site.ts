@@ -47,10 +47,6 @@ export const site = {
   location: "Hama, Syria",
   timezone: "UTC+3",
   availability: "Working internationally",
-  founder: {
-    name: "Hossam Alafandi",
-    role: "Founder",
-  },
 };
 
 export const heroSlides: HeroSlide[] = [
