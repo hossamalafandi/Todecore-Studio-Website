@@ -1,7 +1,6 @@
 .section {
   position: relative;
   padding-top: var(--section-space);
-  padding-bottom: clamp(4rem, 8vw, 8rem);
   background: var(--charcoal);
 }
 
