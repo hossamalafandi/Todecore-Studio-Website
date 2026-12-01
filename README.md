@@ -96,7 +96,7 @@ src/
     SiteHeader.tsx        fixed glass nav + mobile overlay menu (all routes)
     Logo.tsx              typographic TODECOR© wordmark
     Hero.tsx              full-screen slideshow, primary statement
-    StudioIntro.tsx       studio introduction, philosophy, founder, image
+    StudioIntro.tsx       studio introduction, philosophy, founder, facts
     Services.tsx          Architecture + Interiors, supporting capabilities
     Projects.tsx          pinned horizontal project gallery / vertical fallback
     ProjectPage.tsx       /work/<slug> case study: facts, overview, gallery, next

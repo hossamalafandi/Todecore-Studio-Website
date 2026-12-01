@@ -91,7 +91,7 @@ short technical labels, never used as a decorative eyebrow on every section.
 ## Section order
 
 1. Hero — full-screen architectural identity, present from first load
-2. Studio — statement, studio copy, founder Hossam Alafandi, facts and image
+2. Studio — statement, studio copy, founder Hossam Alafandi, facts
 3. Services — architecture + interiors, supported by visualization/technical/site
 4. Selected Projects — pinned horizontal project gallery; each panel opens a case study
 5. Approach — pinned process scene, four stages

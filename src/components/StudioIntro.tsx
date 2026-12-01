@@ -1,23 +1,17 @@
 import { useLayoutEffect, useRef } from "react";
 import { site } from "../data/site";
-import { media } from "../data/media";
 import { gsap, prefersReducedMotion } from "../lib/motion";
-import { ResponsiveImage } from "./ResponsiveImage";
 import styles from "./StudioIntro.module.css";
 
-const studioDetail = media.studioDetail;
 const founder = site.founder;
 
 /**
  * A full introduction to the studio: position, philosophy, founder and the
- * facts that frame the practice, followed by one large architectural image.
+ * facts that frame the practice.
  */
 export function StudioIntro() {
   const rootRef = useRef<HTMLElement>(null);
   const statementRef = useRef<HTMLHeadingElement>(null);
-  const imageWrapRef = useRef<HTMLDivElement>(null);
-  const imageFrameRef = useRef<HTMLDivElement>(null);
-  const imageRef = useRef<HTMLImageElement>(null);
 
   useLayoutEffect(() => {
     if (prefersReducedMotion()) return;
@@ -60,39 +54,6 @@ export function StudioIntro() {
           once: true,
         },
       });
-
-      if (imageWrapRef.current && imageFrameRef.current && imageRef.current) {
-        gsap.fromTo(
-          imageFrameRef.current,
-          { clipPath: "inset(0 12% 0 12%)" },
-          {
-            clipPath: "inset(0 0% 0 0)",
-            ease: "none",
-            scrollTrigger: {
-              trigger: imageWrapRef.current,
-              start: "top 88%",
-              end: "top 38%",
-              scrub: true,
-            },
-          },
-        );
-
-        gsap.fromTo(
-          imageRef.current,
-          { yPercent: -6, scale: 1.07 },
-          {
-            yPercent: 6,
-            scale: 1.02,
-            ease: "none",
-            scrollTrigger: {
-              trigger: imageWrapRef.current,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: true,
-            },
-          },
-        );
-      }
     }, rootRef);
 
     return () => context.revert();
@@ -157,20 +118,6 @@ export function StudioIntro() {
               <dd>Architecture / Interiors / Visualization</dd>
             </div>
           </dl>
-        </div>
-      </div>
-
-      <div className={styles.imageBlock} ref={imageWrapRef}>
-        <div className={styles.imageFrame} ref={imageFrameRef}>
-          <ResponsiveImage
-            image={studioDetail}
-            className={styles.image}
-            loading="lazy"
-          />
-        </div>
-        <div className={styles.imageMeta}>
-          <span>Al-Rashed / facade detail</span>
-          <span>Riyadh, 2024</span>
         </div>
       </div>
     </section>
