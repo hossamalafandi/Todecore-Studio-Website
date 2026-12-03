@@ -150,26 +150,37 @@ export const primaryCapabilities: Capability[] = [
   },
 ];
 
-// Parked: the "Supporting capabilities" block was removed from the Services
-// section at the user's request. The copy is kept here for later reuse.
+// Used on the standalone Services page. The block itself is not on the home
+// page; the copy is kept here as the single source.
 export const supportCapabilities = [
   {
-    index: "01",
+    index: "03",
     title: "3D Visualization",
     description:
       "Architectural and interior renders developed alongside the design, not after it, used to test light, material and atmosphere before decisions are fixed.",
+    scope: [
+      "Architectural renders",
+      "Interior visuals",
+      "Material and light studies",
+    ],
   },
   {
-    index: "02",
+    index: "04",
     title: "Technical Drawings",
     description:
       "Coordinated architectural drawings, details and documentation prepared to carry a design into construction and align consultants on site.",
+    scope: [
+      "Coordinated drawing sets",
+      "Details and documentation",
+      "Consultant coordination",
+    ],
   },
   {
-    index: "03",
+    index: "05",
     title: "Site & Supervision",
     description:
       "Site-related design and supervision support where the project scope requires it, protecting the intent of the design through execution.",
+    scope: ["Site design support", "Execution review", "Design intent"],
   },
 ] as const;
 
@@ -214,10 +225,8 @@ export const experience = {
 };
 
 export const navigation = [
-  { label: "Studio", href: "#studio" },
-  { label: "Services", href: "#services" },
-  { label: "Projects", href: "#projects" },
-  { label: "Approach", href: "#approach" },
-  { label: "Experience", href: "#experience" },
-  { label: "Contact", href: "#contact" },
+  { label: "Studio", to: "/studio" },
+  { label: "Services", to: "/services" },
+  { label: "Projects", to: "/projects" },
+  { label: "About us", to: "/about" },
 ];

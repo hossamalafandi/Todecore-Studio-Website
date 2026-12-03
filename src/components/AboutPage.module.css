@@ -1,0 +1,205 @@
+.section {
+  padding-top: clamp(4.5rem, 9vw, 9rem);
+  padding-inline: var(--gutter);
+  background: var(--ink);
+}
+
+.section + .section {
+  padding-top: clamp(3.5rem, 7vw, 7rem);
+}
+
+.headingRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-bottom: clamp(1.5rem, 2.5vw, 2.25rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.note {
+  color: var(--muted);
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.stages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(2rem, 6vw, 7rem);
+  padding-top: 0.5rem;
+}
+
+.stages li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 0 1rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.stageIndex {
+  grid-row: 1 / span 2;
+  padding-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.58rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+}
+
+.stageTitle {
+  color: var(--white);
+  font-size: clamp(1.5rem, 2.4vw, 2.2rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.stageText {
+  max-width: 42ch;
+  margin-top: 0.7rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.experienceGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  padding-top: clamp(2rem, 4vw, 3rem);
+}
+
+.media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.image {
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.9) contrast(1.03) brightness(0.92);
+  transition: transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.media:hover .image,
+.media:focus-visible .image {
+  transform: scale(1.03);
+}
+
+.mediaLabel {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  color: var(--white);
+  font-size: 0.58rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.experienceBody {
+  max-width: 46ch;
+}
+
+.experienceTitle {
+  color: var(--white);
+  font-size: clamp(1.9rem, 3.2vw, 3rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+.experienceText {
+  margin-top: 1.1rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.4rem;
+}
+
+.tags li {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--line);
+  color: var(--sand);
+  font-size: 0.58rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.experienceActions {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  margin-top: 1.6rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+
+.request {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--white);
+  font-size: 0.82rem;
+  font-weight: 400;
+}
+
+.request:hover,
+.request:focus-visible {
+  color: var(--sand);
+}
+
+.noteText {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+@media (max-width: 1000px) {
+  .experienceGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .experienceBody {
+    max-width: 54ch;
+  }
+}
+
+@media (max-width: 820px) {
+  .headingRow {
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .note {
+    text-align: left;
+  }
+
+  .stages {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

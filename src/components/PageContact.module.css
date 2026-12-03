@@ -1,0 +1,122 @@
+.contact {
+  padding-top: clamp(5rem, 10vw, 10rem);
+  padding-bottom: clamp(4rem, 8vw, 8rem);
+  padding-inline: var(--gutter);
+  background: var(--charcoal);
+}
+
+.topline {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-bottom: clamp(1.75rem, 3vw, 2.75rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.meta {
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(18ch, 3fr);
+  gap: clamp(2rem, 6vw, 7rem);
+  align-items: end;
+  padding-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+.title {
+  color: var(--white);
+  font-size: clamp(2.7rem, 6.2vw, 7rem);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 0.9;
+}
+
+.line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.line > span {
+  display: block;
+}
+
+.aside {
+  max-width: 34ch;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.copy {
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.65;
+}
+
+.email {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--white);
+  font-size: 1.05rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.email:hover,
+.email:focus-visible {
+  color: var(--sand);
+}
+
+.audiences {
+  margin-top: 1.25rem;
+  color: var(--muted);
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.audiences span {
+  color: var(--line);
+}
+
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .aside {
+    max-width: 54ch;
+  }
+}
+
+@media (max-width: 820px) {
+  .topline {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .meta {
+    text-align: left;
+  }
+
+  .title {
+    font-size: clamp(2.7rem, 10.4vw, 4.6rem);
+  }
+}

@@ -97,8 +97,14 @@ src/
     Logo.tsx              typographic TODECOR© wordmark
     Hero.tsx              full-screen slideshow, primary statement
     StudioIntro.tsx       studio introduction, philosophy
+    StudioPage.tsx        /studio page: practice, disciplines
     Services.tsx          Architecture + Interiors
+    ServicesPage.tsx      /services page: core disciplines + technical services
     Projects.tsx          pinned horizontal project gallery / vertical fallback
+    ProjectsPage.tsx      /projects page: vertical project archive
+    AboutPage.tsx         /about page: method + experience
+    PageMasthead.tsx      shared page opening block
+    PageContact.tsx       shared page closing contact block
     ProjectPage.tsx       /work/<slug> case study: facts, overview, gallery, next
     Approach.tsx          pinned four-stage process scene / static fallback
     Experience.tsx        TODECORE Experience + walkthrough poster
@@ -115,11 +121,12 @@ src/
     media.ts              all remote image/video URLs
     image.ts              Imgur URL helper
     site.ts               projects, galleries, capabilities, approach, navigation
+    pages.ts              copy for the four standalone pages
     quote.ts              PARKED quote lines
   hooks/
     useSmoothScroll.ts
-    useActiveSection.ts
     useMediaQuery.ts
+    usePageTitle.ts
   lib/motion.ts           GSAP, Lenis, scroll helpers
   styles/
     tokens.css            colour/type/space tokens
@@ -132,6 +139,11 @@ scripts/
 ### Routes
 
 - `/` — the home sequence.
+- `/studio` — practice, studio copy and the three disciplines, with a route into services.
+- `/services` — the two core disciplines plus 3D visualization, technical drawings and
+  site & supervision.
+- `/projects` — the complete archive as a vertical index.
+- `/about` — the four-stage method and the TODECORE Experience offer.
 - `/work/al-rashed`, `/work/marine-research-center`, `/work/ab-residence` — project
   case studies built from the existing project data and archive imagery.
 - `*` — 404.

@@ -20,19 +20,26 @@ Recommended launch structure:
 | Route | Purpose | Status |
 | --- | --- | --- |
 | `/` | Home — the six-section narrative | exists |
+| `/studio` | Studio page — practice, copy, three disciplines | exists |
+| `/services` | Services page — core disciplines + technical services | exists |
+| `/projects` | Projects page — the complete archive, vertical index | exists |
+| `/about` | About us — four-stage method + TODECORE Experience | exists |
 | `/work/al-rashed` | Al-Rashed case study | exists |
 | `/work/marine-research-center` | Marine Research Center case study | exists |
 | `/work/ab-residence` | AB Residence case study | exists |
 | `404` | Not found | exists |
+
+Header navigation is page-based: Studio / Services / Projects / About us. It deliberately
+does not use anchor links or scroll-spy; the logo returns home. The home page keeps its
+complete scroll sequence. The pages have their own mastheads, content and closing contact
+block; they do not render the home sections.
 
 Confirmed: the three case-study pages are part of this build; enquiries stay a `mailto:`
 link to the studio's real address (no form/backend).
 
 Deliberately **not** in the launch build:
 
-- `/work` index page. The home archive already contains all three projects. Add a full
-  index only when the archive grows past what the home can show (5+ projects).
-- `/studio`, `/services`, `/approach` pages. They are home sections, not separate pages.
+- `/work` index page. `/projects` already contains the full archive.
 - `/contact` page. Contact is a closing section; a dedicated page only makes sense with a
   real form.
 - Blog/journal, CMS, multi-language, client login, e-commerce, live 3D viewer.
@@ -86,20 +93,20 @@ galleries. The homepage keeps the cinematic set pieces.
 
 ## Navigation and links
 
-Header: Studio / Services / Projects / Approach / Experience / Contact.
+Header: Studio / Services / Projects / About us — each a real page, not an anchor.
 
 | Context | Behaviour |
 | --- | --- |
-| On `/` | in-page anchors (`#studio`, `#services`, …) with active-section state |
-| On a project page | logo → `/`; section links → `/#studio`, `/#services`, … |
-| “Start a project” | → `/#contact` |
+| On `/` | nav → `/studio`, `/services`, `/projects`, `/about`; the logo scrolls to top |
+| On a page | nav highlights the current route; the logo → `/` |
+| “Start a project” | → `#contact` on home, `/#contact` from other pages |
 | Project panel | → `/work/<slug>` |
-| “Discuss a project” | → `#contact` |
-| Back to top | → `/` on project pages, `#top` on home |
+| “Discuss a project” | → `#contact` on home, `/#contact` from `/projects` |
+| “All projects” | → `/projects` |
+| Back to top | → `#top` on home, smooth top elsewhere |
 
-The header is always mounted and transparent over the hero; it fills once the hero has
-scrolled past the bar. On project pages the same header links back to home sections and
-`ScrollManager` performs the hash scroll after the home mounts.
+The header is always mounted and transparent over the home hero; it fills once the hero
+has scrolled past the bar. On other pages it fills as soon as the page scrolls.
 
 ## Content model
 
@@ -121,12 +128,14 @@ Site settings to finalize:
 
 ## Build phases
 
-1. **Confirm scope** — done: case studies yes, contact stays `mailto:`, no work index.
+1. **Confirm scope** — done: case studies yes, contact stays `mailto:`, archive lives on
+   `/projects`.
 2. **Routing + project template** — done: `/work/<slug>`, `404.html` fallback, shared
    template populated from existing facts and imagery.
 3. **Link the archive** — done: panels are links; the false “full index” link is gone;
    labels normalized to Studio / Services / Projects.
-4. **Cross-page header** — done: home anchors vs project-page links, 404, back-to-top.
+4. **Header pages** — done: Studio / Services / Projects / About us are real pages with
+   their own content, not home anchors; 404 and back-to-top still work.
 5. **Home refinement** — remaining: archive ending/dwell, final mobile review.
 6. **Content and SEO** — pending: real email/domain, per-page metadata and OG images,
    prerender for project pages.

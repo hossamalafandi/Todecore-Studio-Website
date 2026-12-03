@@ -3,7 +3,7 @@ import {
   useRef,
   type MouseEvent,
 } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { projects } from "../data/site";
 import { gsap, prefersReducedMotion, scrollToHash } from "../lib/motion";
 import { ArrowRight, ArrowUpRight } from "./Icons";
@@ -16,6 +16,10 @@ export function Projects() {
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLSpanElement>(null);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const onHome = location.pathname === "/";
+  const contactHref = onHome ? "#contact" : `${import.meta.env.BASE_URL}#contact`;
 
   useLayoutEffect(() => {
     if (prefersReducedMotion()) return;
@@ -114,7 +118,13 @@ export function Projects() {
   const handleIndex = (event: MouseEvent<HTMLAnchorElement>) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    scrollToHash("#contact");
+
+    if (document.getElementById("contact")) {
+      scrollToHash("#contact");
+      return;
+    }
+
+    navigate("/#contact");
   };
 
   return (
@@ -211,7 +221,7 @@ export function Projects() {
 
       <div className={styles.archiveFooter}>
         <p>Built, academic and independent work in one archive.</p>
-        <a href="#contact" className="text-link" onClick={handleIndex}>
+        <a href={contactHref} className="text-link" onClick={handleIndex}>
           Discuss a project
           <ArrowUpRight />
         </a>

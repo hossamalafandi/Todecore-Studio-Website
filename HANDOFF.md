@@ -40,13 +40,16 @@ The site was last served at `http://127.0.0.1:3000`.
   facts row were removed at the user's request; do not re-add them.
 - Selected Projects panels link to `/work/<slug>` case studies. The case studies use the
   existing project facts, descriptions and archive imagery only.
-- Routes: `/`, `/work/al-rashed`, `/work/marine-research-center`, `/work/ab-residence`,
-  and a 404. GitHub Pages serves `404.html` for deep links.
+- Routes: `/`, `/studio`, `/services`, `/projects`, `/about`, `/work/al-rashed`,
+  `/work/marine-research-center`, `/work/ab-residence`, and a 404. GitHub Pages serves
+  `404.html` for deep links.
 - Production build, typecheck and lint pass after the restructure.
 - Live QA after the restructure: Lighthouse Accessibility 100, Best Practices 100,
   SEO 100 on the home and the Al-Rashed case study. Manually checked the live home,
   section order, header states, mobile menu, project panel links, next project, “All
-  projects”, and direct project URLs through the GitHub Pages 404 fallback.
+  projects”, and direct project URLs through the GitHub Pages 404 fallback. Also checked
+  the four standalone pages, route-based nav active states, page titles, and cross-page
+  contact jumps.
 - The older axe/width-matrix baseline predates the new routes; re-run axe and the full
   responsive matrix before a production launch.
 - Reduced-motion behaviour is preserved; the old quote intro's reduced-motion layout is
@@ -77,8 +80,12 @@ These are not all obvious from the code, so preserve them:
   “in the name” → “of architecture” one line at a time, centered, each replacing the
   previous; then the black layer dissolves to reveal the hero. Do not delete this code.
 - **Final homepage order:** Hero → Studio → Services → Selected Projects → Approach →
-  TODECORE Experience → Contact. Navigation: Studio / Services / Projects / Approach /
-  Experience / Contact.
+  TODECORE Experience → Contact. The home page is unchanged by the header split below.
+- **Header navigation is pages, not anchors.** Header items are Studio / Services /
+  Projects / About us and link to `/studio`, `/services`, `/projects`, `/about` — real
+  pages with their own layouts and content, not copies of the home sections. The user
+  explicitly rejected anchor/scroll-spy navigation. The logo goes home. `Start a project`
+  still scrolls to `#contact` on the home page (or to `/#contact` from elsewhere).
 - **No founder block or personal name.** The founder block was added and then removed at
   the user's request. Do not publish a founder name, portrait or biography unless the user
   asks for it explicitly.
@@ -132,15 +139,18 @@ Lenis, Fontsource Lexend. No Three.js/WebGL/UI kit/CSS framework.
 
 - `src/data/media.ts` is the single media source of truth.
 - `src/data/site.ts` holds project/capability/approach/navigation copy and project
-  galleries.
+  galleries. `src/data/pages.ts` holds the copy for the four standalone pages.
+- `src/components/PageMasthead.tsx` and `PageContact.tsx` are the shared opening and
+  closing blocks for those pages; each page has its own layout
+  (`StudioPage`, `ServicesPage`, `ProjectsPage`, `AboutPage`).
 - The old `Opening.tsx` quote intro is parked and not mounted. `Hero.tsx` is now the first
   section, with its own entrance timeline, parallax and slideshow.
 - `src/components/StudioIntro.tsx` is active again: statement and studio copy. The large
   facade image, the founder block and the Based/Working/Disciplines facts row were removed
   at the user's request; do not re-add them.
-- `src/components/SiteHeader.tsx` is always mounted. It stays transparent over the page
-  hero and gains the glass fill once the hero has scrolled past the bar. On project pages
-  it links back to `/#section` and lets `ScrollManager` do the hash scroll.
+- `src/components/SiteHeader.tsx` is always mounted. It stays transparent over the home
+  hero and gains the glass fill once the hero has scrolled past the bar. On other pages it
+  fills on scroll. Header items are route links; `Start a project` goes to `/#contact`.
 - `src/components/Projects.tsx` panels are links to `/work/<slug>` case studies.
 - `src/components/ProjectPage.tsx` builds a case-study page from the existing project
   data and archive gallery; `src/components/NotFound.tsx` handles 404s.
