@@ -47,7 +47,9 @@ The site was last served at `http://127.0.0.1:3000`.
 - Live QA after the restructure: Lighthouse Accessibility 100, Best Practices 100,
   SEO 100 on the home and the Al-Rashed case study. Manually checked the live home,
   section order, header states, mobile menu, project panel links, next project, “All
-  projects”, and direct project URLs through the GitHub Pages 404 fallback.
+  projects”, and direct project URLs through the GitHub Pages 404 fallback. Also checked
+  the four standalone pages, route-based nav active states, page titles, and cross-page
+  contact jumps.
 - The older axe/width-matrix baseline predates the new routes; re-run axe and the full
   responsive matrix before a production launch.
 - Reduced-motion behaviour is preserved; the old quote intro's reduced-motion layout is

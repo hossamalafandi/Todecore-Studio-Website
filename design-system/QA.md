@@ -3,8 +3,11 @@
 > **Post-restructure (live GitHub Pages):** Lighthouse Accessibility 100, Best
 > Practices 100, SEO 100 on the home and the Al-Rashed case study. Manually checked the
 > mobile menu, hash navigation, project panel links, next project, “All projects”, and
-> direct project URLs through the 404 fallback. The notes below include the older
-> pre-restructure baseline; re-run axe and the full width matrix before launch.
+> direct project URLs through the 404 fallback. Also checked the four standalone pages
+> (`/studio`, `/services`, `/projects`, `/about`), route-based header nav with active
+> states, page titles, and `Start a project` from both home and sub-pages. The notes below
+> include the older pre-restructure baseline; re-run axe and the full width matrix before
+> launch.
 
 ## Environment
 
