@@ -1,11 +1,9 @@
 import { useLayoutEffect, useRef } from "react";
-import { site } from "../data/site";
 import { gsap, prefersReducedMotion } from "../lib/motion";
 import styles from "./StudioIntro.module.css";
 
 /**
- * A full introduction to the studio: position, philosophy and the facts that
- * frame the practice.
+ * A full introduction to the studio: position and philosophy.
  */
 export function StudioIntro() {
   const rootRef = useRef<HTMLElement>(null);
@@ -36,19 +34,6 @@ export function StudioIntro() {
         scrollTrigger: {
           trigger: statementRef.current,
           start: "top 76%",
-          once: true,
-        },
-      });
-
-      gsap.from("[data-studio-detail]", {
-        y: 18,
-        autoAlpha: 0,
-        duration: 0.8,
-        stagger: 0.12,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: "[data-studio-details]",
-          start: "top 88%",
           once: true,
         },
       });
@@ -91,23 +76,6 @@ export function StudioIntro() {
               language, and drawings that can be built.
             </p>
           </div>
-        </div>
-
-        <div className={styles.studioFoot} data-studio-details>
-          <dl className={styles.facts} data-studio-detail>
-            <div>
-              <dt>Based</dt>
-              <dd>{site.location}</dd>
-            </div>
-            <div>
-              <dt>Working</dt>
-              <dd>{site.availability}</dd>
-            </div>
-            <div>
-              <dt>Disciplines</dt>
-              <dd>Architecture / Interiors / Visualization</dd>
-            </div>
-          </dl>
         </div>
       </div>
     </section>

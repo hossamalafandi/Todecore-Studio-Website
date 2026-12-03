@@ -36,8 +36,8 @@ The site was last served at `http://127.0.0.1:3000`.
 - The Hero is the first thing on load. The fixed site header is always mounted and stays
   transparent over the hero; the black fill appears once the hero has scrolled past it.
 - The Studio section is active again, expanded into an introduction with the existing
-  studio copy and studio facts. The large facade image and the founder block were removed
-  at the user's request; do not re-add them.
+  studio copy. The large facade image, the founder block and the Based/Working/Disciplines
+  facts row were removed at the user's request; do not re-add them.
 - Selected Projects panels link to `/work/<slug>` case studies. The case studies use the
   existing project facts, descriptions and archive imagery only.
 - Routes: `/`, `/work/al-rashed`, `/work/marine-research-center`, `/work/ab-residence`,
@@ -135,9 +135,9 @@ Lenis, Fontsource Lexend. No Three.js/WebGL/UI kit/CSS framework.
   galleries.
 - The old `Opening.tsx` quote intro is parked and not mounted. `Hero.tsx` is now the first
   section, with its own entrance timeline, parallax and slideshow.
-- `src/components/StudioIntro.tsx` is active again: statement, studio copy and facts.
-  The large facade image and the founder block were removed at the user's request; do
-  not re-add them.
+- `src/components/StudioIntro.tsx` is active again: statement and studio copy. The large
+  facade image, the founder block and the Based/Working/Disciplines facts row were removed
+  at the user's request; do not re-add them.
 - `src/components/SiteHeader.tsx` is always mounted. It stays transparent over the page
   hero and gains the glass fill once the hero has scrolled past the bar. On project pages
   it links back to `/#section` and lets `ScrollManager` do the hash scroll.

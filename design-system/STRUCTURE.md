@@ -42,7 +42,7 @@ Deliberately **not** in the launch build:
 | # | Section | Job | Current state | Structural notes |
 | --- | --- | --- | --- | --- |
 | 00 | Hero | Full-screen identity and introduction | built | appears immediately; quote intro parked |
-| 01 | Studio | Who TODECORE is, philosophy | built | statement, copy, facts (facade image and founder removed) |
+| 01 | Studio | Who TODECORE is, philosophy | built | statement, copy (facade image, founder and facts row removed) |
 | 02 | Services | Architecture + Interiors, plus support | built | 3D visualization and technical services as support |
 | 03 | Selected Projects | Proof through three projects | built | panels link to case studies |
 | 04 | Our Approach | Listen → Define → Resolve → Deliver | built | pinned scene works; mobile fallback static |
@@ -50,9 +50,9 @@ Deliberately **not** in the launch build:
 | 06 | Contact | Start a conversation | built | placeholder email |
 | — | Footer | Wordmark + legal | built | fine |
 
-The Studio section is active: it carries the studio position, philosophy and facts. The
+The Studio section is active: it carries the studio position and philosophy. The
 former opening quote is parked in `Opening.tsx` / `Intro.tsx` and not mounted. The large
-facade image and the founder block were removed at the user's request.
+facade image, the founder block and the facts row were removed at the user's request.
 
 ### Remaining structural work
 
