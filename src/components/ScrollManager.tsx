@@ -10,13 +10,10 @@ import { ScrollTrigger, scrollToHash, scrollToTop } from "../lib/motion";
 export function ScrollManager() {
   const location = useLocation();
   const previousPath = useRef(location.pathname);
-  const firstRun = useRef(true);
 
   useEffect(() => {
     const cameFromAnotherPage = previousPath.current !== location.pathname;
     previousPath.current = location.pathname;
-    const jumpToHash = firstRun.current || cameFromAnotherPage;
-    firstRun.current = false;
 
     let timer = 0;
     let frame = 0;
@@ -27,9 +24,7 @@ export function ScrollManager() {
         // the smooth scroll can aim at pre-pin positions.
         ScrollTrigger.refresh();
         frame = requestAnimationFrame(() => {
-          // A hash that arrives with a new page should land instantly; a
-          // smooth scroll across the whole home reads as a fly-through.
-          scrollToHash(location.hash, false, jumpToHash);
+          scrollToHash(location.hash, false);
         });
       }, 200);
     } else if (location.pathname !== "/" || cameFromAnotherPage) {

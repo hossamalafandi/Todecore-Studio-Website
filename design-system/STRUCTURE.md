@@ -20,27 +20,19 @@ Recommended launch structure:
 | Route | Purpose | Status |
 | --- | --- | --- |
 | `/` | Home — the six-section narrative | exists |
-| `/studio` | Studio page — position and philosophy | exists |
-| `/services` | Services page — Architecture + Interiors | exists |
-| `/projects` | Projects page — the archive | exists |
-| `/about` | About us — practice, method, experience, contact | exists |
 | `/work/al-rashed` | Al-Rashed case study | exists |
 | `/work/marine-research-center` | Marine Research Center case study | exists |
 | `/work/ab-residence` | AB Residence case study | exists |
 | `404` | Not found | exists |
-
-Header navigation is page-based: Studio / Services / Projects / About us. It deliberately
-does not use anchor links or scroll-spy; the logo returns home. The home page keeps its
-complete scroll sequence.
 
 Confirmed: the three case-study pages are part of this build; enquiries stay a `mailto:`
 link to the studio's real address (no form/backend).
 
 Deliberately **not** in the launch build:
 
-- `/work` index page. `/projects` already contains the full archive.
-- `/contact` page. Contact is a closing section; a dedicated page only makes sense with a
-  real form.
+- `/work` index page. The home archive already contains all three projects. Add a full
+  index only when the archive grows past what the home can show (5+ projects).
+- `/studio`, `/services`, `/approach` pages. They are home sections, not separate pages.
 - `/contact` page. Contact is a closing section; a dedicated page only makes sense with a
   real form.
 - Blog/journal, CMS, multi-language, client login, e-commerce, live 3D viewer.
@@ -94,20 +86,20 @@ galleries. The homepage keeps the cinematic set pieces.
 
 ## Navigation and links
 
-Header: Studio / Services / Projects / About us — each a real page, not an anchor.
+Header: Studio / Services / Projects / Approach / Experience / Contact.
 
 | Context | Behaviour |
 | --- | --- |
-| On `/` | nav → `/studio`, `/services`, `/projects`, `/about`; the logo scrolls to top |
-| On a page | nav highlights the current route; the logo → `/` |
-| “Start a project” | → `#contact` on home, `/#contact` from other pages |
+| On `/` | in-page anchors (`#studio`, `#services`, …) with active-section state |
+| On a project page | logo → `/`; section links → `/#studio`, `/#services`, … |
+| “Start a project” | → `/#contact` |
 | Project panel | → `/work/<slug>` |
-| “Discuss a project” | → `#contact` on home, `/#contact` from `/projects` |
-| “All projects” | → `/projects` |
-| Back to top | → `#top` on home, smooth top elsewhere |
+| “Discuss a project” | → `#contact` |
+| Back to top | → `/` on project pages, `#top` on home |
 
-The header is always mounted and transparent over the home hero; it fills once the hero
-has scrolled past the bar. On other pages it fills as soon as the page scrolls.
+The header is always mounted and transparent over the hero; it fills once the hero has
+scrolled past the bar. On project pages the same header links back to home sections and
+`ScrollManager` performs the hash scroll after the home mounts.
 
 ## Content model
 

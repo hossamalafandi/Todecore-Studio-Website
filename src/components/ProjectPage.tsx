@@ -2,7 +2,6 @@ import { useLayoutEffect, useRef } from "react";
 import { Link, useParams } from "react-router-dom";
 import { projects } from "../data/site";
 import { gsap, prefersReducedMotion } from "../lib/motion";
-import { usePageTitle } from "../hooks/usePageTitle";
 import { ArrowRight } from "./Icons";
 import { ResponsiveImage } from "./ResponsiveImage";
 import { NotFound } from "./NotFound";
@@ -15,10 +14,6 @@ export function ProjectPage() {
   const projectId = project?.id;
   const index = project ? projects.findIndex((item) => item.id === project.id) : -1;
   const next = project ? projects[(index + 1) % projects.length] : null;
-
-  usePageTitle(
-    project ? `${project.title} — TODECORE Studio` : "Page not found — TODECORE Studio",
-  );
 
   useLayoutEffect(() => {
     if (!projectId || prefersReducedMotion()) return;
@@ -110,7 +105,7 @@ export function ProjectPage() {
 
         <div className={styles.heroContent}>
           <div className={styles.heroTop} data-project-fade>
-            <Link to="/projects" className={styles.back}>
+            <Link to="/#projects" className={styles.back}>
               <span aria-hidden="true">←</span> All projects
             </Link>
             <p className={styles.index}>

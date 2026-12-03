@@ -5,11 +5,7 @@ import styles from "./StudioIntro.module.css";
 /**
  * A full introduction to the studio: position and philosophy.
  */
-export function StudioIntro({
-  asPage = false,
-}: {
-  asPage?: boolean;
-} = {}) {
+export function StudioIntro() {
   const rootRef = useRef<HTMLElement>(null);
   const statementRef = useRef<HTMLHeadingElement>(null);
 
@@ -47,11 +43,7 @@ export function StudioIntro({
   }, []);
 
   return (
-    <section
-      id="studio"
-      className={`${styles.section} ${asPage ? styles.page : ""}`}
-      ref={rootRef}
-    >
+    <section id="studio" className={styles.section} ref={rootRef}>
       <div className={styles.top}>
         <div className={styles.headingRow}>
           <p className="section-index">01 / Studio</p>

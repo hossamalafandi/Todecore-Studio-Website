@@ -97,12 +97,8 @@ src/
     Logo.tsx              typographic TODECOR© wordmark
     Hero.tsx              full-screen slideshow, primary statement
     StudioIntro.tsx       studio introduction, philosophy
-    StudioPage.tsx        /studio page
     Services.tsx          Architecture + Interiors
-    ServicesPage.tsx      /services page
     Projects.tsx          pinned horizontal project gallery / vertical fallback
-    ProjectsPage.tsx      /projects page
-    AboutPage.tsx         /about page: practice lead + method + experience + contact
     ProjectPage.tsx       /work/<slug> case study: facts, overview, gallery, next
     Approach.tsx          pinned four-stage process scene / static fallback
     Experience.tsx        TODECORE Experience + walkthrough poster
@@ -122,8 +118,8 @@ src/
     quote.ts              PARKED quote lines
   hooks/
     useSmoothScroll.ts
+    useActiveSection.ts
     useMediaQuery.ts
-    usePageTitle.ts
   lib/motion.ts           GSAP, Lenis, scroll helpers
   styles/
     tokens.css            colour/type/space tokens
@@ -136,10 +132,6 @@ scripts/
 ### Routes
 
 - `/` — the home sequence.
-- `/studio` — the studio introduction as its own page.
-- `/services` — the two core disciplines as their own page.
-- `/projects` — the project archive as its own page.
-- `/about` — about us: practice lead, method, experience and contact.
 - `/work/al-rashed`, `/work/marine-research-center`, `/work/ab-residence` — project
   case studies built from the existing project data and archive imagery.
 - `*` — 404.

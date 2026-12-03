@@ -40,16 +40,13 @@ The site was last served at `http://127.0.0.1:3000`.
   facts row were removed at the user's request; do not re-add them.
 - Selected Projects panels link to `/work/<slug>` case studies. The case studies use the
   existing project facts, descriptions and archive imagery only.
-- Routes: `/`, `/studio`, `/services`, `/projects`, `/about`, `/work/al-rashed`,
-  `/work/marine-research-center`, `/work/ab-residence`, and a 404. GitHub Pages serves
-  `404.html` for deep links.
+- Routes: `/`, `/work/al-rashed`, `/work/marine-research-center`, `/work/ab-residence`,
+  and a 404. GitHub Pages serves `404.html` for deep links.
 - Production build, typecheck and lint pass after the restructure.
 - Live QA after the restructure: Lighthouse Accessibility 100, Best Practices 100,
   SEO 100 on the home and the Al-Rashed case study. Manually checked the live home,
   section order, header states, mobile menu, project panel links, next project, “All
-  projects”, and direct project URLs through the GitHub Pages 404 fallback. Also checked
-  the four standalone pages, route-based nav active states, page titles, and cross-page
-  contact jumps.
+  projects”, and direct project URLs through the GitHub Pages 404 fallback.
 - The older axe/width-matrix baseline predates the new routes; re-run axe and the full
   responsive matrix before a production launch.
 - Reduced-motion behaviour is preserved; the old quote intro's reduced-motion layout is
@@ -80,12 +77,8 @@ These are not all obvious from the code, so preserve them:
   “in the name” → “of architecture” one line at a time, centered, each replacing the
   previous; then the black layer dissolves to reveal the hero. Do not delete this code.
 - **Final homepage order:** Hero → Studio → Services → Selected Projects → Approach →
-  TODECORE Experience → Contact. The home page is unchanged by the header split below.
-- **Header navigation is pages, not anchors.** Header items are Studio / Services /
-  Projects / About us and link to `/studio`, `/services`, `/projects`, `/about` — real
-  pages that render the corresponding section content. The user explicitly rejected
-  anchor/scroll-spy navigation. The logo goes home. `Start a project` still scrolls to
-  `#contact` on the home page (or to `/#contact` from elsewhere).
+  TODECORE Experience → Contact. Navigation: Studio / Services / Projects / Approach /
+  Experience / Contact.
 - **No founder block or personal name.** The founder block was added and then removed at
   the user's request. Do not publish a founder name, portrait or biography unless the user
   asks for it explicitly.

@@ -4,10 +4,6 @@ import { SiteHeader } from "./components/SiteHeader";
 import { ScrollManager } from "./components/ScrollManager";
 import { HomePage } from "./components/HomePage";
 import { ProjectPage } from "./components/ProjectPage";
-import { StudioPage } from "./components/StudioPage";
-import { ServicesPage } from "./components/ServicesPage";
-import { ProjectsPage } from "./components/ProjectsPage";
-import { AboutPage } from "./components/AboutPage";
 import { NotFound } from "./components/NotFound";
 import { SiteFooter } from "./components/SiteFooter";
 import { useSmoothScroll } from "./hooks/useSmoothScroll";
@@ -39,10 +35,6 @@ export default function App() {
       <main id="main" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/studio" element={<StudioPage />} />
-          <Route path="/services" element={<ServicesPage />} />
-          <Route path="/projects" element={<ProjectsPage />} />
-          <Route path="/about" element={<AboutPage />} />
           <Route path="/work/:slug" element={<ProjectPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

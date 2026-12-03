@@ -66,11 +66,7 @@ export function lockScroll(locked: boolean): void {
   document.documentElement.style.overflow = locked ? "hidden" : "";
 }
 
-export function scrollToHash(
-  href: string,
-  updateHistory = true,
-  immediate = false,
-): void {
+export function scrollToHash(href: string, updateHistory = true): void {
   const id = href.replace("#", "");
   const target = document.getElementById(id);
   if (!target) return;
@@ -80,8 +76,7 @@ export function scrollToHash(
       // Sections carry a 108px scroll-margin (header + 24px gap). A +24px
       // offset removes the gap so the section lands at the bar's bottom edge.
       offset: 24,
-      duration: immediate ? 0 : 1.35,
-      immediate,
+      duration: 1.35,
       easing: (t: number) => 1 - Math.pow(1 - t, 4),
     });
   } else {

@@ -6,11 +6,7 @@ import { ArrowUpRight, Play } from "./Icons";
 import { ResponsiveImage } from "./ResponsiveImage";
 import styles from "./Experience.module.css";
 
-export function Experience({
-  index = "05 / TODECORE Experience",
-}: {
-  index?: string;
-} = {}) {
+export function Experience() {
   const rootRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
@@ -62,7 +58,7 @@ export function Experience({
   return (
     <section id="experience" className={styles.section} ref={rootRef}>
       <div className={styles.header}>
-        <p className="section-index">{index}</p>
+        <p className="section-index">05 / TODECORE Experience</p>
         <p className={styles.range}>Interactive architectural presentation</p>
       </div>
 
