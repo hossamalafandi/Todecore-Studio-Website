@@ -1,23 +1,19 @@
 import {
   useCallback,
   useEffect,
-  useMemo,
   useRef,
   useState,
   type CSSProperties,
   type MouseEvent,
 } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { navigation, site } from "../data/site";
-import { useActiveSection } from "../hooks/useActiveSection";
 import { lockScroll, scrollToHash } from "../lib/motion";
 import { ArrowUpRight, Close, Menu } from "./Icons";
 import { Logo } from "./Logo";
 import styles from "./SiteHeader.module.css";
 
-const SECTION_IDS = navigation
-  .map((item) => item.href.replace("#", ""))
-  .filter((id) => id !== "contact");
+const base = import.meta.env.BASE_URL;
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
@@ -30,15 +26,7 @@ export function SiteHeader() {
   const navigate = useNavigate();
   const onHome = location.pathname === "/";
   const onProject = location.pathname.startsWith("/work/");
-  const sectionIds = useMemo(
-    () => (onHome ? SECTION_IDS : []),
-    [onHome],
-  );
-  const observedActive = useActiveSection(sectionIds);
-  const active = onHome ? observedActive : onProject ? "projects" : "";
-
-  const resolveHref = (href: string) =>
-    onHome ? href : `${import.meta.env.BASE_URL}${href}`;
+  const activePath = onProject ? "/projects" : location.pathname;
 
   const updateScrolled = useCallback(() => {
     // The bar stays transparent while the page hero is under it. Once the
@@ -129,21 +117,31 @@ export function SiteHeader() {
     return () => mql.removeEventListener("change", onChange);
   }, [open]);
 
-  const handleAnchor = useCallback(
-    (event: MouseEvent<HTMLAnchorElement>, href: string) => {
-      if (!href.startsWith("#")) return;
+  const handleContact = useCallback(
+    (event: MouseEvent<HTMLAnchorElement>) => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       setOpen(false);
 
-      if (onHome) {
-        window.setTimeout(() => scrollToHash(href), open ? 140 : 0);
+      if (document.getElementById("contact")) {
+        scrollToHash("#contact");
         return;
       }
 
-      navigate(`/${href}`);
+      navigate("/#contact");
     },
-    [navigate, onHome, open],
+    [navigate],
+  );
+
+  const handleWordmark = useCallback(
+    (event: MouseEvent<HTMLAnchorElement>) => {
+      if (!onHome) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      setOpen(false);
+      scrollToHash("#top");
+    },
+    [onHome],
   );
 
   return (
@@ -154,29 +152,23 @@ export function SiteHeader() {
         data-scrolled={scrolled}
       >
         <div className={styles.bar}>
-          <a
-            href={resolveHref("#top")}
-            className={styles.wordmark}
-            onClick={(event) => handleAnchor(event, "#top")}
-          >
+          <Link to="/" className={styles.wordmark} onClick={handleWordmark}>
             <Logo />
-          </a>
+          </Link>
 
           <nav className={styles.desktopNav} aria-label="Primary">
             <ul>
-              {navigation.slice(0, 5).map((item) => {
-                const id = item.href.replace("#", "");
-                const isActive = active === id;
+              {navigation.map((item) => {
+                const isActive = activePath === item.to;
                 return (
-                  <li key={item.href}>
-                    <a
-                      href={resolveHref(item.href)}
+                  <li key={item.to}>
+                    <Link
+                      to={item.to}
                       className={`${styles.navLink} ${isActive ? styles.active : ""}`}
-                      aria-current={isActive ? "true" : undefined}
-                      onClick={(event) => handleAnchor(event, item.href)}
+                      aria-current={isActive ? "page" : undefined}
                     >
                       {item.label}
-                    </a>
+                    </Link>
                   </li>
                 );
               })}
@@ -185,9 +177,9 @@ export function SiteHeader() {
 
           <div className={styles.actions}>
             <a
-              href={resolveHref("#contact")}
+              href={onHome ? "#contact" : `${base}#contact`}
               className={styles.contactLink}
-              onClick={(event) => handleAnchor(event, "#contact")}
+              onClick={handleContact}
             >
               Start a project
               <ArrowUpRight />
@@ -236,18 +228,15 @@ export function SiteHeader() {
             <ul>
               {navigation.map((item, index) => (
                 <li
-                  key={item.href}
+                  key={item.to}
                   style={{ "--item-index": index } as CSSProperties}
                 >
-                  <a
-                    href={resolveHref(item.href)}
-                    onClick={(event) => handleAnchor(event, item.href)}
-                  >
+                  <Link to={item.to} onClick={() => setOpen(false)}>
                     <span className={styles.mobileIndex}>
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span>{item.label}</span>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

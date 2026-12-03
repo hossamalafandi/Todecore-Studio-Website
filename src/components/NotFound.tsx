@@ -1,8 +1,11 @@
 import { Link } from "react-router-dom";
+import { usePageTitle } from "../hooks/usePageTitle";
 import { ArrowUpRight } from "./Icons";
 import styles from "./NotFound.module.css";
 
 export function NotFound() {
+  usePageTitle("Page not found — TODECORE Studio");
+
   return (
     <section id="top" className={styles.page}>
       <div className={styles.topline}>

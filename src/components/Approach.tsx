@@ -5,7 +5,11 @@ import { gsap, prefersReducedMotion } from "../lib/motion";
 import { ResponsiveImage } from "./ResponsiveImage";
 import styles from "./Approach.module.css";
 
-export function Approach() {
+export function Approach({
+  index = "04 / Our Approach",
+}: {
+  index?: string;
+} = {}) {
   const rootRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const sceneRef = useRef<HTMLDivElement>(null);
@@ -112,7 +116,7 @@ export function Approach() {
     <section id="approach" className={styles.section} ref={rootRef}>
       <div className={styles.header}>
         <div className={styles.headingRow}>
-          <p className="section-index">04 / Our Approach</p>
+          <p className="section-index">{index}</p>
           <p className={styles.range}>From first question to final detail</p>
         </div>
 

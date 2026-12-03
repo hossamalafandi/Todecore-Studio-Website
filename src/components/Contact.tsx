@@ -1,12 +1,16 @@
 import { useLayoutEffect, useRef, type MouseEvent } from "react";
 import { site } from "../data/site";
 import { media } from "../data/media";
-import { gsap, prefersReducedMotion, scrollToHash } from "../lib/motion";
+import { gsap, prefersReducedMotion, scrollToHash, scrollToTop } from "../lib/motion";
 import { ArrowUpRight } from "./Icons";
 import { ResponsiveImage } from "./ResponsiveImage";
 import styles from "./Contact.module.css";
 
-export function Contact() {
+export function Contact({
+  index = "06 / Contact",
+}: {
+  index?: string;
+} = {}) {
   const rootRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
@@ -62,7 +66,11 @@ export function Contact() {
   const handleTop = (event: MouseEvent<HTMLAnchorElement>) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    scrollToHash("#top");
+    if (document.getElementById("top")) {
+      scrollToHash("#top");
+      return;
+    }
+    scrollToTop(true);
   };
 
   return (
@@ -80,7 +88,7 @@ export function Contact() {
 
       <div className={styles.content}>
         <div className={styles.topline}>
-          <p className="section-index">06 / Contact</p>
+          <p className="section-index">{index}</p>
           <p className={styles.location}>
             {site.location} <span aria-hidden="true">/</span> {site.timezone}
           </p>

@@ -214,10 +214,8 @@ export const experience = {
 };
 
 export const navigation = [
-  { label: "Studio", href: "#studio" },
-  { label: "Services", href: "#services" },
-  { label: "Projects", href: "#projects" },
-  { label: "Approach", href: "#approach" },
-  { label: "Experience", href: "#experience" },
-  { label: "Contact", href: "#contact" },
+  { label: "Studio", to: "/studio" },
+  { label: "Services", to: "/services" },
+  { label: "Projects", to: "/projects" },
+  { label: "About us", to: "/about" },
 ];
