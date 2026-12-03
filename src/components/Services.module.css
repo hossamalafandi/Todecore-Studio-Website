@@ -195,67 +195,6 @@
   line-height: 1.45;
 }
 
-/* ---- Supporting capabilities ------------------------------------------- */
-
-.support {
-  margin-top: clamp(4rem, 8vw, 8rem);
-  padding-inline: var(--gutter);
-}
-
-.supportHeader {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 2rem;
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.supportIntro {
-  max-width: 32ch;
-  color: var(--muted);
-  font-size: 0.82rem;
-  font-weight: 300;
-  line-height: 1.6;
-}
-
-.supportList {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(1.5rem, 4vw, 3.5rem);
-}
-
-.supportList li {
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
-  padding-top: 1.2rem;
-  border-top: 1px solid var(--line);
-}
-
-.supportIndex {
-  color: var(--muted);
-  font-size: 0.58rem;
-  font-weight: 400;
-  letter-spacing: 0.1em;
-}
-
-.supportList h3 {
-  color: var(--white);
-  font-size: clamp(1.2rem, 1.7vw, 1.6rem);
-  font-weight: 400;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
-}
-
-.supportList p {
-  max-width: 36ch;
-  color: var(--muted);
-  font-size: 0.85rem;
-  font-weight: 300;
-  line-height: 1.65;
-}
-
 @media (max-width: 1100px) {
   .headingGrid {
     grid-template-columns: minmax(0, 1fr) minmax(18ch, 34ch);
@@ -319,19 +258,6 @@
 
   .disciplineTitle {
     font-size: clamp(2.6rem, 9.4vw, 4.2rem);
-  }
-
-  .supportHeader {
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-
-  .supportList {
-    grid-template-columns: 1fr;
-  }
-
-  .supportList li {
-    padding-top: 1rem;
   }
 }
 

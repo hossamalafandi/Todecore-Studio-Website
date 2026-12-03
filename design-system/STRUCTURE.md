@@ -43,7 +43,7 @@ Deliberately **not** in the launch build:
 | --- | --- | --- | --- | --- |
 | 00 | Hero | Full-screen identity and introduction | built | appears immediately; quote intro parked |
 | 01 | Studio | Who TODECORE is, philosophy | built | statement, copy (facade image, founder and facts row removed) |
-| 02 | Services | Architecture + Interiors, plus support | built | 3D visualization and technical services as support |
+| 02 | Services | Architecture + Interiors | built | two disciplines with imagery (supporting capabilities block removed) |
 | 03 | Selected Projects | Proof through three projects | built | panels link to case studies |
 | 04 | Our Approach | Listen → Define → Resolve → Deliver | built | pinned scene works; mobile fallback static |
 | 05 | TODECORE Experience | Secondary, real-time capability | built | keep subordinate to architecture |

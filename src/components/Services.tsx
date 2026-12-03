@@ -1,8 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
-import {
-  primaryCapabilities,
-  supportCapabilities,
-} from "../data/site";
+import { primaryCapabilities } from "../data/site";
 import { gsap, prefersReducedMotion } from "../lib/motion";
 import { ResponsiveImage } from "./ResponsiveImage";
 import styles from "./Services.module.css";
@@ -53,19 +50,6 @@ export function Services() {
         scrollTrigger: {
           trigger: "[data-disciplines]",
           start: "top 78%",
-          once: true,
-        },
-      });
-
-      gsap.from("[data-support-item]", {
-        y: 18,
-        autoAlpha: 0,
-        duration: 0.7,
-        stagger: 0.1,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: "[data-support-list]",
-          start: "top 86%",
           once: true,
         },
       });
@@ -164,26 +148,6 @@ export function Services() {
             </div>
           </article>
         ))}
-      </div>
-
-      <div className={styles.support}>
-        <div className={styles.supportHeader}>
-          <p className="section-index">Supporting capabilities</p>
-          <p className={styles.supportIntro}>
-            3D visualization and technical services that make the core work
-            legible and buildable.
-          </p>
-        </div>
-
-        <ul className={styles.supportList} data-support-list>
-          {supportCapabilities.map((capability) => (
-            <li key={capability.index} data-support-item>
-              <span className={styles.supportIndex}>{capability.index}</span>
-              <h3>{capability.title}</h3>
-              <p>{capability.description}</p>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );

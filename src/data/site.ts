@@ -150,6 +150,8 @@ export const primaryCapabilities: Capability[] = [
   },
 ];
 
+// Parked: the "Supporting capabilities" block was removed from the Services
+// section at the user's request. The copy is kept here for later reuse.
 export const supportCapabilities = [
   {
     index: "01",

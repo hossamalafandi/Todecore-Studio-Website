@@ -97,7 +97,7 @@ src/
     Logo.tsx              typographic TODECOR© wordmark
     Hero.tsx              full-screen slideshow, primary statement
     StudioIntro.tsx       studio introduction, philosophy
-    Services.tsx          Architecture + Interiors, supporting capabilities
+    Services.tsx          Architecture + Interiors
     Projects.tsx          pinned horizontal project gallery / vertical fallback
     ProjectPage.tsx       /work/<slug> case study: facts, overview, gallery, next
     Approach.tsx          pinned four-stage process scene / static fallback
