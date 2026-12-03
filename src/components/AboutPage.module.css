@@ -1,7 +1,6 @@
 .lead {
   position: relative;
   padding-top: var(--section-space);
-  padding-bottom: clamp(3.5rem, 7vw, 7rem);
   padding-inline: var(--gutter);
   background: var(--ink);
 }
