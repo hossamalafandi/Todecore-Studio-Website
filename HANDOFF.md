@@ -163,7 +163,9 @@ Lenis, Fontsource Lexend. No Three.js/WebGL/UI kit/CSS framework.
 - `src/components/ProjectPage.tsx` builds a case-study page from the existing project
   data and archive gallery; `src/components/NotFound.tsx` handles 404s.
 - `src/components/ScrollManager.tsx` scrolls project pages to the top and honours hash
-  links after route changes.
+  links after route changes. Hash targets land with their top 108px below the viewport
+  top (bar height + 24px gap); a first-load hash is re-checked after 1.4s because pins
+  and lazy media can change the page height.
 - `src/App.tsx` owns the routes; `src/main.tsx` wraps the app in a `BrowserRouter` whose
   basename follows Vite's `BASE_URL`.
 - `scripts/copy-404.mjs` copies `index.html` to `404.html` for GitHub Pages deep links.

@@ -1,5 +1,13 @@
 # TODECORE — QA record
 
+> **Composition pass (live GitHub Pages, December 2026):** home nav is Studio / Services
+> / Projects / About us / Contact; Studio goes to `/`, Contact lands `#contact` at 108px.
+> Verified at 1440, 1024, 768, 390 and 320: Studio/Facts and Services/Services spacing,
+> full-bleed project panels with the hover swap and edge-to-edge scrim, the
+> Plan/Design/Visualize/Deliver scene and counter, and the full-bleed Experience poster +
+> inline Drive player (desktop). Lighthouse on the live home: Accessibility 100, Best
+> Practices 100, SEO 100. Axe and the full width matrix still to re-run before launch.
+>
 > **Post-restructure (live GitHub Pages):** Lighthouse Accessibility 100, Best
 > Practices 100, SEO 100 on the home and the Al-Rashed case study. Manually checked the
 > mobile menu, hash navigation, project panel links, next project, “All projects”, and
