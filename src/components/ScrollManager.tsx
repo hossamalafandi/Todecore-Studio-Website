@@ -20,6 +20,7 @@ export function ScrollManager() {
 
     let timer = 0;
     let frame = 0;
+    let settle = 0;
 
     if (location.hash) {
       timer = window.setTimeout(() => {
@@ -30,6 +31,24 @@ export function ScrollManager() {
           // A hash that arrives with a new page should land instantly; a
           // smooth scroll across the whole home reads as a fly-through.
           scrollToHash(location.hash, false, jumpToHash);
+
+          if (jumpToHash) {
+            // Pins and lazy images can change the page height after the first
+            // jump. Re-check once the layout has settled.
+            settle = window.setTimeout(() => {
+              const target = document.querySelector(location.hash);
+              if (!target) return;
+              const bar = document.querySelector("header")?.offsetHeight ?? 84;
+              const delta =
+                target.getBoundingClientRect().top - (bar + 24);
+              if (
+                Math.abs(delta) > 8 &&
+                Math.abs(delta) < window.innerHeight * 1.5
+              ) {
+                scrollToHash(location.hash, false, true);
+              }
+            }, 1400);
+          }
         });
       }, 200);
     } else if (location.pathname !== "/" || cameFromAnotherPage) {
@@ -41,6 +60,7 @@ export function ScrollManager() {
 
     return () => {
       window.clearTimeout(timer);
+      window.clearTimeout(settle);
       cancelAnimationFrame(frame);
     };
   }, [location.pathname, location.hash]);

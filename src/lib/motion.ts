@@ -75,17 +75,24 @@ export function scrollToHash(
   const target = document.getElementById(id);
   if (!target) return;
 
+  // Measure against the document, not as a Lenis element target: on a first
+  // load the browser has already jumped to the hash, and an element target
+  // then compounds that position and clamps to the end of the page.
+  const bar = document.querySelector<HTMLElement>("header");
+  const barHeight = bar?.offsetHeight ?? 84;
+  const top = Math.max(
+    0,
+    target.getBoundingClientRect().top + window.scrollY - barHeight - 24,
+  );
+
   if (lenis) {
-    lenis.scrollTo(target, {
-      // Sections carry a 108px scroll-margin (header + 24px gap). A +24px
-      // offset removes the gap so the section lands at the bar's bottom edge.
-      offset: 24,
+    lenis.scrollTo(top, {
       duration: immediate ? 0 : 1.35,
       immediate,
       easing: (t: number) => 1 - Math.pow(1 - t, 4),
     });
   } else {
-    target.scrollIntoView({ behavior: "auto", block: "start" });
+    window.scrollTo({ top, behavior: "auto" });
   }
 
   if (updateHistory && window.location.hash !== href) {
