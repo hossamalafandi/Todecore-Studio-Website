@@ -126,7 +126,7 @@ export const primaryCapabilities: Capability[] = [
     id: "architecture",
     title: "Architecture",
     description:
-      "Buildings developed from the first spatial idea through planning, envelope, material and technical resolution. The work is grounded in how a site is used, how it meets the street, and how it will age.",
+      "Buildings developed from the first spatial idea through planning, envelope, materials and technical resolution.",
     scope: [
       "Concept and feasibility",
       "Schematic and detailed design",
@@ -186,32 +186,32 @@ export const supportCapabilities = [
 
 export const approachStages: ApproachStage[] = [
   {
-    id: "listen",
+    id: "plan",
     index: "01",
-    title: "Listen",
+    title: "Plan",
     description:
-      "We begin with the site, the brief and the way you actually want to live or work. Constraints are treated as design material, not obstacles to work around.",
+      "Brief, site and budget are turned into a clear programme: areas, constraints and the approval route, tested before design begins.",
   },
   {
-    id: "define",
+    id: "design",
     index: "02",
-    title: "Define",
+    title: "Design",
     description:
-      "A clear spatial idea is established in plan, section and material. The concept is tested until it is strong enough to carry every later decision.",
+      "Concept, spatial layout and material direction developed in plan and section, with the building envelope and interiors resolved together.",
   },
   {
-    id: "resolve",
+    id: "visualize",
     index: "03",
-    title: "Resolve",
+    title: "Visualize",
     description:
-      "Design development moves between drawings, models and visualizations. Architecture, interiors and technical coordination are resolved as one system.",
+      "Renders, walkthroughs and material studies developed alongside the design, used to test light and atmosphere and approve decisions before they are fixed.",
   },
   {
     id: "deliver",
     index: "04",
     title: "Deliver",
     description:
-      "Drawings, specifications and presentation material are coordinated for construction. Where the scope calls for it, we remain involved through site execution.",
+      "Coordinated drawings, details and specifications for construction, with consultant coordination and site review where the scope requires it.",
   },
 ];
 
@@ -219,14 +219,15 @@ export const experience = {
   eyebrow: "05 / TODECORE Experience",
   title: "Walk the building before it exists.",
   description:
-    "TODECORE Experience is a real-time architectural presentation environment developed in Unreal Engine. Walk the space, test materials and finishes, and review dimensions with your team before construction begins.",
+    "A real-time architectural presentation in Unreal Engine: walk the space, test materials and review dimensions before construction begins.",
   tags: ["Real-time", "Unreal Engine", "Interactive"],
-  note: "An additional capability for selected projects.",
+  note: "For selected projects.",
 };
 
 export const navigation = [
-  { label: "Studio", to: "/studio" },
+  { label: "Studio", to: "/" },
   { label: "Services", to: "/services" },
   { label: "Projects", to: "/projects" },
   { label: "About us", to: "/about" },
+  { label: "Contact", to: "/#contact" },
 ];

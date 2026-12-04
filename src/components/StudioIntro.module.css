@@ -12,7 +12,6 @@
   padding-inline: var(--gutter);
   padding-bottom: clamp(2rem, 4vw, 3.5rem);
   border-bottom: 1px solid var(--line);
-  margin-bottom: clamp(3rem, 6vw, 6rem);
 }
 
 .scopeNote {
@@ -28,8 +27,8 @@
   display: grid;
   grid-template-columns: minmax(0, 8.2fr) minmax(18ch, 3fr);
   gap: clamp(2rem, 6vw, 7rem);
-  align-items: end;
-  padding-inline: var(--gutter);
+  align-items: start;
+  padding: clamp(2.5rem, 5vw, 5rem) var(--gutter) 0;
 }
 
 .statement {

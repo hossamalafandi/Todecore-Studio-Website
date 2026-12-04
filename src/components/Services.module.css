@@ -1,7 +1,6 @@
 .section {
   position: relative;
   padding-top: var(--section-space);
-  padding-bottom: var(--section-space);
   background: var(--charcoal);
 }
 
@@ -70,7 +69,6 @@
   flex-direction: column;
   gap: clamp(4.5rem, 9vw, 9rem);
   margin-top: clamp(4rem, 8vw, 8rem);
-  padding-bottom: clamp(4rem, 8vw, 8rem);
 }
 
 .discipline {

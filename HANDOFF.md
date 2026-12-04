@@ -81,11 +81,11 @@ These are not all obvious from the code, so preserve them:
   previous; then the black layer dissolves to reveal the hero. Do not delete this code.
 - **Final homepage order:** Hero → Studio → Services → Selected Projects → Approach →
   TODECORE Experience → Contact. The home page is unchanged by the header split below.
-- **Header navigation is pages, not anchors.** Header items are Studio / Services /
-  Projects / About us and link to `/studio`, `/services`, `/projects`, `/about` — real
-  pages with their own layouts and content, not copies of the home sections. The user
-  explicitly rejected anchor/scroll-spy navigation. The logo goes home. `Start a project`
-  still scrolls to `#contact` on the home page (or to `/#contact` from elsewhere).
+- **Header navigation:** Studio / Services / Projects / About us / Contact. The Studio tab
+  goes to the homepage (`/`), not `/studio`; there is no separate Studio page in the nav.
+  Services, Projects and About us remain real pages (`/services`, `/projects`, `/about`).
+  Contact jumps to `#contact` on the home page (or `/#contact` from elsewhere). The logo
+  goes home. `Start a project` also scrolls to `#contact`.
 - **No founder block or personal name.** The founder block was added and then removed at
   the user's request. Do not publish a founder name, portrait or biography unless the user
   asks for it explicitly.
@@ -151,7 +151,15 @@ Lenis, Fontsource Lexend. No Three.js/WebGL/UI kit/CSS framework.
 - `src/components/SiteHeader.tsx` is always mounted. It stays transparent over the home
   hero and gains the glass fill once the hero has scrolled past the bar. On other pages it
   fills on scroll. Header items are route links; `Start a project` goes to `/#contact`.
-- `src/components/Projects.tsx` panels are links to `/work/<slug>` case studies.
+- `src/components/Projects.tsx` panels are full-width image links to `/work/<slug>` case
+  studies. The title sits on the image and crossfades to the description on hover/focus;
+  touch devices show title, description and the facts line together. Do not put the copy
+  back beside the image.
+- `src/components/Experience.tsx` embeds the Google Drive walkthrough full-bleed (100vw)
+  after a poster with a play control. Widths ≤700px open the walkthrough in Drive because
+  the Drive player does not scale inside a phone-width iframe.
+- `src/components/Approach.tsx` uses Plan / Design / Visualize / Deliver, and the counter
+  updates as the pinned scene advances.
 - `src/components/ProjectPage.tsx` builds a case-study page from the existing project
   data and archive gallery; `src/components/NotFound.tsx` handles 404s.
 - `src/components/ScrollManager.tsx` scrolls project pages to the top and honours hash

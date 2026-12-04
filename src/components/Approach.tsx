@@ -11,6 +11,7 @@ export function Approach() {
   const sceneRef = useRef<HTMLDivElement>(null);
   const mediaRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLSpanElement>(null);
+  const counterRef = useRef<HTMLParagraphElement>(null);
 
   useLayoutEffect(() => {
     if (prefersReducedMotion()) return;
@@ -63,6 +64,14 @@ export function Approach() {
               if (railRef.current) {
                 railRef.current.style.transform = `scaleY(${self.progress})`;
               }
+              if (counterRef.current) {
+                const step =
+                  Math.round(self.progress * (stages.length - 1)) + 1;
+                counterRef.current.textContent = `${String(step).padStart(
+                  2,
+                  "0",
+                )} / ${String(stages.length).padStart(2, "0")}`;
+              }
             },
           },
         });
@@ -113,21 +122,21 @@ export function Approach() {
       <div className={styles.header}>
         <div className={styles.headingRow}>
           <p className="section-index">04 / Our Approach</p>
-          <p className={styles.range}>From first question to final detail</p>
+          <p className={styles.range}>Concept to construction</p>
         </div>
 
         <div className={styles.headingGrid}>
           <h2 className={styles.heading} ref={headingRef}>
             <span className={styles.line}>
-              <span data-approach-line>From first question</span>
+              <span data-approach-line>Plan. Design.</span>
             </span>
             <span className={styles.line}>
-              <span data-approach-line>to final detail.</span>
+              <span data-approach-line>Visualize. Deliver.</span>
             </span>
           </h2>
           <p className={styles.intro} data-approach-copy>
-            A project is a sequence of exact decisions. Our method stays simple:
-            understand deeply, define clearly, resolve fully, deliver precisely.
+            Four stages, one continuous process — from the first site question to the
+            drawings that build it.
           </p>
         </div>
       </div>
@@ -145,7 +154,7 @@ export function Approach() {
         <div className={styles.sceneContent}>
           <div className={styles.sceneTop}>
             <p>Process</p>
-            <p>01 / 04</p>
+            <p ref={counterRef}>01 / 04</p>
           </div>
 
           <div className={styles.stages}>

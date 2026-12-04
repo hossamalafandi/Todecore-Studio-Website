@@ -100,9 +100,8 @@ export function Services() {
             </span>
           </h2>
           <p className={styles.intro} data-services-copy>
-            Architecture and interiors are the center of the studio. Visualization,
-            technical drawings and site coordination are built into that work, not
-            added afterwards.
+            Architecture and interiors, with visualization, technical drawings and
+            site coordination built into the work.
           </p>
         </div>
       </div>
@@ -136,7 +135,6 @@ export function Services() {
                 <span className={styles.disciplineIndex}>
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <span className={styles.disciplineLabel}>{capability.title}</span>
               </div>
               <h3 className={styles.disciplineTitle}>{capability.title}</h3>
               <p className={styles.description}>{capability.description}</p>

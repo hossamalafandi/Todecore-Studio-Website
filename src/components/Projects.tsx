@@ -174,41 +174,36 @@ export function Projects() {
                     className={styles.image}
                     loading="lazy"
                   />
+                  <div className={styles.panelScrim} aria-hidden="true" />
                 </div>
-                <div className={styles.panelScrim} aria-hidden="true" />
                 <span className={styles.panelIndex}>{project.index}</span>
-                <div className={styles.panelTitleBlock}>
-                  <p className={styles.panelSubtitle}>{project.subtitle}</p>
-                  <h3 id={`project-${project.id}`} className={styles.panelTitle}>
-                    {project.title}
-                  </h3>
-                </div>
-              </div>
-
-              <div className={styles.metaPanel}>
-                <p className={styles.context}>{project.context}</p>
-                <div className={styles.metaTop}>
-                  <span>{project.location}</span>
-                  <span>{project.year}</span>
-                </div>
-                <dl className={styles.details}>
-                  <div>
-                    <dt>Scope</dt>
-                    <dd>{project.scope.join(" / ")}</dd>
-                  </div>
-                </dl>
-                <p className={styles.description}>{project.description}</p>
-                <span className={styles.panelCta}>
+                <span className={styles.panelCta} aria-hidden="true">
                   View project
                   <ArrowUpRight />
                 </span>
-              </div>
+                <div className={styles.caption}>
+                  <p className={styles.panelSubtitle}>{project.subtitle}</p>
+                  <div className={styles.titleSwap}>
+                    <h3 id={`project-${project.id}`} className={styles.panelTitle}>
+                      {project.title}
+                    </h3>
+                    <p className={styles.panelDescription}>{project.description}</p>
+                  </div>
+                  <p className={styles.panelMeta}>
+                    <span>{project.context}</span>
+                    <span>
+                      {project.location} / {project.year}
+                    </span>
+                    <span>{project.scope.join(" / ")}</span>
+                  </p>
+                </div>
 
-              <Link
-                to={`/work/${project.id}`}
-                className={styles.panelLink}
-                aria-label={`View the ${project.title} project`}
-              />
+                <Link
+                  to={`/work/${project.id}`}
+                  className={styles.panelLink}
+                  aria-label={`View the ${project.title} project`}
+                />
+              </div>
             </article>
           ))}
         </div>

@@ -100,14 +100,14 @@ src/
     StudioPage.tsx        /studio page: practice, disciplines
     Services.tsx          Architecture + Interiors
     ServicesPage.tsx      /services page: core disciplines + technical services
-    Projects.tsx          pinned horizontal project gallery / vertical fallback
+    Projects.tsx          full-bleed horizontal project gallery / vertical fallback
     ProjectsPage.tsx      /projects page: vertical project archive
     AboutPage.tsx         /about page: method + experience
     PageMasthead.tsx      shared page opening block
     PageContact.tsx       shared page closing contact block
     ProjectPage.tsx       /work/<slug> case study: facts, overview, gallery, next
-    Approach.tsx          pinned four-stage process scene / static fallback
-    Experience.tsx        TODECORE Experience + walkthrough poster
+    Approach.tsx          pinned Plan / Design / Visualize / Deliver scene
+    Experience.tsx        full-bleed TODECORE Experience walkthrough
     Contact.tsx           closing invitation and contact
     NotFound.tsx          404 page
     ScrollManager.tsx     route scroll + hash restoration
@@ -216,8 +216,9 @@ them on the homepage, add them to Imgur/Drive and update `media.ts`.
 
 - **The email address is a placeholder.** `hello@todecore.com` and the canonical/OG domain
   `todecore.com` must be confirmed or replaced. Search for `hello@todecore.com`.
-- The Experience section currently links to a Google Drive walkthrough. Swap the URLs in
-  `src/data/media.ts` for a Vimeo/YouTube embed when the studio has one.
+- The Experience section embeds the Google Drive walkthrough full-bleed on desktop; below
+  700px it opens the walkthrough in Drive because the Drive player does not scale in a
+  phone-width iframe. Swap the URLs in `src/data/media.ts` for Vimeo/YouTube if preferred.
 - The site is a single-page Vite app. There are no project detail pages; "Request the full
   index" goes to Contact. Meta tags and JSON-LD are in `index.html`, but content is rendered
   client-side. For production SEO, add SSG/prerender or migrate the route shell to Next.js.

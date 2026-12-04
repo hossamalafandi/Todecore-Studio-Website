@@ -51,9 +51,9 @@ Deliberately **not** in the launch build:
 | 00 | Hero | Full-screen identity and introduction | built | appears immediately; quote intro parked |
 | 01 | Studio | Who TODECORE is, philosophy | built | statement, copy (facade image, founder and facts row removed) |
 | 02 | Services | Architecture + Interiors | built | two disciplines with imagery (supporting capabilities block removed) |
-| 03 | Selected Projects | Proof through three projects | built | panels link to case studies |
-| 04 | Our Approach | Listen → Define → Resolve → Deliver | built | pinned scene works; mobile fallback static |
-| 05 | TODECORE Experience | Secondary, real-time capability | built | keep subordinate to architecture |
+| 03 | Selected Projects | Proof through three projects | built | full-width image panels link to case studies; title → description on hover |
+| 04 | Our Approach | Plan → Design → Visualize → Deliver | built | pinned scene works; counter follows the stages; mobile fallback static |
+| 05 | TODECORE Experience | Secondary, real-time capability | built | full-bleed video player; keep subordinate to architecture |
 | 06 | Contact | Start a conversation | built | placeholder email |
 | — | Footer | Wordmark + legal | built | fine |
 
@@ -93,11 +93,12 @@ galleries. The homepage keeps the cinematic set pieces.
 
 ## Navigation and links
 
-Header: Studio / Services / Projects / About us — each a real page, not an anchor.
+Header: Studio / Services / Projects / About us / Contact. Studio is the homepage;
+Services, Projects and About us are their own pages; Contact is a home anchor.
 
 | Context | Behaviour |
 | --- | --- |
-| On `/` | nav → `/studio`, `/services`, `/projects`, `/about`; the logo scrolls to top |
+| On `/` | Studio → top of home; Services/Projects/About us → their pages; Contact → `#contact` |
 | On a page | nav highlights the current route; the logo → `/` |
 | “Start a project” | → `#contact` on home, `/#contact` from other pages |
 | Project panel | → `/work/<slug>` |

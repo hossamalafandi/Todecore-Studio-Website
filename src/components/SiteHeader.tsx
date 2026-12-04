@@ -144,6 +144,17 @@ export function SiteHeader() {
     [onHome],
   );
 
+  const handleNav = useCallback(
+    (event: MouseEvent<HTMLAnchorElement>, to: string) => {
+      setOpen(false);
+      if (to !== "/" || !onHome) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      scrollToHash("#top");
+    },
+    [onHome],
+  );
+
   return (
     <>
       <header
@@ -166,6 +177,7 @@ export function SiteHeader() {
                       to={item.to}
                       className={`${styles.navLink} ${isActive ? styles.active : ""}`}
                       aria-current={isActive ? "page" : undefined}
+                      onClick={(event) => handleNav(event, item.to)}
                     >
                       {item.label}
                     </Link>
@@ -231,7 +243,7 @@ export function SiteHeader() {
                   key={item.to}
                   style={{ "--item-index": index } as CSSProperties}
                 >
-                  <Link to={item.to} onClick={() => setOpen(false)}>
+                  <Link to={item.to} onClick={(event) => handleNav(event, item.to)}>
                     <span className={styles.mobileIndex}>
                       {String(index + 1).padStart(2, "0")}
                     </span>

@@ -93,9 +93,10 @@ short technical labels, never used as a decorative eyebrow on every section.
 1. Hero — full-screen architectural identity, present from first load
 2. Studio — statement, studio copy
 3. Services — architecture + interiors
-4. Selected Projects — pinned horizontal project gallery; each panel opens a case study
-5. Approach — pinned process scene, four stages
-6. Experience — TODECORE Experience, secondary capability
+4. Selected Projects — full-bleed horizontal project gallery; copy sits on the image and
+   swaps in on hover; each panel opens a case study
+5. Approach — pinned scene, Plan → Design → Visualize → Deliver
+6. Experience — full-bleed TODECORE Experience walkthrough
 7. Contact + footer — invitation, studio details, final wordmark
 
 The former logo → quote → hero opening is parked and not part of the current order.
