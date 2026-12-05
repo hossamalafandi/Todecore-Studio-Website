@@ -1,28 +1,12 @@
 import { usePageTitle } from "../hooks/usePageTitle";
-import { Hero } from "./Hero";
-import { StudioIntro } from "./StudioIntro";
-import { Services } from "./Services";
-import { Projects } from "./Projects";
-import { Approach } from "./Approach";
-import { Experience } from "./Experience";
-import { Contact } from "./Contact";
+import { ImmersiveHome } from "../home/ImmersiveHome";
 
 /**
- * The homepage in its final order: hero, studio, services, projects,
- * approach, experience, contact.
+ * The homepage is the immersive presentation; all other routes keep their
+ * existing layouts and the shared site header.
  */
 export function HomePage() {
   usePageTitle("TODECORE Studio — Architecture, Interiors & Visualization");
 
-  return (
-    <>
-      <Hero />
-      <StudioIntro />
-      <Services />
-      <Projects />
-      <Approach />
-      <Experience />
-      <Contact />
-    </>
-  );
+  return <ImmersiveHome />;
 }

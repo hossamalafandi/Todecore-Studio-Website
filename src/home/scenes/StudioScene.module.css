@@ -1,0 +1,128 @@
+.studio {
+  position: relative;
+  background: var(--charcoal);
+}
+
+.pin {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  padding: clamp(4.5rem, 9vh, 6.5rem) var(--gutter) clamp(2rem, 5vh, 3.25rem);
+  background: var(--charcoal);
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 8.6fr) minmax(18ch, 3fr);
+  gap: clamp(2rem, 6vw, 7rem);
+  align-items: end;
+}
+
+.statement {
+  color: var(--white);
+  font-size: clamp(3rem, 8.4vw, 9rem);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 0.86;
+  text-wrap: balance;
+}
+
+.line {
+  display: block;
+  padding-bottom: 0.055em;
+}
+
+.lineInner {
+  display: block;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.copy {
+  max-width: 38ch;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.copy p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.65;
+}
+
+.copy p + p {
+  margin-top: 1rem;
+}
+
+.copy p:first-child {
+  color: var(--sand);
+}
+
+@media (max-width: 1000px) {
+  .pin {
+    height: auto;
+    min-height: 90svh;
+    justify-content: flex-start;
+    gap: clamp(3.5rem, 9vh, 5.5rem);
+    padding-top: clamp(6rem, 12vh, 8rem);
+    padding-bottom: clamp(3rem, 7vh, 5rem);
+  }
+
+  .main {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .statement {
+    font-size: clamp(2.8rem, 10.4vw, 5.4rem);
+  }
+
+  .copy {
+    max-width: 54ch;
+  }
+}
+
+@media (max-width: 700px) {
+  .pin {
+    gap: 3rem;
+  }
+
+  .top {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .note {
+    text-align: left;
+  }
+
+  .statement {
+    font-size: clamp(2.6rem, 11.4vw, 4rem);
+  }
+
+  .edge {
+    display: none;
+  }
+}

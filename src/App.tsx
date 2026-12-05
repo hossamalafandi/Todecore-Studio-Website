@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes, useLocation } from "react-router-dom";
 import { SiteHeader } from "./components/SiteHeader";
 import { ScrollManager } from "./components/ScrollManager";
 import { HomePage } from "./components/HomePage";
@@ -15,6 +15,8 @@ import { ScrollTrigger } from "./lib/motion";
 
 export default function App() {
   useSmoothScroll();
+  const { pathname } = useLocation();
+  const onHome = pathname === "/";
 
   useEffect(() => {
     const refresh = () => ScrollTrigger.refresh();
@@ -33,11 +35,10 @@ export default function App() {
         Skip to content
       </a>
 
-      <SiteHeader />
+      {!onHome && <SiteHeader />}
       <ScrollManager />
 
-      <main id="main" tabIndex={-1}>
-        <Routes>
+      <main id="main" tabIndex={-1}>        <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/studio" element={<StudioPage />} />
           <Route path="/services" element={<ServicesPage />} />

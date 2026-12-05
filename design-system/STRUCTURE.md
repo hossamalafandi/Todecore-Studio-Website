@@ -19,7 +19,7 @@ Recommended launch structure:
 
 | Route | Purpose | Status |
 | --- | --- | --- |
-| `/` | Home — the six-section narrative | exists |
+| `/` | Home — the immersive six-chapter presentation | exists |
 | `/studio` | Studio page — practice, copy, three disciplines | exists |
 | `/services` | Services page — core disciplines + technical services | exists |
 | `/projects` | Projects page — the complete archive, vertical index | exists |
@@ -29,10 +29,9 @@ Recommended launch structure:
 | `/work/ab-residence` | AB Residence case study | exists |
 | `404` | Not found | exists |
 
-Header navigation is page-based: Studio / Services / Projects / About us. It deliberately
-does not use anchor links or scroll-spy; the logo returns home. The home page keeps its
-complete scroll sequence. The pages have their own mastheads, content and closing contact
-block; they do not render the home sections.
+Header navigation is page-based: Studio / Services / Projects / About us / Contact. It is
+rendered on non-home routes only; the home has its own fixed chrome and Index. The pages
+keep their mastheads and content and do not render the home scenes.
 
 Confirmed: the three case-study pages are part of this build; enquiries stay a `mailto:`
 link to the studio's real address (no form/backend).
@@ -48,23 +47,23 @@ Deliberately **not** in the launch build:
 
 | # | Section | Job | Current state | Structural notes |
 | --- | --- | --- | --- | --- |
-| 00 | Hero | Full-screen identity and introduction | built | appears immediately; quote intro parked |
-| 01 | Studio | Who TODECORE is, philosophy | built | statement, copy (facade image, founder and facts row removed) |
-| 02 | Services | Architecture + Interiors | built | two disciplines with imagery (supporting capabilities block removed) |
-| 03 | Selected Projects | Proof through three projects | built | full-width image panels link to case studies; title → description on hover |
-| 04 | Our Approach | Plan → Design → Visualize → Deliver | built | pinned scene works; counter follows the stages; mobile fallback static |
-| 05 | TODECORE Experience | Secondary, real-time capability | built | full-bleed video player; keep subordinate to architecture |
-| 06 | Contact | Start a conversation | built | placeholder email |
+| 00 | Hero | Full-screen identity and introduction | built | slideshow, parallax, minimal chrome; quote intro parked |
+| 01 | Studio | Who TODECORE is, philosophy | built | pinned statement scales through into Services |
+| 02 | Services | Architecture + Interiors | built | pinned stage; Interiors wipes over Architecture |
+| 03 | Projects | Proof through three projects | built | draggable 3D ring + DOM caption band; fallback on phones/reduced motion |
+| 04 | Our Approach | Plan → Design → Visualize → Deliver | built | pinned stages; counter follows; static stack on mobile |
+| 05 | TODECORE Experience | Secondary, real-time capability | built | full-bleed poster/player; keep subordinate to architecture |
+| 06 | Contact | Start a conversation | built | full-screen type over a night image; placeholder email |
 | — | Footer | Wordmark + legal | built | fine |
 
-The Studio section is active: it carries the studio position and philosophy. The
-former opening quote is parked in `Opening.tsx` / `Intro.tsx` and not mounted. The large
-facade image, the founder block and the facts row were removed at the user's request.
+The Studio section carries the studio position and philosophy. The former opening quote is
+parked in `Opening.tsx` / `Intro.tsx` and not mounted. The large facade image, the founder
+block and the facts row were removed at the user's request.
 
 ### Remaining structural work
 
-1. **Give the horizontal gallery a proper ending.** The last panel needs a short dwell /
-   end state instead of stopping abruptly (known limitation).
+1. **Approve the immersive home.** It is on the `immersive-home` branch; merge to `main`
+   only after the user signs off, then verify the live GitHub Pages build.
 2. **Replace the placeholder email/domain** before a real launch.
 3. **Add case-study depth** when approved project texts and additional imagery exist;
    the current pages intentionally reuse the home facts and archive imagery.
@@ -93,12 +92,14 @@ galleries. The homepage keeps the cinematic set pieces.
 
 ## Navigation and links
 
-Header: Studio / Services / Projects / About us / Contact. Studio is the homepage;
-Services, Projects and About us are their own pages; Contact is a home anchor.
+Home: no header bar. The fixed chrome carries the wordmark, chapter rail and an Index
+overlay (chapters + the standalone page links + contact). On non-home routes the old
+header is shown: Studio / Services / Projects / About us / Contact. Studio is the
+homepage; Services, Projects and About us are their own pages; Contact is a home anchor.
 
 | Context | Behaviour |
 | --- | --- |
-| On `/` | Studio → top of home; Services/Projects/About us → their pages; Contact → `#contact` |
+| On `/` | chrome rail → chapters; Index → chapters and pages; wordmark → top |
 | On a page | nav highlights the current route; the logo → `/` |
 | “Start a project” | → `#contact` on home, `/#contact` from other pages |
 | Project panel | → `/work/<slug>` |
@@ -106,8 +107,8 @@ Services, Projects and About us are their own pages; Contact is a home anchor.
 | “All projects” | → `/projects` |
 | Back to top | → `#top` on home, smooth top elsewhere |
 
-The header is always mounted and transparent over the home hero; it fills once the hero
-has scrolled past the bar. On other pages it fills as soon as the page scrolls.
+The header appears on non-home routes only and fills as soon as the page scrolls. The home
+has its own chrome, always present.
 
 ## Content model
 

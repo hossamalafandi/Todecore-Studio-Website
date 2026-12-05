@@ -27,37 +27,34 @@ The site was last served at `http://127.0.0.1:3000`.
 
 ## Current state
 
-- Working homepage is implemented, not a design document.
-- Homepage order: Hero → Studio → Services → Selected Projects → Approach →
-  TODECORE Experience → Contact → Footer.
-- The old logo/quote opening is **parked**: `Opening.tsx`, `Intro.tsx`,
-  `Opening.module.css`, `Intro.module.css` and `data/quote.ts` remain in the repo but are
-  not mounted. Do not delete them; the user may revive the sequence later.
-- The Hero is the first thing on load. The fixed site header is always mounted and stays
-  transparent over the hero; the black fill appears once the hero has scrolled past it.
-- The Studio section is active again, expanded into an introduction with the existing
-  studio copy. The large facade image, the founder block and the Based/Working/Disciplines
-  facts row were removed at the user's request; do not re-add them.
-- Selected Projects panels link to `/work/<slug>` case studies. The case studies use the
-  existing project facts, descriptions and archive imagery only.
-- Routes: `/`, `/studio`, `/services`, `/projects`, `/about`, `/work/al-rashed`,
-  `/work/marine-research-center`, `/work/ab-residence`, and a 404. GitHub Pages serves
-  `404.html` for deep links.
-- Production build, typecheck and lint pass after the restructure.
-- Live QA after the restructure: Lighthouse Accessibility 100, Best Practices 100,
-  SEO 100 on the home and the Al-Rashed case study. Manually checked the live home,
-  section order, header states, mobile menu, project panel links, next project, “All
-  projects”, and direct project URLs through the GitHub Pages 404 fallback. Also checked
-  the four standalone pages, route-based nav active states, page titles, and cross-page
-  contact jumps.
-- The older axe/width-matrix baseline predates the new routes; re-run axe and the full
-  responsive matrix before a production launch.
-- Reduced-motion behaviour is preserved; the old quote intro's reduced-motion layout is
-  parked with it.
-- Dev server may be stopped between sessions; restart with `npm run dev`.
-- Live preview: https://hossamalafandi.github.io/Todecore-Studio-Website/ — public GitHub
-  Pages deployment from the public repo `hossamalafandi/Todecore-Studio-Website`.
-  Every push to `main` deploys via `.github/workflows/deploy.yml`.
+- The homepage is now an immersive, art-directed presentation rather than a stack of
+  sections. It lives on the `immersive-home` branch; the live `main` site still serves the
+  previous design until the new home is approved and merged.
+- Home order: Hero → Studio → Services → Projects (3D room) → Approach → Experience →
+  Contact → Footer.
+- The home has **no conventional header**. `src/home/HomeChrome.tsx` renders a fixed
+  wordmark, a numbered chapter rail (01–06), a full-screen `Index` overlay and a thin
+  progress line. The old `SiteHeader` is rendered on every other route only.
+- The home scenes live in `src/home/scenes/`. The old home components (`Hero.tsx`,
+  `StudioIntro.tsx`, `Services.tsx`, `Projects.tsx`, `Approach.tsx`, `Experience.tsx`,
+  `Contact.tsx`) are parked and not mounted; they remain for reference.
+- Projects is a draggable Three.js ring (`src/home/three/ProjectRoom.tsx`), lazy-loaded
+  and used only on desktop with WebGL and no reduced-motion preference. Phones, reduced
+  motion and no-WebGL use `ProjectsFallback` (snap gallery / static grid).
+- The studio statement scales through the viewer into Services; Services pins one stage
+  and wipes the interior scene over the architecture scene; Approach pins four stages;
+  Experience is a full-bleed poster and inline Drive player; Contact closes into the
+  existing oversized footer wordmark.
+- Routes are unchanged: `/`, `/studio`, `/services`, `/projects`, `/about`,
+  `/work/al-rashed`, `/work/marine-research-center`, `/work/ab-residence`, and a 404.
+  Every non-home route keeps the old header and its own layout.
+- Typecheck, lint, the production build and Lighthouse on the preview pass
+  (Accessibility 100, Best Practices 100, SEO 100). Verified at 320/390/768/1024/1440/1760,
+  reduced motion and WebGL-off.
+- Dev server: `npm run dev` (localhost:3000). Production preview: `npm run preview`
+  (localhost:3001 after `npm run build`).
+- Live URL (previous design until merge): https://hossamalafandi.github.io/Todecore-Studio-Website/
+  — public GitHub Pages from `main`; every push to `main` deploys.
 
 ## User preferences from the build conversation
 
@@ -79,25 +76,26 @@ These are not all obvious from the code, so preserve them:
   with the hero. The old sequence: logo + “Scroll to begin”, then “Real artists” →
   “in the name” → “of architecture” one line at a time, centered, each replacing the
   previous; then the black layer dissolves to reveal the hero. Do not delete this code.
-- **Final homepage order:** Hero → Studio → Services → Selected Projects → Approach →
-  TODECORE Experience → Contact. The home page is unchanged by the header split below.
-- **Header navigation:** Studio / Services / Projects / About us / Contact. The Studio tab
-  goes to the homepage (`/`), not `/studio`; there is no separate Studio page in the nav.
-  Services, Projects and About us remain real pages (`/services`, `/projects`, `/about`).
-  Contact jumps to `#contact` on the home page (or `/#contact` from elsewhere). The logo
-  goes home. `Start a project` also scrolls to `#contact`.
+- **Final homepage order:** Hero → Studio → Services → Projects (3D room) →
+  Approach → Experience → Contact → Footer.
+- **Home navigation:** the home has no header bar. The wordmark, chapter rail and Index
+  overlay are the navigation; the Index lists the six chapters and a secondary row for the
+  Services page, Projects archive and About us. The old header (Studio / Services /
+  Projects / About us / Contact) appears only on non-home routes; there, Studio still goes
+  to `/` and Contact jumps to `/#contact`.
 - **No founder block or personal name.** The founder block was added and then removed at
   the user's request. Do not publish a founder name, portrait or biography unless the user
   asks for it explicitly.
 - **Project case studies:** `/work/al-rashed`, `/work/marine-research-center`,
   `/work/ab-residence`. Use only the existing project facts, descriptions and archive
   imagery; do not invent project narratives or credits.
-- **Header over the hero:** while the opening/hero scene is on screen the fixed header is
-  transparent (no bar fill, only its soft top gradient). The black translucent fill appears
-  only once the hero's bottom has scrolled past the bar and the site content is underneath.
-- **Hero topline alignment:** the hero's `ARCHITECTURE & DESIGN STUDIO / location` rule
-  sits exactly at the bottom edge of the fixed header. Do not add extra top padding in
-  `.content`; `padding-top: var(--header-height)` is intentional.
+- **Header on non-home pages:** fixed and transparent over a page hero, filled once the
+  page content scrolls under it. The home's chrome is separate and always present.
+- **Home composition:** full-screen scenes, edge-to-edge imagery, monumental type, one
+  pinned 3D project room. Do not turn the scenes back into boxed sections or cards.
+- **Interaction balance:** scroll directs the chapters; the project ring is the one place
+  the visitor explores freely (drag, arrow keys, dots). Keep 3D there rather than scattering
+  decorative objects through other scenes.
 - **No invented company history, clients, awards, statistics, partnerships, or
   credentials.** Existing archive work is labelled honestly:
   - Al-Rashed — collaboration with DAK
@@ -148,34 +146,37 @@ Lenis, Fontsource Lexend. No Three.js/WebGL/UI kit/CSS framework.
 - `src/components/StudioIntro.tsx` is active again: statement and studio copy. The large
   facade image, the founder block and the Based/Working/Disciplines facts row were removed
   at the user's request; do not re-add them.
-- `src/components/SiteHeader.tsx` is always mounted. It stays transparent over the home
-  hero and gains the glass fill once the hero has scrolled past the bar. On other pages it
-  fills on scroll. Header items are route links; `Start a project` goes to `/#contact`.
-- `src/components/Projects.tsx` panels are full-width image links to `/work/<slug>` case
-  studies. The title sits on the image and crossfades to the description on hover/focus;
-  touch devices show title, description and the facts line together. Do not put the copy
-  back beside the image.
-- `src/components/Experience.tsx` embeds the Google Drive walkthrough full-bleed (100vw)
-  after a poster with a play control. Widths ≤700px open the walkthrough in Drive because
-  the Drive player does not scale inside a phone-width iframe.
-- `src/components/Approach.tsx` uses Plan / Design / Visualize / Deliver, and the counter
-  updates as the pinned scene advances.
+- `src/components/SiteHeader.tsx` is rendered on every route **except** `/`; the home
+  uses `src/home/HomeChrome.tsx` instead. The old header keeps its transparent→glass
+  behaviour on non-home pages. Do not render both.
+- The home scenes are in `src/home/scenes/`: `HeroScene`, `StudioScene`, `ServicesScene`,
+  `ProjectsScene`, `ApproachScene`, `ExperienceScene`, `ContactScene`. The old home
+  components are parked; do not mount them alongside the new scenes.
+- `src/home/three/ProjectRoom.tsx` is the only Three.js code. It is the default export of
+  its module so `ProjectsScene` can lazy-load it; keep it out of the entry bundle. It
+  uses unlit textured planes, no post-processing, capped DPR and pauses its render loop
+  when the stage leaves the viewport.
+- Project textures use the medium Imgur variant via `textureUrl()` (CORS is open). The
+  room is enabled only at ≥900px, WebGL available and no reduced-motion preference;
+  otherwise `ProjectsFallback` renders a snap gallery (mobile) or static grid (reduced
+  motion).
+- The home chrome is fixed and home-only: wordmark, chapter rail, Index dialog and a
+  progress line. The Index is the only navigation on the home; it includes the standalone
+  page links. Keep the focus trap, Escape close and `lockScroll` behaviour.
+- The Services stage pins once and wipes the Interiors layer over Architecture; the
+  Studio statement and Approach stages use pinned scrub timelines. All are desktop-only
+  and fall back to static stacked scenes under 900px and reduced motion.
+- Hash targets land with their top 108px below the viewport top; a first-load hash is
+  re-checked after 1.4s because pins and lazy media can change the page height.
 - `src/components/ProjectPage.tsx` builds a case-study page from the existing project
   data and archive gallery; `src/components/NotFound.tsx` handles 404s.
-- `src/components/ScrollManager.tsx` scrolls project pages to the top and honours hash
-  links after route changes. Hash targets land with their top 108px below the viewport
-  top (bar height + 24px gap); a first-load hash is re-checked after 1.4s because pins
-  and lazy media can change the page height.
-- `src/App.tsx` owns the routes; `src/main.tsx` wraps the app in a `BrowserRouter` whose
-  basename follows Vite's `BASE_URL`.
+- `src/App.tsx` owns the routes and conditionally hides `SiteHeader` on the home;
+  `src/main.tsx` wraps the app in a `BrowserRouter` whose basename follows `BASE_URL`.
 - `scripts/copy-404.mjs` copies `index.html` to `404.html` for GitHub Pages deep links.
-- `src/components/Logo.tsx` is the TODECOR© wordmark. It is used in the header,
-  mobile overlay, and giant footer.
-- The project gallery is a pinned horizontal archive at ≥900px and a vertical stack
-  below that / under reduced motion.
-- The Approach section is similarly pinned on desktop and static elsewhere.
+- `src/components/Logo.tsx` is the TODECOR© wordmark. It is used in the home chrome,
+  header, mobile overlay and giant footer.
 - The hero slideshow loads the active image plus a prefetched next image; inactive
-  slides are not mounted.
+  slides are not mounted, and the timer pauses when the hero leaves the viewport.
 - All GSAP contexts, ScrollTriggers, timers and listeners clean up on unmount.
 - External Google Drive links use `target="_blank"` with `rel="noreferrer"`.
 
@@ -197,8 +198,11 @@ Lenis, Fontsource Lexend. No Three.js/WebGL/UI kit/CSS framework.
 - No CMS, contact form or analytics.
 - Case-study galleries reuse the existing archive imagery; Marine Research Center has
   only two images and AB Residence has four.
-- The last horizontal project panel has no extra dwell after the pin.
-- Performance was not benchmarked by the Lighthouse tool used; bundle sizes are in
+- The 3D room chunk is ~244 KB gzipped (Three + fiber); it is lazy and desktop-only, but
+  it is the heaviest asset on the site.
+- The home is on the `immersive-home` branch; the live site remains the previous design
+  until the new home is approved and merged.
+- Performance was not benchmarked beyond Lighthouse on the preview; bundle sizes are in
   the README.
 
 ## Suggested new-session prompt
@@ -206,6 +210,6 @@ Lenis, Fontsource Lexend. No Three.js/WebGL/UI kit/CSS framework.
 > Read `README.md`, `design-system/TODECORE.md`, `design-system/ASSETS.md`,
 > `design-system/QA.md`, `design-system/STRUCTURE.md`, and `HANDOFF.md`. Inspect the
 > current TODECORE site. Continue from the existing implementation without rebuilding
-> from scratch. Preserve the remote-media policy, the TODECOR© text logo, the current
-> Hero → Studio → Services → Projects → Approach → Experience → Contact order, and the
-> parked quote-intro code in `Opening.tsx` / `Intro.tsx`.
+> from scratch. Preserve the remote-media policy, the TODECOR© text logo, the immersive
+> home order (Hero → Studio → Services → 3D Projects → Approach → Experience → Contact),
+> the home-only chrome and the parked quote-intro code in `Opening.tsx` / `Intro.tsx`.

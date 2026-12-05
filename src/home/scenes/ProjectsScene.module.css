@@ -1,0 +1,262 @@
+.projects {
+  position: relative;
+  background: var(--ink);
+}
+
+.stage {
+  --band-h: clamp(190px, 25vh, 240px);
+  position: relative;
+  height: 100svh;
+  min-height: 620px;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      80% 70% at 50% 42%,
+      rgba(34, 32, 28, 0.55) 0%,
+      rgba(8, 8, 7, 0) 70%
+    ),
+    var(--ink);
+}
+
+.ghost {
+  position: absolute;
+  top: clamp(4.5rem, 10vh, 7rem);
+  left: var(--gutter);
+  z-index: 1;
+  color: #1c1a17;
+  font-size: clamp(4rem, 11vw, 13rem);
+  font-weight: 500;
+  letter-spacing: -0.07em;
+  line-height: 0.8;
+  pointer-events: none;
+}
+
+.canvasWrap {
+  position: absolute;
+  inset: 0 0 var(--band-h) 0;
+  z-index: 2;
+  animation: roomIn 1100ms var(--ease-out) both;
+  cursor: grab;
+}
+
+.canvasWrap:active {
+  cursor: grabbing;
+}
+
+.canvasWrap canvas {
+  cursor: inherit;
+}
+
+@keyframes roomIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(4.5rem, 9vh, 6.5rem) var(--gutter) 0;
+}
+
+.range {
+  color: var(--muted);
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.band {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  height: var(--band-h);
+  padding: 0 var(--gutter);
+  border-top: 1px solid var(--line);
+  background: var(--ink);
+  pointer-events: auto;
+}
+
+.caption {
+  min-width: 0;
+}
+
+.context {
+  margin-bottom: 0.45rem;
+  color: var(--sand);
+  font-size: 0.58rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.title {
+  color: var(--white);
+  font-size: clamp(2rem, 3.2vw, 3.2rem);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 0.9;
+  text-wrap: balance;
+}
+
+.meta {
+  margin-top: 0.55rem;
+  color: rgba(242, 240, 235, 0.55);
+  font-size: 0.56rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.description {
+  max-width: 46ch;
+  color: rgba(242, 240, 235, 0.78);
+  font-size: 0.78rem;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+.bandRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  color: var(--white);
+  font-size: 0.58rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cta svg {
+  width: 0.72rem;
+  height: 0.72rem;
+  transition: transform var(--dur-mid) var(--ease-out);
+}
+
+.cta:hover svg,
+.cta:focus-visible svg {
+  transform: translate(2px, -2px);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.hint {
+  color: rgba(242, 240, 235, 0.45);
+  font-size: 0.5rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+}
+
+.dots button {
+  position: relative;
+  padding: 0.3rem 0;
+  color: rgba(242, 240, 235, 0.42);
+  font-size: 0.55rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  transition: color var(--dur-mid) var(--ease-out);
+}
+
+.dots button::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -0.15rem;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  opacity: 0;
+  transform: scaleX(0.4);
+  transform-origin: left center;
+  transition:
+    opacity var(--dur-mid) var(--ease-out),
+    transform var(--dur-mid) var(--ease-out);
+}
+
+.dots button:hover,
+.dots button:focus-visible {
+  color: var(--white);
+}
+
+.dotActive {
+  color: var(--white) !important;
+}
+
+.dotActive::after {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 1100px) {
+  .stage {
+    --band-h: clamp(230px, 30vh, 280px);
+  }
+
+  .band {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1.5rem;
+    align-items: center;
+    padding-top: 1.1rem;
+    padding-bottom: 1.1rem;
+  }
+
+  .description {
+    display: none;
+  }
+
+  .bandRight {
+    gap: 0.6rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .stage {
+    height: auto;
+    min-height: 0;
+  }
+
+  .ghost {
+    font-size: clamp(3rem, 14vw, 5rem);
+  }
+}

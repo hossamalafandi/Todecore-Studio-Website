@@ -90,17 +90,17 @@ short technical labels, never used as a decorative eyebrow on every section.
 
 ## Section order
 
-1. Hero — full-screen architectural identity, present from first load
-2. Studio — statement, studio copy
-3. Services — architecture + interiors
-4. Selected Projects — full-bleed horizontal project gallery; copy sits on the image and
-   swaps in on hover; each panel opens a case study
+1. Hero — full-screen architectural identity, slideshow, minimal chrome
+2. Studio — monumental statement that scales through into Services
+3. Services — pinned stage; Architecture, then Interiors wiped over it
+4. Projects — draggable 3D room with a DOM caption band; each project opens a case study
 5. Approach — pinned scene, Plan → Design → Visualize → Deliver
 6. Experience — full-bleed TODECORE Experience walkthrough
 7. Contact + footer — invitation, studio details, final wordmark
 
-The former logo → quote → hero opening is parked and not part of the current order.
-Project case studies live at `/work/al-rashed`, `/work/marine-research-center` and
+The home has no header bar; the wordmark, chapter rail and Index overlay are its
+navigation. The former logo → quote → hero opening is parked and not part of the current
+order. Project case studies live at `/work/al-rashed`, `/work/marine-research-center` and
 `/work/ab-residence`.
 
 ## Honest content rules

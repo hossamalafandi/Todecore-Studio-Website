@@ -1,5 +1,16 @@
 # TODECORE — QA record
 
+> **Immersive home (branch `immersive-home`, not live yet):** production preview at
+> `http://localhost:3001` (normal `npm run build` + `npm run preview`). Lighthouse:
+> Accessibility 100, Best Practices 100, SEO 100 (home). Verified at 320, 390, 768, 1024,
+> 1440 and 1760: no horizontal overflow; hero slideshow; studio scale-through; services
+> wipe and final Interiors title; 3D project ring (textures, drag, dots, active frame
+> click, caption band, paused render loop off-screen); Approach stages and counter;
+> full-bleed Experience poster/player; Contact and footer; direct `#contact` lands at
+> 108px. Reduced-motion and WebGL-off paths checked (static archive, no pins, no canvas).
+> The old pages (`/services`, `/projects`, `/about`, `/work/*`) still render with the
+> existing header. The 3D chunk stays out of the entry bundle.
+>
 > **Composition pass (live GitHub Pages, December 2026):** home nav is Studio / Services
 > / Projects / About us / Contact; Studio goes to `/`, Contact lands `#contact` at 108px.
 > Verified at 1440, 1024, 768, 390 and 320: Studio/Facts and Services/Services spacing,

@@ -1,0 +1,189 @@
+.fallback {
+  position: relative;
+  padding-bottom: clamp(2rem, 5vh, 3.5rem);
+  background: var(--ink);
+  overflow: hidden;
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(4.5rem, 9vh, 6.5rem) var(--gutter) 0;
+}
+
+.range {
+  color: var(--muted);
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.title {
+  padding: 0 var(--gutter);
+  margin: clamp(2rem, 4vh, 3rem) 0 clamp(2rem, 4vh, 3rem);
+  color: var(--white);
+  font-size: clamp(3rem, 12vw, 8rem);
+  font-weight: 500;
+  letter-spacing: -0.062em;
+  line-height: 0.84;
+}
+
+.track {
+  display: flex;
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+  overflow-x: auto;
+  padding: 0 var(--gutter) 1rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.card {
+  position: relative;
+  flex: 0 0 min(82vw, 34rem);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--surface);
+  scroll-snap-align: center;
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.72) saturate(0.92) contrast(1.02);
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to top,
+      rgba(8, 8, 7, 0.95) 0%,
+      rgba(8, 8, 7, 0.55) 40%,
+      rgba(8, 8, 7, 0) 72%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(8, 8, 7, 0.35) 0%,
+      rgba(8, 8, 7, 0) 24%
+    );
+}
+
+.body {
+  position: absolute;
+  right: clamp(1rem, 3vw, 1.75rem);
+  bottom: clamp(1rem, 3vw, 1.75rem);
+  left: clamp(1rem, 3vw, 1.75rem);
+}
+
+.context {
+  margin-bottom: 0.55rem;
+  color: var(--sand);
+  font-size: 0.58rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.cardTitle {
+  color: var(--white);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+}
+
+.meta {
+  margin-top: 0.8rem;
+  color: rgba(242, 240, 235, 0.62);
+  font-size: 0.56rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.description {
+  max-width: 44ch;
+  margin-top: 0.8rem;
+  color: rgba(242, 240, 235, 0.82);
+  font-size: 0.84rem;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1rem;
+  color: var(--sand);
+  font-size: 0.6rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cta svg {
+  width: 0.7rem;
+  height: 0.7rem;
+}
+
+.hint {
+  margin: 1.25rem var(--gutter) 0;
+  color: var(--muted);
+  font-size: 0.55rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+@media (max-width: 700px) {
+  .head {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .range {
+    text-align: left;
+  }
+
+  .description {
+    display: none;
+  }
+
+  .card {
+    flex-basis: 84vw;
+  }
+}
+
+@media (min-width: 900px) and (prefers-reduced-motion: reduce) {
+  .track {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+    gap: 1rem;
+  }
+
+  .card {
+    flex: none;
+    aspect-ratio: 4 / 5;
+  }
+
+  .hint {
+    display: none;
+  }
+}

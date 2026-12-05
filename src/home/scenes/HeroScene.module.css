@@ -1,0 +1,322 @@
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.045);
+  transition:
+    opacity 1300ms var(--ease-in-out),
+    transform 1700ms var(--ease-out);
+}
+
+.slide.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.slide.leaving {
+  opacity: 0;
+  transform: scale(1.015);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.78) saturate(0.92) contrast(1.02);
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to top,
+      rgba(8, 8, 7, 0.92) 0%,
+      rgba(8, 8, 7, 0.45) 34%,
+      rgba(8, 8, 7, 0) 68%
+    ),
+    linear-gradient(
+      to right,
+      rgba(8, 8, 7, 0.55) 0%,
+      rgba(8, 8, 7, 0) 55%
+    );
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    120% 90% at 50% 40%,
+    rgba(8, 8, 7, 0) 42%,
+    rgba(8, 8, 7, 0.55) 100%
+  );
+}
+
+.content {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 8.4fr) minmax(16ch, 3fr);
+  align-items: end;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding: 0 var(--gutter) clamp(6rem, 11vh, 7.5rem);
+  will-change: transform;
+}
+
+.title {
+  font-size: clamp(3.4rem, 11.4vw, 12rem);
+  font-weight: 500;
+  letter-spacing: -0.062em;
+  line-height: 0.83;
+  text-wrap: balance;
+}
+
+.line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.lineInner {
+  display: block;
+  will-change: transform;
+}
+
+.intro {
+  max-width: 34ch;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line-strong);
+  color: var(--sand);
+  font-size: clamp(0.82rem, 0.95vw, 0.95rem);
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+.bottom {
+  position: absolute;
+  right: var(--gutter);
+  bottom: clamp(1.15rem, 3vh, 2rem);
+  left: var(--gutter);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: 1.5rem;
+}
+
+.caption {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+}
+
+.captionIndex {
+  color: var(--muted);
+  font-size: 0.56rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+}
+
+.captionText {
+  color: var(--white);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.captionText span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+}
+
+.scrollCue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: rgba(242, 240, 235, 0.72);
+  font-size: 0.55rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.scrollCue svg {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+.scrollCue:hover,
+.scrollCue:focus-visible {
+  color: var(--white);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.9rem;
+}
+
+.pause {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line-strong);
+  color: var(--white);
+  transition:
+    color var(--dur-mid) var(--ease-out),
+    border-color var(--dur-mid) var(--ease-out),
+    background-color var(--dur-mid) var(--ease-out);
+}
+
+.pause svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.pause:hover,
+.pause:focus-visible {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--ink);
+}
+
+.ticks {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.tick {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  align-items: flex-start;
+  color: var(--muted);
+  transition: color var(--dur-mid) var(--ease-out);
+}
+
+.tickNumber {
+  font-size: 0.52rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+}
+
+.tickLine {
+  display: block;
+  width: 2.3rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.45;
+  transform-origin: left center;
+  transition:
+    opacity var(--dur-mid) var(--ease-out),
+    transform var(--dur-mid) var(--ease-out);
+}
+
+.tickActive {
+  color: var(--white);
+}
+
+.tickActive .tickLine {
+  opacity: 1;
+}
+
+.tick:hover,
+.tick:focus-visible {
+  color: var(--white);
+}
+
+@media (max-width: 1000px) {
+  .content {
+    grid-template-columns: 1fr;
+    align-content: end;
+    gap: 1.5rem;
+    padding-bottom: clamp(6rem, 14vh, 8rem);
+  }
+
+  .intro {
+    max-width: 46ch;
+  }
+
+  .title {
+    font-size: clamp(3rem, 13vw, 8rem);
+  }
+}
+
+@media (max-width: 700px) {
+  .hero {
+    min-height: 100svh;
+  }
+
+  .content {
+    padding-bottom: clamp(7rem, 18vh, 9rem);
+  }
+
+  .title {
+    font-size: clamp(2.7rem, 14vw, 4.6rem);
+  }
+
+  .intro {
+    display: none;
+  }
+
+  .bottom {
+    grid-template-columns: 1fr auto;
+    row-gap: 0.8rem;
+  }
+
+  .caption {
+    grid-column: 1;
+    align-items: center;
+  }
+
+  .captionText {
+    display: none;
+  }
+
+  .scrollCue {
+    display: none;
+  }
+
+  .controls {
+    grid-column: 2;
+    gap: 0.6rem;
+  }
+
+  .pause {
+    width: 40px;
+    height: 40px;
+  }
+
+  .ticks {
+    gap: 0.8rem;
+  }
+
+  .tickLine {
+    width: 1.5rem;
+  }
+}

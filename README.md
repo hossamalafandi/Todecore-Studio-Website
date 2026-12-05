@@ -52,9 +52,10 @@ photography and the Experience walkthrough are hosted remotely.
 - Vite 8
 - GSAP 3.15 + ScrollTrigger
 - Lenis 1.3 smooth scrolling
+- Three.js + @react-three/fiber (lazy, project room only)
 - React Router 7 (home + project case-study routes)
 - Lexend Variable via Fontsource
-- No Three.js, WebGL, UI kit, or CSS framework
+- No UI kit or CSS framework
 
 ## Installed design skills
 
@@ -70,11 +71,14 @@ pattern and anti-pattern checklist. Its suggested Brutalism/Archivo direction wa
 deliberately overridden by the brief's Lexend, near-black, architectural art direction.
 
 The first screen is the **Hero**: full-screen architectural imagery and the TODECORE
-statement, with the fixed site header present from load. The old logo/quote opening
-(logo → “Real artists” → “in the name” → “of architecture” → hero reveal) is **parked**:
-its code remains in `Opening.tsx`, `Intro.tsx` and `data/quote.ts` but it is not mounted.
-The home now moves Hero → Studio → Services → Selected Projects → Approach → Experience →
-Contact, and each project opens its own `/work/<slug>` case study.
+statement, with the home's minimal chrome (wordmark, chapter rail, Index) floating above
+it. The old logo/quote opening is **parked**: its code remains in `Opening.tsx`,
+`Intro.tsx` and `data/quote.ts` but it is not mounted.
+
+The home is one continuous presentation: Hero → Studio → Services → **Projects (a
+draggable 3D room)** → Approach → Experience → Contact → giant footer wordmark. Every
+project still opens its own `/work/<slug>` case study. The old home section components are
+parked; the new scenes live in `src/home/`.
 
 ## Design references studied
 
@@ -90,28 +94,35 @@ These were used as principles, not templates. No reference imagery or copy is re
 
 ```
 src/
-  App.tsx                 routes, header, scroll manager, footer
+  App.tsx                 routes, conditional header, scroll manager, footer
   main.tsx                BrowserRouter + base path
+  home/
+    ImmersiveHome.tsx     the six home scenes
+    HomeChrome.tsx        home-only wordmark, chapter rail, Index, progress
+    IndexOverlay.tsx      full-screen chapter/page index
+    scenes/               Hero, Studio, Services, Projects, Approach, Experience, Contact
+    three/ProjectRoom.tsx lazy Three.js project ring
+    lib/                  chapters, media URLs, visibility, WebGL
   components/
-    SiteHeader.tsx        fixed glass nav + mobile overlay menu (all routes)
+    SiteHeader.tsx        fixed glass nav + mobile overlay menu (non-home routes)
     Logo.tsx              typographic TODECOR© wordmark
-    Hero.tsx              full-screen slideshow, primary statement
-    StudioIntro.tsx       studio introduction, philosophy
+    Hero.tsx              PARKED old home hero (not mounted)
+    StudioIntro.tsx       PARKED old studio section (not mounted)
     StudioPage.tsx        /studio page: practice, disciplines
-    Services.tsx          Architecture + Interiors
+    Services.tsx          PARKED old services section (not mounted)
     ServicesPage.tsx      /services page: core disciplines + technical services
-    Projects.tsx          full-bleed horizontal project gallery / vertical fallback
+    Projects.tsx          PARKED old project gallery (not mounted)
     ProjectsPage.tsx      /projects page: vertical project archive
     AboutPage.tsx         /about page: method + experience
     PageMasthead.tsx      shared page opening block
     PageContact.tsx       shared page closing contact block
     ProjectPage.tsx       /work/<slug> case study: facts, overview, gallery, next
-    Approach.tsx          pinned Plan / Design / Visualize / Deliver scene
-    Experience.tsx        full-bleed TODECORE Experience walkthrough
-    Contact.tsx           closing invitation and contact
+    Approach.tsx          PARKED old approach scene (not mounted)
+    Experience.tsx        PARKED old experience section (not mounted)
+    Contact.tsx           PARKED old contact section (not mounted)
     NotFound.tsx          404 page
     ScrollManager.tsx     route scroll + hash restoration
-    HomePage.tsx          home section order
+    HomePage.tsx          mounts ImmersiveHome
     SiteFooter.tsx        oversized closing wordmark
     ResponsiveImage.tsx
     Icons.tsx
@@ -219,13 +230,15 @@ them on the homepage, add them to Imgur/Drive and update `media.ts`.
 - The Experience section embeds the Google Drive walkthrough full-bleed on desktop; below
   700px it opens the walkthrough in Drive because the Drive player does not scale in a
   phone-width iframe. Swap the URLs in `src/data/media.ts` for Vimeo/YouTube if preferred.
-- The site is a single-page Vite app. There are no project detail pages; "Request the full
-  index" goes to Contact. Meta tags and JSON-LD are in `index.html`, but content is rendered
-  client-side. For production SEO, add SSG/prerender or migrate the route shell to Next.js.
+- The site is a single-page Vite app with client-side routes. Case studies exist at
+  `/work/<slug>`; deep links rely on the GitHub Pages `404.html` fallback. Meta tags and
+  JSON-LD are in `index.html`, but content is rendered client-side. For production SEO,
+  add SSG/prerender or migrate the route shell to Next.js.
 - No contact form/backend, analytics, CMS, or privacy/cookie policy.
 - The project archive uses existing portfolio renders, not commissioned project
   photography. See `design-system/ASSETS.md`.
-- The last horizontal panel has no extra dwell after the pin; it is visible at the end of
-  the gallery scroll. Add a hold if you want a longer rest.
-- No custom 404 page (single route).
+- The 3D room chunk is ~244 KB gzipped (Three + fiber) and is desktop-only/lazy; it is
+  the heaviest asset on the site.
+- The immersive home is on the `immersive-home` branch; the live site still serves the
+  previous design until the new home is approved and merged.
 - The giant footer wordmark is intentionally cropped at the baseline.

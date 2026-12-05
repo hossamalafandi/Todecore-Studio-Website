@@ -1,0 +1,224 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background:
+    radial-gradient(
+      120% 90% at 80% 0%,
+      rgba(30, 28, 24, 0.55) 0%,
+      rgba(8, 8, 7, 0) 60%
+    ),
+    rgba(8, 8, 7, 0.95);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100%;
+  padding: clamp(1.25rem, 3vw, 2.25rem) var(--gutter)
+    clamp(2rem, 4vw, 3rem);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.wordmark {
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+}
+
+.close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0;
+  color: var(--sand);
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.close svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.close:hover,
+.close:focus-visible {
+  color: var(--white);
+}
+
+.chapters {
+  margin: clamp(1.5rem, 3.5vh, 3rem) 0;
+}
+
+.chapters ol {
+  display: flex;
+  flex-direction: column;
+}
+
+.chapters li {
+  opacity: 0;
+  animation: rise 700ms var(--ease-out) forwards;
+  animation-delay: calc(var(--i) * 55ms + 80ms);
+}
+
+.chapters a {
+  display: grid;
+  grid-template-columns: clamp(2.5rem, 5vw, 5rem) minmax(0, 1fr) 2rem;
+  align-items: center;
+  padding: clamp(0.35rem, 1vh, 0.7rem) 0;
+  border-top: 1px solid var(--line);
+  color: var(--sand);
+  transition:
+    color var(--dur-mid) var(--ease-out),
+    transform var(--dur-mid) var(--ease-out);
+}
+
+.chapters li:last-child a {
+  border-bottom: 1px solid var(--line);
+}
+
+.chapters a:hover,
+.chapters a:focus-visible,
+.chapterActive {
+  color: var(--white);
+  transform: translateX(clamp(0.35rem, 1vw, 0.9rem));
+}
+
+.number {
+  color: var(--muted);
+  font-size: 0.6rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+}
+
+.label {
+  font-size: clamp(2.2rem, 5.4vw, 5.4rem);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 0.92;
+}
+
+.arrow {
+  justify-self: end;
+  color: var(--muted);
+  font-size: 1rem;
+  opacity: 0;
+  transform: translate(-4px, 4px);
+  transition:
+    opacity var(--dur-mid) var(--ease-out),
+    transform var(--dur-mid) var(--ease-out);
+}
+
+.chapters a:hover .arrow,
+.chapters a:focus-visible .arrow {
+  opacity: 1;
+  transform: none;
+}
+
+.footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: end;
+  padding-top: clamp(1.5rem, 3vh, 2.5rem);
+  border-top: 1px solid var(--line);
+}
+
+.groupLabel {
+  margin-bottom: 0.8rem;
+  color: var(--muted);
+  font-size: 0.56rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1.5rem;
+}
+
+.pages .groupLabel {
+  flex-basis: 100%;
+}
+
+.pages a,
+.contact a {
+  color: var(--sand);
+  font-size: 0.82rem;
+  font-weight: 300;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.pages a:hover,
+.pages a:focus-visible,
+.contact a:hover,
+.contact a:focus-visible {
+  color: var(--white);
+}
+
+.contact {
+  justify-self: end;
+  text-align: right;
+}
+
+.meta {
+  margin-top: 0.4rem;
+  color: var(--muted);
+  font-size: 0.6rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .footer {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .contact {
+    justify-self: start;
+    text-align: left;
+  }
+
+  .label {
+    font-size: clamp(2.2rem, 11vw, 3.6rem);
+  }
+
+  .chapters a {
+    grid-template-columns: 2.5rem minmax(0, 1fr) 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapters li {
+    opacity: 1;
+    animation: none;
+  }
+}
