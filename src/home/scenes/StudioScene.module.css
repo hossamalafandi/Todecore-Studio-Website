@@ -48,6 +48,37 @@
   text-wrap: balance;
 }
 
+.line {
+  display: block;
+}
+
+.inWord {
+  display: inline-block;
+}
+
+.iWrap {
+  position: relative;
+  display: inline-block;
+}
+
+.iStem {
+  display: inline;
+}
+
+.dot {
+  position: absolute;
+  top: -0.03em;
+  left: 50%;
+  z-index: 6;
+  width: 0.12em;
+  height: 0.12em;
+  margin-left: -0.06em;
+  border-radius: 50%;
+  background: var(--white);
+  transform-origin: center center;
+  will-change: transform;
+}
+
 .copy {
   max-width: 58ch;
 }
