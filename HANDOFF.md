@@ -30,17 +30,21 @@ The site was last served at `http://127.0.0.1:3000`.
 - The homepage is now an immersive, art-directed presentation rather than a stack of
   sections. It lives on the `immersive-home` branch; the live `main` site still serves the
   previous design until the new home is approved and merged.
-- Home order: Hero → Studio → Services → Projects (3D room) → Approach → Experience →
-  Contact → Footer.
+- Home order: Hero → Studio → Services → Projects (editorial columns) → Approach →
+  Experience → Contact → Footer.
 - The home has **no conventional header**. `src/home/HomeChrome.tsx` renders a fixed
   wordmark, a numbered chapter rail (01–06), a full-screen `Index` overlay and a thin
   progress line. The old `SiteHeader` is rendered on every other route only.
 - The home scenes live in `src/home/scenes/`. The old home components (`Hero.tsx`,
   `StudioIntro.tsx`, `Services.tsx`, `Projects.tsx`, `Approach.tsx`, `Experience.tsx`,
   `Contact.tsx`) are parked and not mounted; they remain for reference.
-- Projects is a draggable Three.js ring (`src/home/three/ProjectRoom.tsx`), lazy-loaded
-  and used only on desktop with WebGL and no reduced-motion preference. Phones, reduced
-  motion and no-WebGL use `ProjectsFallback` (snap gallery / static grid).
+- Projects is an editorial three-column index (`src/home/scenes/ProjectsScene.tsx`).
+  Hover/focus reveals that project's image as a vertical slice; activating a column
+  expands it to the full frame with the project's facts, description and a `View project`
+  link. On phones the columns are large stacked panels that open the case study directly.
+  The former 3D ring (`src/home/three/ProjectRoom.tsx`, `ProjectsFallback.tsx`) is parked
+  and not mounted; the Three.js/fiber dependencies stay installed but are absent from the
+  build.
 - The studio statement scales through the viewer into Services; Services pins one stage
   and wipes the interior scene over the architecture scene; Approach pins four stages;
   Experience is a full-bleed poster and inline Drive player; Contact closes into the
@@ -76,7 +80,7 @@ These are not all obvious from the code, so preserve them:
   with the hero. The old sequence: logo + “Scroll to begin”, then “Real artists” →
   “in the name” → “of architecture” one line at a time, centered, each replacing the
   previous; then the black layer dissolves to reveal the hero. Do not delete this code.
-- **Final homepage order:** Hero → Studio → Services → Projects (3D room) →
+- **Final homepage order:** Hero → Studio → Services → Projects (editorial columns) →
   Approach → Experience → Contact → Footer.
 - **Home navigation:** the home has no header bar. The wordmark, chapter rail and Index
   overlay are the navigation; the Index lists the six chapters and a secondary row for the
@@ -91,11 +95,12 @@ These are not all obvious from the code, so preserve them:
   imagery; do not invent project narratives or credits.
 - **Header on non-home pages:** fixed and transparent over a page hero, filled once the
   page content scrolls under it. The home's chrome is separate and always present.
-- **Home composition:** full-screen scenes, edge-to-edge imagery, monumental type, one
-  pinned 3D project room. Do not turn the scenes back into boxed sections or cards.
-- **Interaction balance:** scroll directs the chapters; the project ring is the one place
-  the visitor explores freely (drag, arrow keys, dots). Keep 3D there rather than scattering
-  decorative objects through other scenes.
+- **Home composition:** full-screen scenes, edge-to-edge imagery, monumental type, and a
+  full-frame editorial project index. Do not turn the scenes back into boxed sections or
+  cards.
+- **Projects interaction:** hover/focus reveals a project's image slice; activating a
+  column expands the story inside the frame, and the story's `View project` opens the
+  case study. Keep the 3D ring parked unless the user asks to bring it back.
 - **No invented company history, clients, awards, statistics, partnerships, or
   credentials.** Existing archive work is labelled honestly:
   - Al-Rashed — collaboration with DAK
@@ -131,7 +136,8 @@ Installed skills:
   skill folders)
 
 Production libraries: React 19, Vite 8, TypeScript 5.9, GSAP 3.15 + ScrollTrigger,
-Lenis, Fontsource Lexend. No Three.js/WebGL/UI kit/CSS framework.
+Lenis, Fontsource Lexend. Three.js + @react-three/fiber are installed only for the parked
+3D project room and are not imported by the current build. No UI kit or CSS framework.
 
 ## Important implementation notes
 
@@ -154,14 +160,14 @@ Lenis, Fontsource Lexend. No Three.js/WebGL/UI kit/CSS framework.
 - The home scenes are in `src/home/scenes/`: `HeroScene`, `StudioScene`, `ServicesScene`,
   `ProjectsScene`, `ApproachScene`, `ExperienceScene`, `ContactScene`. The old home
   components are parked; do not mount them alongside the new scenes.
-- `src/home/three/ProjectRoom.tsx` is the only Three.js code. It is the default export of
-  its module so `ProjectsScene` can lazy-load it; keep it out of the entry bundle. It
-  uses unlit textured planes, no post-processing, capped DPR and pauses its render loop
-  when the stage leaves the viewport.
-- Project textures use the medium Imgur variant via `textureUrl()` (CORS is open). The
-  room is enabled only at ≥900px, WebGL available and no reduced-motion preference;
-  otherwise `ProjectsFallback` renders a snap gallery (mobile) or static grid (reduced
-  motion).
+- `src/home/three/ProjectRoom.tsx` is the parked 3D ring. It is **not imported** by the
+  home any more; do not mount it unless the user asks for the 3D direction again. The
+  dependencies and files are kept for that possibility.
+- `src/home/scenes/ProjectsScene.tsx` is the current Projects chapter: three editorial
+  columns over clipped full-frame image layers, a hover/focus reveal, and a full-frame
+  story on activation with a `View project` link. The mobile version stacks the columns
+  with their images and opens the case study on tap. Keep the accessible names coming from
+  the visible text (the sr-only action text), not an `aria-label` that reorders it.
 - The home chrome is fixed and home-only: wordmark, chapter rail, Index dialog and a
   progress line. The Index is the only navigation on the home; it includes the standalone
   page links. Keep the focus trap, Escape close and `lockScroll` behaviour.
@@ -200,10 +206,10 @@ Lenis, Fontsource Lexend. No Three.js/WebGL/UI kit/CSS framework.
 - No CMS, contact form or analytics.
 - Case-study galleries reuse the existing archive imagery; Marine Research Center has
   only two images and AB Residence has four.
-- The 3D room chunk is ~244 KB gzipped (Three + fiber); it is lazy and desktop-only, but
-  it is the heaviest asset on the site.
 - The home is on the `immersive-home` branch; the live site remains the previous design
   until the new home is approved and merged.
+- The parked Three.js room still depends on `three` and `@react-three/fiber`; those
+  packages are installed but excluded from the current build.
 - Performance was not benchmarked beyond Lighthouse on the preview; bundle sizes are in
   the README.
 
@@ -213,5 +219,6 @@ Lenis, Fontsource Lexend. No Three.js/WebGL/UI kit/CSS framework.
 > `design-system/QA.md`, `design-system/STRUCTURE.md`, and `HANDOFF.md`. Inspect the
 > current TODECORE site. Continue from the existing implementation without rebuilding
 > from scratch. Preserve the remote-media policy, the TODECOR© text logo, the immersive
-> home order (Hero → Studio → Services → 3D Projects → Approach → Experience → Contact),
-> the home-only chrome and the parked quote-intro code in `Opening.tsx` / `Intro.tsx`.
+> home order (Hero → Studio → Services → editorial Projects → Approach → Experience →
+> Contact), the home-only chrome and the parked quote-intro code in `Opening.tsx` /
+> `Intro.tsx`.

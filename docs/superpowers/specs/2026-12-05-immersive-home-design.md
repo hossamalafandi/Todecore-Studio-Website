@@ -4,6 +4,10 @@ Date: 2026-12-05
 Status: proposed
 Scope: `/` only. All other routes, their layouts and the existing `SiteHeader` stay as they are.
 
+> **Update (2026-12-05):** the Projects chapter was changed again at the user's request
+> to an editorial column showcase (hover image reveals, full-frame story expansion). The
+> 3D project room described below is parked in `src/home/three/` and is not mounted.
+
 ## Intent
 
 Turn the homepage from a well-designed scrolling site into one continuous,

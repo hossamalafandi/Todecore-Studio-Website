@@ -50,7 +50,7 @@ Deliberately **not** in the launch build:
 | 00 | Hero | Full-screen identity and introduction | built | slideshow, parallax, minimal chrome; quote intro parked |
 | 01 | Studio | Who TODECORE is, philosophy | built | pinned statement scales through into Services |
 | 02 | Services | Architecture + Interiors | built | pinned stage; Interiors wipes over Architecture |
-| 03 | Projects | Proof through three projects | built | draggable 3D ring + DOM caption band; fallback on phones/reduced motion |
+| 03 | Projects | Proof through three projects | built | editorial three-column index; hover/focus reveals the image, activation opens a full-frame story |
 | 04 | Our Approach | Plan → Design → Visualize → Deliver | built | pinned stages; counter follows; static stack on mobile |
 | 05 | TODECORE Experience | Secondary, real-time capability | built | full-bleed poster/player; keep subordinate to architecture |
 | 06 | Contact | Start a conversation | built | full-screen type over a night image; placeholder email |

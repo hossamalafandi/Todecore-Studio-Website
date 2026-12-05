@@ -1,174 +1,194 @@
-import {
-  lazy,
-  Suspense,
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { projects } from "../../data/site";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
-import { gsap, ScrollTrigger } from "../../lib/motion";
-import { useInView } from "../lib/useInView";
-import { useWebGL } from "../lib/useWebGL";
-import { ArrowUpRight } from "../../components/Icons";
-import { ProjectsFallback } from "./ProjectsFallback";
+import { ArrowUpRight, Close } from "../../components/Icons";
+import { ResponsiveImage } from "../../components/ResponsiveImage";
 import styles from "./ProjectsScene.module.css";
 
-const ProjectRoom = lazy(() => import("../three/ProjectRoom"));
+const LEFT = [0, 100 / 3, 200 / 3];
+const RIGHT = [200 / 3, 100 / 3, 0];
 
 /**
- * The project chapter: a pin holds the room while the visitor drags through
- * the frames. Phones, reduced motion and no-WebGL get the archive fallback.
+ * The projects chapter as an editorial column index. Each column reveals its
+ * project image on hover/focus; opening a column expands the image to the full
+ * frame and shows the project's story.
  */
 export function ProjectsScene() {
-  const [active, setActive] = useState(0);
-  const [stageVisible, setStageVisible] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
-  const desktop = useMediaQuery("(min-width: 900px)");
-  const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
-  const webgl = useWebGL();
-  const inView = useInView(sectionRef);
+  const [hovered, setHovered] = useState<number | null>(null);
+  const [expanded, setExpanded] = useState<number | null>(null);
+  const isMobile = useMediaQuery("(max-width: 900px)");
+  const open = isMobile ? null : expanded;
+  const active = open !== null ? projects[open] : null;
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const columnRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const navigate = useNavigate();
 
-  const enabled = desktop && !reducedMotion && webgl;
-  const project = projects[active];
+  const closeStory = useCallback(() => {
+    const index = expanded;
+    setExpanded(null);
+    if (index !== null) {
+      requestAnimationFrame(() => columnRefs.current[index]?.focus());
+    }
+  }, [expanded]);
 
   useEffect(() => {
-    const element = stageRef.current;
-    if (!element) return;
+    if (open === null) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        setStageVisible(entries.some((entry) => entry.isIntersecting));
-      },
-      { threshold: 0 },
-    );
+    closeRef.current?.focus();
 
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [enabled]);
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      closeStory();
+    };
 
-  const open = useCallback(
-    (index: number) => {
-      navigate(`/work/${projects[index].id}`);
-    },
-    [navigate],
-  );
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open, closeStory]);
 
-  useLayoutEffect(() => {
-    if (!enabled) return;
-
-    const mm = gsap.matchMedia();
-
-    mm.add("(min-width: 900px) and (prefers-reduced-motion: no-preference)", () => {
-      const trigger = ScrollTrigger.create({
-        trigger: stageRef.current,
-        start: "top top",
-        end: "+=110%",
-        pin: true,
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
-      });
-
-      return () => trigger.kill();
-    });
-
-    return () => mm.revert();
-  }, [enabled]);
-
-  if (!enabled) {
-    return (
-      <section id="projects" className={styles.projects} ref={sectionRef}>
-        <ProjectsFallback />
-      </section>
-    );
-  }
+  const clipFor = (index: number) => {
+    if (open === index) return "inset(0% 0% 0% 0%)";
+    if (open !== null) {
+      return `inset(100% ${RIGHT[index]}% 0% ${LEFT[index]}%)`;
+    }
+    if (hovered === index) {
+      return `inset(0% ${RIGHT[index]}% 0% ${LEFT[index]}%)`;
+    }
+    return `inset(100% ${RIGHT[index]}% 0% ${LEFT[index]}%)`;
+  };
 
   return (
-    <section id="projects" className={styles.projects} ref={sectionRef}>
-      <div className={styles.stage} ref={stageRef}>
-        <p className={styles.ghost} aria-hidden="true">
-          Selected
-          <br />
-          projects.
-        </p>
-
-        {inView && (
-          <div className={styles.canvasWrap} aria-hidden="true">
-            <Suspense fallback={null}>
-              <ProjectRoom
-                active={active}
-                onActive={setActive}
-                onOpen={open}
-                paused={!stageVisible}
+    <section id="projects" className={styles.projects}>
+      <div className={`${styles.frame} ${open !== null ? styles.frameOpen : ""}`}>
+        <div className={styles.layers} aria-hidden="true">
+          {projects.map((project, index) => (
+            <div
+              key={project.id}
+              className={`${styles.layer} ${open === index ? styles.layerOpen : ""}`}
+              style={{ clipPath: clipFor(index) }}
+            >
+              <ResponsiveImage
+                image={project.image}
+                className={styles.layerImage}
+                loading="lazy"
               />
-            </Suspense>
-          </div>
-        )}
+              <div className={styles.layerScrim} />
+            </div>
+          ))}
+        </div>
 
-        <div className={styles.overlay}>
-          <div className={styles.top}>
-            <p className="section-index">03 / Selected projects</p>
-            <p className={styles.range}>Projects / 2024–2026</p>
-          </div>
+        <div className={styles.head}>
+          <p className="section-index">03 / Selected projects</p>
+          <p className={styles.range}>Projects / 2024–2026</p>
+        </div>
 
-          <div className={styles.band}>
-            <div className={styles.caption} aria-live="polite">
-              <p className={styles.context}>{project.context}</p>
-              <h2 className={styles.title}>{project.title}</h2>
-              <p className={styles.meta}>
-                {project.subtitle} / {project.location} / {project.year}
+        <div className={styles.lead}>
+          <h2 className={styles.title}>
+            Selected
+            <br />
+            projects.
+          </h2>
+          <p className={styles.intro}>
+            {isMobile
+              ? "Built, academic and independent work. Tap a project to open it."
+              : "Built, academic and independent work. Hover to reveal a project; open it for the full story."}
+          </p>
+        </div>
+
+        <div
+          className={`${styles.columns} ${open !== null ? styles.columnsHidden : ""}`}
+          aria-hidden={open !== null}
+        >
+          {projects.map((project, index) => {
+            const isActive = hovered === index && open === null;
+            return (
+              <button
+                key={project.id}
+                ref={(element) => {
+                  columnRefs.current[index] = element;
+                }}
+                type="button"
+                className={`${styles.column} ${isActive ? styles.columnActive : ""}`}
+                aria-expanded={isMobile ? undefined : open === index}
+                tabIndex={open !== null ? -1 : 0}
+                onMouseEnter={() => setHovered(index)}
+                onMouseLeave={() =>
+                  setHovered((value) => (value === index ? null : value))
+                }
+                onFocus={() => setHovered(index)}
+                onBlur={() =>
+                  setHovered((value) => (value === index ? null : value))
+                }
+                onClick={() => {
+                  if (isMobile) {
+                    navigate(`/work/${project.id}`);
+                    return;
+                  }
+                  setExpanded(index);
+                }}
+              >
+                <span className={styles.columnImageWrap} aria-hidden="true">
+                  <ResponsiveImage
+                    image={project.image}
+                    className={styles.columnImage}
+                    loading="lazy"
+                  />
+                  <span className={styles.columnScrim} />
+                </span>
+
+                <span className={styles.columnBottom}>
+                  <span className={styles.columnSub}>
+                    {project.index} / {project.subtitle}
+                    <span className={styles.columnArrow} aria-hidden="true">
+                      <ArrowUpRight />
+                    </span>
+                  </span>
+                  <span className={styles.columnTitle}>{project.title}</span>
+                  <span className="sr-only">
+                    {isMobile ? "Open project" : "Open project story"}
+                  </span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {active && (
+          <div className={styles.story} aria-live="polite">
+            <div className={styles.storyTop}>
+              <p className={styles.storyIndex}>
+                {active.index} / {active.subtitle}
               </p>
+              <button
+                ref={closeRef}
+                type="button"
+                className={styles.close}
+                onClick={closeStory}
+                aria-label="Close project story"
+              >
+                <span>Close</span>
+                <Close />
+              </button>
             </div>
 
-            <p className={styles.description}>{project.description}</p>
-
-            <div className={styles.bandRight}>
-              <Link to={`/work/${project.id}`} className={styles.cta}>
+            <div className={styles.storyBody}>
+              <p className={styles.storyContext}>{active.context}</p>
+              <h3 className={styles.storyTitle}>{active.title}</h3>
+              <p className={styles.storyMeta}>
+                {active.location} / {active.year} / {active.scope.join(" / ")}
+              </p>
+              <p className={styles.storyDescription}>{active.description}</p>
+              <Link
+                to={`/work/${active.id}`}
+                className={styles.storyCta}
+              >
                 View project
                 <ArrowUpRight />
               </Link>
-
-              <div className={styles.controls}>
-                <p className={styles.hint}>Drag to explore</p>
-                <div
-                  className={styles.dots}
-                  role="group"
-                  aria-label="Projects"
-                  onKeyDown={(event) => {
-                    if (event.key === "ArrowLeft") {
-                      event.preventDefault();
-                      setActive((value) => Math.max(0, value - 1));
-                    }
-                    if (event.key === "ArrowRight") {
-                      event.preventDefault();
-                      setActive((value) =>
-                        Math.min(projects.length - 1, value + 1),
-                      );
-                    }
-                  }}
-                >
-                  {projects.map((item, index) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      className={index === active ? styles.dotActive : undefined}
-                      aria-label={`Show project ${item.index}: ${item.title}`}
-                      aria-pressed={index === active}
-                      onClick={() => setActive(index)}
-                    >
-                      {item.index}
-                    </button>
-                  ))}
-                </div>
-              </div>
             </div>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );

@@ -52,7 +52,7 @@ photography and the Experience walkthrough are hosted remotely.
 - Vite 8
 - GSAP 3.15 + ScrollTrigger
 - Lenis 1.3 smooth scrolling
-- Three.js + @react-three/fiber (lazy, project room only)
+- Three.js + @react-three/fiber (installed for the parked 3D project room, not in the current build)
 - React Router 7 (home + project case-study routes)
 - Lexend Variable via Fontsource
 - No UI kit or CSS framework
@@ -75,10 +75,11 @@ statement, with the home's minimal chrome (wordmark, chapter rail, Index) floati
 it. The old logo/quote opening is **parked**: its code remains in `Opening.tsx`,
 `Intro.tsx` and `data/quote.ts` but it is not mounted.
 
-The home is one continuous presentation: Hero → Studio → Services → **Projects (a
-draggable 3D room)** → Approach → Experience → Contact → giant footer wordmark. Every
-project still opens its own `/work/<slug>` case study. The old home section components are
-parked; the new scenes live in `src/home/`.
+The home is one continuous presentation: Hero → Studio → Services → **Projects (an
+editorial column index with hover reveals and full-frame project stories)** → Approach →
+Experience → Contact → giant footer wordmark. Every project still opens its own
+`/work/<slug>` case study. The old home section components and the earlier 3D ring are
+parked; the current scenes live in `src/home/`.
 
 ## Design references studied
 
@@ -101,7 +102,7 @@ src/
     HomeChrome.tsx        home-only wordmark, chapter rail, Index, progress
     IndexOverlay.tsx      full-screen chapter/page index
     scenes/               Hero, Studio, Services, Projects, Approach, Experience, Contact
-    three/ProjectRoom.tsx lazy Three.js project ring
+    three/ProjectRoom.tsx PARKED Three.js project ring (not mounted)
     lib/                  chapters, home copy, media URLs, visibility, WebGL
   components/
     SiteHeader.tsx        fixed glass nav + mobile overlay menu (non-home routes)
@@ -236,8 +237,8 @@ them on the homepage, add them to Imgur/Drive and update `media.ts`.
 - No contact form/backend, analytics, CMS, or privacy/cookie policy.
 - The project archive uses existing portfolio renders, not commissioned project
   photography. See `design-system/ASSETS.md`.
-- The 3D room chunk is ~244 KB gzipped (Three + fiber) and is desktop-only/lazy; it is
-  the heaviest asset on the site.
+- The earlier 3D project room is parked in `src/home/three/`; Three.js/fiber remain
+  installed but are not part of the current build.
 - The immersive home is on the `immersive-home` branch; the live site still serves the
   previous design until the new home is approved and merged.
 - The giant footer wordmark is intentionally cropped at the baseline.

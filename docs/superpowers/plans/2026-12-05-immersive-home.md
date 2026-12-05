@@ -10,6 +10,10 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-05-immersive-home-design.md`
 
+> **Update (2026-12-05):** Task 4 below (the 3D projects room) was superseded before
+> merge. The Projects chapter is now the editorial column showcase in
+> `ProjectsScene.tsx`; the Three.js room files are parked and not imported.
+
 ## Global Constraints
 
 - Scope is `/` only. Do not change `/services`, `/projects`, `/about`, `/work/*`, `/studio`, the 404 page or their header behaviour.
