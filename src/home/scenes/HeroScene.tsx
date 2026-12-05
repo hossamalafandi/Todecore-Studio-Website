@@ -86,7 +86,6 @@ export function HeroScene() {
       timeline
         .from("[data-hero-media]", {
           clipPath: "inset(6% 6% 8% 6%)",
-          scale: 1.06,
           duration: 1.7,
           ease: "expo.inOut",
         })
@@ -117,16 +116,15 @@ export function HeroScene() {
       };
 
       gsap.to(mediaRef.current, {
-        scale: 0.94,
-        yPercent: 6,
+        yPercent: 8,
+        scale: 1.03,
         ease: "none",
         scrollTrigger: trigger,
       });
 
       gsap.to(contentRef.current, {
-        scale: 1.18,
-        yPercent: -8,
-        opacity: 0.15,
+        yPercent: -6,
+        opacity: 0.25,
         ease: "none",
         scrollTrigger: trigger,
       });
@@ -228,7 +226,7 @@ export function HeroScene() {
           </p>
         </div>
 
-        <a href="#studio" className={styles.scrollCue} onClick={handleScrollCue}>
+        <a href="#studio" className={styles.scrollCue} onClick={handleScrollCue} data-cursor="Scroll">
           <span>Scroll to enter</span>
           <ArrowDown />
         </a>

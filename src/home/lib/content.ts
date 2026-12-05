@@ -43,3 +43,10 @@ export const homeExperience = {
   tags: ["Real-time", "Unreal Engine", "Interactive"],
   note: "For selected projects.",
 };
+
+export const homeDemo = {
+  url: "https://todecore.systeme.io/c825b03e",
+  kicker: "Architectural interactive tool / demo",
+  title: "Take the walkthrough into your own hands.",
+  note: "Complete the short form to unlock the download.",
+};

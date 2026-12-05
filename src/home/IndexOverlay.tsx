@@ -83,6 +83,7 @@ export function IndexOverlay({ open, active, onClose, onChapter }: Props) {
             className={styles.close}
             onClick={onClose}
             aria-label="Close index"
+            data-cursor="Close"
           >
             <span>Close</span>
             <Close />
@@ -105,6 +106,7 @@ export function IndexOverlay({ open, active, onClose, onChapter }: Props) {
                   className={
                     active === chapter.id ? styles.chapterActive : undefined
                   }
+                  data-cursor="Go"
                   onClick={(event) => {
                     event.preventDefault();
                     onChapter(chapter.id);

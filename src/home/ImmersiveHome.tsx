@@ -1,4 +1,5 @@
 import { HomeChrome } from "./HomeChrome";
+import { CustomCursor } from "./CustomCursor";
 import { HeroScene } from "./scenes/HeroScene";
 import { StudioScene } from "./scenes/StudioScene";
 import { ServicesScene } from "./scenes/ServicesScene";
@@ -22,6 +23,7 @@ export function ImmersiveHome() {
       <ApproachScene />
       <ExperienceScene />
       <ContactScene />
+      <CustomCursor />
     </>
   );
 }

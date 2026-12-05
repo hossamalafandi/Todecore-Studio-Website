@@ -43,6 +43,11 @@ html.lenis body {
   overflow: hidden;
 }
 
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+
 body {
   min-width: 320px;
   background: var(--ink);

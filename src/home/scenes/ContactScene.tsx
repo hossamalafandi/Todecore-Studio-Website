@@ -110,6 +110,7 @@ export function ContactScene() {
             href={`mailto:${site.email}`}
             className={styles.email}
             data-contact-fade
+            data-cursor="Email"
           >
             {site.email}
             <ArrowUpRight />

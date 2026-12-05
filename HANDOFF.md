@@ -40,17 +40,26 @@ The site was last served at `http://127.0.0.1:3000`.
   `Contact.tsx`) are parked and not mounted; they remain for reference.
 - Projects is an editorial three-column index (`src/home/scenes/ProjectsScene.tsx`) that
   fills the whole viewport, edge to edge. Hover/focus reveals that project's image as a
-  vertical slice; activating a column expands it to the **full screen** with the project's
-  facts, description and a `View project` link. While the story is open the home chrome is
-  hidden and scrolling is locked; **Exit**, Escape, or a click on any empty space closes
-  it and returns focus to the column. On phones the columns are full-screen stacked panels
-  that open the case study directly. The former 3D ring (`src/home/three/ProjectRoom.tsx`,
-  `ProjectsFallback.tsx`) is parked and not mounted; the Three.js/fiber dependencies stay
-  installed but are absent from the build.
+  vertical slice; activating a column opens a **fixed viewport overlay** that morphs from
+  the clicked column's rectangle to the whole screen, so it fills the screen even when the
+  section is not at the top. The page scroll is locked with a scrollbar-width
+  compensation (no 10px jump), the home chrome hides, and the story's facts, description
+  and `View project` link fade in. **Exit**, Escape, or a click on any empty space reverses
+  the morph back to the column and returns focus there. On phones the columns are
+  full-screen stacked panels that open the case study directly. The former 3D ring
+  (`src/home/three/ProjectRoom.tsx`, `ProjectsFallback.tsx`) is parked and not mounted;
+  the Three.js/fiber dependencies stay installed but are absent from the build.
+- The home has a **custom cursor** (`src/home/CustomCursor.tsx`): a small light dot that
+  grows into a labelled disc over targets (`View`, `Exit`, `Index`, `Go`, `Play`,
+  `Download`, `Email`). It follows the pointer with a soft spring, updates when the page
+  scrolls under it, and is disabled on touch and with reduced motion. The native cursor is
+  hidden only on desktop, and the cursor is aria-hidden.
 - The studio statement scales through the viewer into Services; Services pins one stage
   and wipes the interior scene over the architecture scene; Approach pins four stages;
-  Experience is a full-bleed poster and inline Drive player; Contact closes into the
-  existing oversized footer wordmark.
+  Experience is a full-width **19:6** poster/inline player (the frame now matches the
+  source, so no side bars) with a large **Download the demo** invitation to
+  `https://todecore.systeme.io/c825b03e`; Contact closes into the existing oversized footer
+  wordmark. The Studio scene now uses the site ink rather than charcoal.
 - Routes are unchanged: `/`, `/studio`, `/services`, `/projects`, `/about`,
   `/work/al-rashed`, `/work/marine-research-center`, `/work/ab-residence`, and a 404.
   Every non-home route keeps the old header and its own layout.
@@ -212,6 +221,10 @@ Lenis, Fontsource Lexend. Three.js + @react-three/fiber are installed only for t
 - No CMS, contact form or analytics.
 - Case-study galleries reuse the existing archive imagery; Marine Research Center has
   only two images and AB Residence has four.
+- The Studio ring/dot scene is **not built yet**. The user asked for “The essential,
+  designed in full.” as a tilted 3D text ring (25°, shifted right, ~70% visible) that
+  spins with scroll and ends with the period growing to fill the screen into Services.
+  The current Studio scene is still the pinned statement; build the ring next.
 - The home is on the `immersive-home` branch; the live site remains the previous design
   until the new home is approved and merged.
 - The parked Three.js room still depends on `three` and `@react-three/fiber`; those

@@ -1,7 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import { site } from "../../data/site";
 import { experienceVideo } from "../../data/media";
-import { homeExperience } from "../lib/content";
+import { homeDemo, homeExperience } from "../lib/content";
 import { gsap } from "../../lib/motion";
 import { ArrowUpRight, Play } from "../../components/Icons";
 import { ResponsiveImage } from "../../components/ResponsiveImage";
@@ -100,6 +99,7 @@ export function ExperienceScene() {
             className={styles.posterButton}
             onClick={handlePlay}
             aria-label="Play the walkthrough, TODECORE Experience"
+            data-cursor="Play"
           >
             <ResponsiveImage
               image={experienceVideo.poster}
@@ -124,15 +124,27 @@ export function ExperienceScene() {
           ))}
         </ul>
 
-        <div className={styles.actions}>
+        <p className={styles.note}>{homeExperience.note}</p>
+      </div>
+
+      <div className={styles.demo}>
+        <div className={styles.demoCopy}>
+          <p className={styles.demoKicker}>{homeDemo.kicker}</p>
+          <h3 className={styles.demoTitle}>{homeDemo.title}</h3>
+        </div>
+
+        <div className={styles.demoActions}>
           <a
-            href={`mailto:${site.email}?subject=TODECORE%20Experience%20walkthrough`}
-            className={styles.watch}
+            href={homeDemo.url}
+            target="_blank"
+            rel="noreferrer"
+            className={styles.demoCta}
+            data-cursor="Download"
           >
-            Request a walkthrough
+            Download the demo
             <ArrowUpRight />
           </a>
-          <p className={styles.note}>{homeExperience.note}</p>
+          <p className={styles.demoNote}>{homeDemo.note}</p>
         </div>
       </div>
     </section>

@@ -61,6 +61,7 @@ export function HomeChrome() {
         <a
           href="#top"
           className={styles.wordmark}
+          data-cursor="Top"
           onClick={(event) => {
             event.preventDefault();
             go("top");
@@ -79,6 +80,7 @@ export function HomeChrome() {
                     href={`#${chapter.id}`}
                     className={isActive ? styles.railActive : undefined}
                     aria-current={isActive ? "true" : undefined}
+                    data-cursor="Go"
                     onClick={(event) => {
                       event.preventDefault();
                       go(chapter.id);
@@ -99,6 +101,7 @@ export function HomeChrome() {
           onClick={() => setOpen(true)}
           aria-haspopup="dialog"
           aria-expanded={open}
+          data-cursor="Index"
         >
           <span>Index</span>
           <span className={styles.glyph} aria-hidden="true">
