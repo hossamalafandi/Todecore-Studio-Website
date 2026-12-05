@@ -254,7 +254,7 @@ export function ProjectsScene() {
         </div>
 
         <div className={styles.lead}>
-          <h2 className={styles.title}>
+          <h2 className={styles.title} data-cursor="Projects">
             Selected
             <br />
             projects.

@@ -67,7 +67,7 @@ export function ExperienceScene() {
       </div>
 
       <div className={styles.intro}>
-        <h2 className={styles.title} ref={titleRef}>
+        <h2 className={styles.title} ref={titleRef} data-cursor="Demo">
           <span className={styles.line}>
             <span className={styles.lineInner} data-experience-line>
               Walk the building

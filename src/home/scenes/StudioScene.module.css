@@ -5,17 +5,18 @@
 
 .pin {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
   height: 100svh;
-  min-height: 600px;
+  min-height: 640px;
   overflow: hidden;
-  padding: clamp(4.5rem, 9vh, 6.5rem) var(--gutter) clamp(2rem, 5vh, 3.25rem);
   background: var(--ink);
 }
 
 .top {
+  position: absolute;
+  top: clamp(5rem, 9vh, 6.5rem);
+  right: var(--gutter);
+  left: var(--gutter);
+  z-index: 5;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -32,42 +33,74 @@
   text-transform: uppercase;
 }
 
-.main {
-  display: grid;
-  grid-template-columns: minmax(0, 8.6fr) minmax(18ch, 3fr);
-  gap: clamp(2rem, 6vw, 7rem);
-  align-items: end;
+/* ---- 3D type ring ------------------------------------------------------- */
+
+.stage {
+  position: absolute;
+  inset: 0;
+  perspective: 1500px;
+  perspective-origin: 72% 50%;
 }
 
-.statement {
-  color: var(--white);
-  font-size: clamp(3rem, 8.4vw, 9rem);
-  font-weight: 500;
-  letter-spacing: -0.06em;
-  line-height: 0.86;
-  text-wrap: balance;
+.ringScene {
+  position: absolute;
+  inset: 0;
 }
 
-.line {
-  display: block;
-  padding-bottom: 0.055em;
-}
-
-.lineInner {
-  display: block;
-  transform-origin: 50% 50%;
+.ring {
+  position: absolute;
+  top: 55%;
+  left: 70%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: translate(-50%, -50%) rotateX(8deg)
+    rotateY(calc(25deg + var(--ring-rot, 0deg)));
   will-change: transform;
 }
 
+.rim {
+  position: absolute;
+  top: -560px;
+  left: -560px;
+  width: 1120px;
+  height: 1120px;
+  border: 1px solid rgba(242, 240, 235, 0.14);
+  border-radius: 50%;
+}
+
+.slot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-style: preserve-3d;
+  transform-origin: 0 0;
+}
+
+.word {
+  display: block;
+  color: var(--white);
+  font-size: clamp(3rem, 6.4vw, 7.4rem);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 0.9;
+  white-space: nowrap;
+  backface-visibility: hidden;
+  transform: translate(-50%, -50%);
+}
+
 .copy {
-  max-width: 38ch;
-  padding-top: 1rem;
-  border-top: 1px solid var(--line);
+  position: absolute;
+  top: 50%;
+  left: var(--gutter);
+  z-index: 3;
+  width: min(32ch, 26vw);
+  transform: translateY(-50%);
 }
 
 .copy p {
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 300;
   line-height: 1.65;
 }
@@ -80,36 +113,58 @@
   color: var(--sand);
 }
 
-@media (max-width: 1000px) {
-  .pin {
-    height: auto;
-    min-height: 90svh;
-    justify-content: flex-start;
-    gap: clamp(3.5rem, 9vh, 5.5rem);
-    padding-top: clamp(6rem, 12vh, 8rem);
-    padding-bottom: clamp(3rem, 7vh, 5rem);
-  }
-
-  .main {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-  }
-
-  .statement {
-    font-size: clamp(2.8rem, 10.4vw, 5.4rem);
-  }
-
-  .copy {
-    max-width: 54ch;
-  }
+.dot {
+  position: absolute;
+  top: 46%;
+  left: 86%;
+  z-index: 4;
+  width: 12px;
+  height: 12px;
+  margin: -6px;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: 0 0 40px rgba(242, 240, 235, 0.25);
+  transform: scale(0.01);
+  will-change: transform;
 }
 
-@media (max-width: 700px) {
+.edge {
+  position: absolute;
+  bottom: clamp(2rem, 5vh, 3.25rem);
+  left: var(--gutter);
+  z-index: 4;
+  color: rgba(242, 240, 235, 0.62);
+  font-size: 0.52rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+/* ---- Static fallback ---------------------------------------------------- */
+
+.fallback {
+  display: none;
+}
+
+/* ---- Phone / reduced motion --------------------------------------------- */
+
+@media (max-width: 900px), (prefers-reduced-motion: reduce) {
   .pin {
-    gap: 3rem;
+    height: auto;
+    min-height: 100svh;
+    padding: clamp(6rem, 12vh, 8rem) var(--gutter) clamp(3rem, 7vh, 5rem);
+  }
+
+  .stage {
+    display: none;
   }
 
   .top {
+    position: relative;
+    top: auto;
+    right: auto;
+    left: auto;
     flex-direction: column;
     gap: 0.8rem;
   }
@@ -118,8 +173,30 @@
     text-align: left;
   }
 
-  .statement {
-    font-size: clamp(2.6rem, 11.4vw, 4rem);
+  .fallback {
+    display: block;
+    margin-top: clamp(3.5rem, 9vh, 6rem);
+  }
+
+  .fallbackTitle {
+    color: var(--white);
+    font-size: clamp(2.6rem, 11vw, 4.4rem);
+    font-weight: 500;
+    letter-spacing: -0.06em;
+    line-height: 0.86;
+  }
+
+  .fallback p {
+    max-width: 54ch;
+    margin-top: 1.25rem;
+    color: var(--muted);
+    font-size: 0.92rem;
+    font-weight: 300;
+    line-height: 1.65;
+  }
+
+  .fallback p:first-of-type {
+    color: var(--sand);
   }
 
   .edge {

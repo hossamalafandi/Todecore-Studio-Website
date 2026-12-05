@@ -121,7 +121,7 @@ export function ServicesScene() {
           <p className={styles.note}>Architecture &amp; interiors at the core</p>
         </div>
 
-        <h2 className={styles.openingTitle}>
+        <h2 className={styles.openingTitle} data-cursor="Explore">
           <span className={styles.line}>
             <span className={styles.lineInner} data-services-line>
               One practice,
@@ -178,7 +178,7 @@ export function ServicesScene() {
                 className={`${styles.foot} ${isSecond ? styles.footSecond : ""}`}
                 ref={isSecond ? secondTextRef : firstTextRef}
               >
-                <h3 className={styles.title}>{capability.title}</h3>
+                <h3 className={styles.title} data-cursor="View">{capability.title}</h3>
                 <ul className={styles.scope}>
                   {capability.scope.map((item) => (
                     <li key={item}>{item}</li>

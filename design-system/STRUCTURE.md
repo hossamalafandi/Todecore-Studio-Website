@@ -48,7 +48,7 @@ Deliberately **not** in the launch build:
 | # | Section | Job | Current state | Structural notes |
 | --- | --- | --- | --- | --- |
 | 00 | Hero | Full-screen identity and introduction | built | slideshow, parallax, minimal chrome; quote intro parked |
-| 01 | Studio | Who TODECORE is, philosophy | built | pinned statement scales through into Services |
+| 01 | Studio | Who TODECORE is, philosophy | built | 3D word ring spins with scroll; period grows into Services |
 | 02 | Services | Architecture + Interiors | built | pinned stage; Interiors wipes over Architecture |
 | 03 | Projects | Proof through three projects | built | full-screen editorial three-column index; hover/focus reveals the image, activation opens a full-screen story |
 | 04 | Our Approach | Plan → Design → Visualize → Deliver | built | pinned stages; counter follows; static stack on mobile |

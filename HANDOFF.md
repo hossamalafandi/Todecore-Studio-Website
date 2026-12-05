@@ -221,10 +221,12 @@ Lenis, Fontsource Lexend. Three.js + @react-three/fiber are installed only for t
 - No CMS, contact form or analytics.
 - Case-study galleries reuse the existing archive imagery; Marine Research Center has
   only two images and AB Residence has four.
-- The Studio ring/dot scene is **not built yet**. The user asked for “The essential,
-  designed in full.” as a tilted 3D text ring (25°, shifted right, ~70% visible) that
-  spins with scroll and ends with the period growing to fill the screen into Services.
-  The current Studio scene is still the pinned statement; build the ring next.
+- The Studio scene is now a **3D word ring** (`StudioScene.tsx`): the sentence is split
+  into five words placed around a tilted ring (25° view, shifted right, about 70% of the
+  rim visible), the copy sits to its left, and scrolling spins the ring through the
+  sentence. At the end the ring fades and the white period grows to fill the screen as the
+  handoff to Services. The static statement/copy fallback is used on phones and with
+  reduced motion. Tune the ring radius/word sizes in the browser; it is a first pass.
 - The home is on the `immersive-home` branch; the live site remains the previous design
   until the new home is approved and merged.
 - The parked Three.js room still depends on `three` and `@react-three/fiber`; those

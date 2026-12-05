@@ -195,6 +195,7 @@ export function HeroScene() {
           id="hero-title"
           className={styles.title}
           aria-label="Architecture at its core."
+          data-cursor="Enter"
         >
           <span className={styles.line} aria-hidden="true">
             <span className={styles.lineInner} data-hero-line>

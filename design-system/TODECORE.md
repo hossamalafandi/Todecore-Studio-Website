@@ -91,7 +91,7 @@ short technical labels, never used as a decorative eyebrow on every section.
 ## Section order
 
 1. Hero — full-screen architectural identity, slideshow, minimal chrome
-2. Studio — monumental statement that scales through into Services
+2. Studio — 3D word ring that spins through the statement; the period grows into Services
 3. Services — pinned stage; Architecture, then Interiors wiped over it
 4. Projects — editorial three-column index; hover reveals the image, activation opens the project story; each opens a case study
 5. Approach — pinned scene, Plan → Design → Visualize → Deliver

@@ -135,7 +135,9 @@ export function ApproachScene() {
           {homeApproachStages.map((stage) => (
             <article className={styles.stage} data-stage key={stage.id}>
               <p className={styles.index}>{stage.index}</p>
-              <h2 className={styles.title}>{stage.title}</h2>
+              <h2 className={styles.title} data-cursor="Process">
+                {stage.title}
+              </h2>
               <p className={styles.description}>{stage.description}</p>
             </article>
           ))}

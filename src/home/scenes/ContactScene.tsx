@@ -87,7 +87,7 @@ export function ContactScene() {
       </div>
 
       <div className={styles.main}>
-        <h2 className={styles.title}>
+        <h2 className={styles.title} data-cursor="Contact">
           <span className={styles.line}>
             <span className={styles.lineInner} data-contact-line>
               Start with
