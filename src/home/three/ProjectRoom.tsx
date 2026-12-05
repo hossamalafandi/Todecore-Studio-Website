@@ -69,7 +69,7 @@ function Room({ active, onActive, onOpen }: Props) {
 
   useEffect(() => {
     activeRef.current = active;
-    target.current = active;
+    if (!drag.current.down) target.current = active;
   }, [active]);
 
   useEffect(() => {
@@ -99,6 +99,12 @@ function Room({ active, onActive, onOpen }: Props) {
         0,
         projects.length - 1,
       );
+
+      const nearest = Math.round(target.current);
+      if (nearest !== activeRef.current) {
+        activeRef.current = nearest;
+        onActiveRef.current(nearest);
+      }
     };
 
     const up = () => {
