@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { projects } from "../../data/site";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
+import { lockScroll } from "../../lib/motion";
 import { ArrowUpRight, Close } from "../../components/Icons";
 import { ResponsiveImage } from "../../components/ResponsiveImage";
 import styles from "./ProjectsScene.module.css";
@@ -21,6 +22,7 @@ export function ProjectsScene() {
   const open = isMobile ? null : expanded;
   const active = open !== null ? projects[open] : null;
   const closeRef = useRef<HTMLButtonElement>(null);
+  const storyRef = useRef<HTMLDivElement>(null);
   const columnRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const navigate = useNavigate();
 
@@ -35,16 +37,43 @@ export function ProjectsScene() {
   useEffect(() => {
     if (open === null) return;
 
+    document.body.classList.add("project-open");
+    lockScroll(true);
     closeRef.current?.focus();
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      event.preventDefault();
-      closeStory();
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeStory();
+        return;
+      }
+
+      if (event.key !== "Tab" || !storyRef.current) return;
+      const focusable = Array.from(
+        storyRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((element) => element.offsetParent !== null);
+
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
 
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.classList.remove("project-open");
+      lockScroll(false);
+    };
   }, [open, closeStory]);
 
   const clipFor = (index: number) => {
@@ -155,7 +184,16 @@ export function ProjectsScene() {
         </div>
 
         {active && (
-          <div className={styles.story} aria-live="polite">
+          <div
+            className={styles.story}
+            ref={storyRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={`story-title-${active.id}`}
+            onClick={(event) => {
+              if (event.target === event.currentTarget) closeStory();
+            }}
+          >
             <div className={styles.storyTop}>
               <p className={styles.storyIndex}>
                 {active.index} / {active.subtitle}
@@ -165,16 +203,21 @@ export function ProjectsScene() {
                 type="button"
                 className={styles.close}
                 onClick={closeStory}
-                aria-label="Close project story"
+                aria-label="Exit project story"
               >
-                <span>Close</span>
+                <span>Exit</span>
                 <Close />
               </button>
             </div>
 
             <div className={styles.storyBody}>
               <p className={styles.storyContext}>{active.context}</p>
-              <h3 className={styles.storyTitle}>{active.title}</h3>
+              <h3
+                id={`story-title-${active.id}`}
+                className={styles.storyTitle}
+              >
+                {active.title}
+              </h3>
               <p className={styles.storyMeta}>
                 {active.location} / {active.year} / {active.scope.join(" / ")}
               </p>
@@ -187,6 +230,10 @@ export function ProjectsScene() {
                 <ArrowUpRight />
               </Link>
             </div>
+
+            <p className={styles.storyHint} aria-hidden="true">
+              Click anywhere to exit
+            </p>
           </div>
         )}
       </div>

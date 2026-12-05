@@ -6,12 +6,13 @@
 > 1440 and 1760: no horizontal overflow; hero slideshow; studio scale-through; services
 > wipe and final Interiors title; Approach stages and counter; full-bleed Experience
 > poster/player; Contact and footer; direct `#contact` lands at 108px. The Projects
-> chapter is an editorial three-column index: hover/focus reveals the image slice,
-> activation opens the full-frame story, the CTA opens the case study, Escape returns
-> focus to the column; phones use stacked panels and open the case study on tap. Reduced
-> motion removes the transitions and pins. The old 3D ring is parked; there is no WebGL
-> in the current build. The old pages (`/services`, `/projects`, `/about`, `/work/*`) still
-> render with the existing header.
+> chapter is a full-screen editorial three-column index: hover/focus reveals the image
+> slice, activation opens the full-screen story, the chrome hides and scroll locks, the
+> CTA opens the case study, and Exit, Escape or a click on empty space closes and returns
+> focus to the column; phones use full-height stacked panels and open the case study on
+> tap. Reduced motion removes the transitions and pins. The old 3D ring is parked; there is
+> no WebGL in the current build. The old pages (`/services`, `/projects`, `/about`,
+> `/work/*`) still render with the existing header.
 >
 > **Composition pass (live GitHub Pages, December 2026):** home nav is Studio / Services
 > / Projects / About us / Contact; Studio goes to `/`, Contact lands `#contact` at 108px.

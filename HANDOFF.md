@@ -38,13 +38,15 @@ The site was last served at `http://127.0.0.1:3000`.
 - The home scenes live in `src/home/scenes/`. The old home components (`Hero.tsx`,
   `StudioIntro.tsx`, `Services.tsx`, `Projects.tsx`, `Approach.tsx`, `Experience.tsx`,
   `Contact.tsx`) are parked and not mounted; they remain for reference.
-- Projects is an editorial three-column index (`src/home/scenes/ProjectsScene.tsx`).
-  Hover/focus reveals that project's image as a vertical slice; activating a column
-  expands it to the full frame with the project's facts, description and a `View project`
-  link. On phones the columns are large stacked panels that open the case study directly.
-  The former 3D ring (`src/home/three/ProjectRoom.tsx`, `ProjectsFallback.tsx`) is parked
-  and not mounted; the Three.js/fiber dependencies stay installed but are absent from the
-  build.
+- Projects is an editorial three-column index (`src/home/scenes/ProjectsScene.tsx`) that
+  fills the whole viewport, edge to edge. Hover/focus reveals that project's image as a
+  vertical slice; activating a column expands it to the **full screen** with the project's
+  facts, description and a `View project` link. While the story is open the home chrome is
+  hidden and scrolling is locked; **Exit**, Escape, or a click on any empty space closes
+  it and returns focus to the column. On phones the columns are full-screen stacked panels
+  that open the case study directly. The former 3D ring (`src/home/three/ProjectRoom.tsx`,
+  `ProjectsFallback.tsx`) is parked and not mounted; the Three.js/fiber dependencies stay
+  installed but are absent from the build.
 - The studio statement scales through the viewer into Services; Services pins one stage
   and wipes the interior scene over the architecture scene; Approach pins four stages;
   Experience is a full-bleed poster and inline Drive player; Contact closes into the
@@ -96,11 +98,12 @@ These are not all obvious from the code, so preserve them:
 - **Header on non-home pages:** fixed and transparent over a page hero, filled once the
   page content scrolls under it. The home's chrome is separate and always present.
 - **Home composition:** full-screen scenes, edge-to-edge imagery, monumental type, and a
-  full-frame editorial project index. Do not turn the scenes back into boxed sections or
+  full-screen editorial project index. Do not turn the scenes back into boxed sections or
   cards.
 - **Projects interaction:** hover/focus reveals a project's image slice; activating a
-  column expands the story inside the frame, and the story's `View project` opens the
-  case study. Keep the 3D ring parked unless the user asks to bring it back.
+  column opens the full-screen story. Exit, Escape, or clicking empty space closes it; the
+  story's `View project` opens the case study. Keep the 3D ring parked unless the user asks
+  to bring it back.
 - **No invented company history, clients, awards, statistics, partnerships, or
   credentials.** Existing archive work is labelled honestly:
   - Al-Rashed — collaboration with DAK
@@ -163,11 +166,14 @@ Lenis, Fontsource Lexend. Three.js + @react-three/fiber are installed only for t
 - `src/home/three/ProjectRoom.tsx` is the parked 3D ring. It is **not imported** by the
   home any more; do not mount it unless the user asks for the 3D direction again. The
   dependencies and files are kept for that possibility.
-- `src/home/scenes/ProjectsScene.tsx` is the current Projects chapter: three editorial
-  columns over clipped full-frame image layers, a hover/focus reveal, and a full-frame
-  story on activation with a `View project` link. The mobile version stacks the columns
-  with their images and opens the case study on tap. Keep the accessible names coming from
-  the visible text (the sr-only action text), not an `aria-label` that reorders it.
+- `src/home/scenes/ProjectsScene.tsx` is the current Projects chapter: a full-screen
+  three-column editorial index over clipped full-frame image layers, a hover/focus
+  reveal, and a full-screen story on activation with a `View project` link. While the
+  story is open the chrome is hidden, scrolling is locked and focus is trapped between
+  Exit and the CTA; Exit, Escape or a click on empty space closes it. The mobile version
+  stacks full-height columns with their images and opens the case study on tap. Keep the
+  accessible names coming from the visible text (the sr-only action text), not an
+  `aria-label` that reorders it.
 - The home chrome is fixed and home-only: wordmark, chapter rail, Index dialog and a
   progress line. The Index is the only navigation on the home; it includes the standalone
   page links. Keep the focus trap, Escape close and `lockScroll` behaviour.

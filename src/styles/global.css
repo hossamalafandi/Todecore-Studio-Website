@@ -261,6 +261,12 @@ p {
   border: 0;
 }
 
+/* The home chrome disappears while a project story fills the screen. */
+body.project-open [data-home-chrome] {
+  visibility: hidden;
+  pointer-events: none;
+}
+
 .skip-link {
   position: fixed;
   top: 0.75rem;

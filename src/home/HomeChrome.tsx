@@ -55,7 +55,7 @@ export function HomeChrome() {
 
   return (
     <>
-      <div className={styles.chrome}>
+      <div className={styles.chrome} data-home-chrome>
         <span className={styles.progress} ref={progressRef} aria-hidden="true" />
 
         <a

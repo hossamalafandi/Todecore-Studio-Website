@@ -1,16 +1,15 @@
 .projects {
   position: relative;
   height: 100svh;
-  min-height: 660px;
-  padding: clamp(5rem, 9vh, 6.5rem) var(--gutter) clamp(1.5rem, 4vh, 2.5rem);
+  min-height: 640px;
+  overflow: hidden;
   background: var(--ink);
 }
 
 .frame {
-  position: relative;
-  height: 100%;
+  position: absolute;
+  inset: 0;
   overflow: hidden;
-  border: 1px solid var(--line);
   background: var(--ink);
 }
 
@@ -64,9 +63,9 @@
 
 .head {
   position: absolute;
-  top: 1.1rem;
-  right: 1.4rem;
-  left: 1.4rem;
+  top: clamp(5rem, 9vh, 6.5rem);
+  right: var(--gutter);
+  left: var(--gutter);
   z-index: 5;
   display: flex;
   align-items: flex-start;
@@ -88,9 +87,9 @@
 
 .lead {
   position: absolute;
-  top: clamp(3.2rem, 7vh, 5rem);
-  right: 1.4rem;
-  left: 1.4rem;
+  top: clamp(8rem, 15vh, 10.5rem);
+  right: var(--gutter);
+  left: var(--gutter);
   z-index: 5;
   display: flex;
   align-items: flex-start;
@@ -145,7 +144,7 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 1.4rem;
+  padding: 0 var(--gutter) clamp(2rem, 5vh, 3rem);
   border-left: 1px solid var(--line);
   color: var(--white);
   text-align: left;
@@ -223,8 +222,14 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 1.4rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem) var(--gutter) clamp(2.5rem, 6vh, 4rem);
   animation: storyIn 800ms var(--ease-out) both;
+  cursor: pointer;
+}
+
+.storyBody,
+.storyTop {
+  cursor: auto;
 }
 
 .story::before {
@@ -257,6 +262,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
+  pointer-events: none;
 }
 
 .storyIndex {
@@ -272,12 +278,21 @@
   align-items: center;
   gap: 0.55rem;
   min-height: 44px;
+  padding: 0.45rem 0.7rem;
+  pointer-events: auto;
+  border: 1px solid rgba(242, 240, 235, 0.38);
+  background: rgba(8, 8, 7, 0.28);
   color: var(--sand);
   font-size: 0.58rem;
   font-weight: 400;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  transition: color var(--dur-fast) var(--ease-out);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
 }
 
 .close svg {
@@ -287,7 +302,9 @@
 
 .close:hover,
 .close:focus-visible {
-  color: var(--white);
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--ink);
 }
 
 .storyBody {
@@ -355,6 +372,18 @@
   transform: translate(2px, -2px);
 }
 
+.storyHint {
+  position: absolute;
+  right: var(--gutter);
+  bottom: clamp(1.25rem, 3vh, 2rem);
+  color: rgba(242, 240, 235, 0.42);
+  font-size: 0.52rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
 @keyframes storyIn {
   from {
     opacity: 0;
@@ -372,11 +401,13 @@
   .projects {
     height: auto;
     min-height: 0;
-    padding: 4.5rem var(--gutter) 3rem;
+    overflow: visible;
   }
 
   .frame {
+    position: relative;
     height: auto;
+    overflow: visible;
   }
 
   .layers,
@@ -385,14 +416,12 @@
   }
 
   .head {
-    position: static;
-    padding: 1.1rem 1.2rem 0;
+    top: clamp(4.75rem, 9vh, 6rem);
   }
 
   .lead {
-    position: static;
+    top: clamp(7.5rem, 14vh, 9.5rem);
     display: block;
-    padding: 1.4rem 1.2rem 2rem;
   }
 
   .title {
@@ -416,12 +445,16 @@
   }
 
   .column {
-    min-height: 64svh;
-    padding: 1.2rem;
+    min-height: 100svh;
+    padding: 0 var(--gutter) clamp(2.5rem, 6vh, 4rem);
     border-top: 1px solid var(--line);
     border-left: 0;
     justify-content: flex-end;
     overflow: hidden;
+  }
+
+  .column:first-child {
+    border-top: 0;
   }
 
   .columnImageWrap {
@@ -441,12 +474,19 @@
   .columnScrim {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      to top,
-      rgba(8, 8, 7, 0.96) 0%,
-      rgba(8, 8, 7, 0.45) 42%,
-      rgba(8, 8, 7, 0.05) 80%
-    );
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(8, 8, 7, 0.88) 0%,
+        rgba(8, 8, 7, 0.3) 32%,
+        rgba(8, 8, 7, 0) 55%
+      ),
+      linear-gradient(
+        to top,
+        rgba(8, 8, 7, 0.96) 0%,
+        rgba(8, 8, 7, 0.45) 42%,
+        rgba(8, 8, 7, 0.05) 80%
+      );
   }
 
   .columnBottom {
