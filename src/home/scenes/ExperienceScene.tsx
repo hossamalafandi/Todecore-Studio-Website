@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import { experience, site } from "../../data/site";
+import { site } from "../../data/site";
 import { experienceVideo } from "../../data/media";
+import { homeExperience } from "../lib/content";
 import { gsap } from "../../lib/motion";
 import { ArrowUpRight, Play } from "../../components/Icons";
 import { ResponsiveImage } from "../../components/ResponsiveImage";
@@ -79,7 +80,7 @@ export function ExperienceScene() {
             </span>
           </span>
         </h2>
-        <p className={styles.description}>{experience.description}</p>
+        <p className={styles.description}>{homeExperience.description}</p>
       </div>
 
       <div className={styles.frame} ref={frameRef}>
@@ -118,7 +119,7 @@ export function ExperienceScene() {
 
       <div className={styles.strip}>
         <ul className={styles.tags}>
-          {experience.tags.map((tag) => (
+          {homeExperience.tags.map((tag) => (
             <li key={tag}>{tag}</li>
           ))}
         </ul>
@@ -131,7 +132,7 @@ export function ExperienceScene() {
             Request a walkthrough
             <ArrowUpRight />
           </a>
-          <p className={styles.note}>{experience.note}</p>
+          <p className={styles.note}>{homeExperience.note}</p>
         </div>
       </div>
     </section>

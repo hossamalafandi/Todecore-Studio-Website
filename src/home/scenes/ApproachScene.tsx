@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
-import { approachStages } from "../../data/site";
+import { homeApproachStages } from "../lib/content";
 import { media } from "../../data/media";
 import { gsap } from "../../lib/motion";
 import { ResponsiveImage } from "../../components/ResponsiveImage";
@@ -132,7 +132,7 @@ export function ApproachScene() {
         </div>
 
         <div className={styles.stages}>
-          {approachStages.map((stage) => (
+          {homeApproachStages.map((stage) => (
             <article className={styles.stage} data-stage key={stage.id}>
               <p className={styles.index}>{stage.index}</p>
               <h2 className={styles.title}>{stage.title}</h2>

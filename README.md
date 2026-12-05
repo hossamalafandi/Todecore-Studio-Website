@@ -102,7 +102,7 @@ src/
     IndexOverlay.tsx      full-screen chapter/page index
     scenes/               Hero, Studio, Services, Projects, Approach, Experience, Contact
     three/ProjectRoom.tsx lazy Three.js project ring
-    lib/                  chapters, media URLs, visibility, WebGL
+    lib/                  chapters, home copy, media URLs, visibility, WebGL
   components/
     SiteHeader.tsx        fixed glass nav + mobile overlay menu (non-home routes)
     Logo.tsx              typographic TODECOR© wordmark
@@ -133,8 +133,7 @@ src/
     image.ts              Imgur URL helper
     site.ts               projects, galleries, capabilities, approach, navigation
     pages.ts              copy for the four standalone pages
-    quote.ts              PARKED quote lines
-  hooks/
+    quote.ts              PARKED quote lines  hooks/
     useSmoothScroll.ts
     useMediaQuery.ts
     usePageTitle.ts

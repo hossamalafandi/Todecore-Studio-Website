@@ -137,7 +137,9 @@ Lenis, Fontsource Lexend. No Three.js/WebGL/UI kit/CSS framework.
 
 - `src/data/media.ts` is the single media source of truth.
 - `src/data/site.ts` holds project/capability/approach/navigation copy and project
-  galleries. `src/data/pages.ts` holds the copy for the four standalone pages.
+  galleries. The home's tighter approach/experience copy is in
+  `src/home/lib/content.ts`. `src/data/pages.ts` holds the copy for the four standalone
+  pages.
 - `src/components/PageMasthead.tsx` and `PageContact.tsx` are the shared opening and
   closing blocks for those pages; each page has its own layout
   (`StudioPage`, `ServicesPage`, `ProjectsPage`, `AboutPage`).

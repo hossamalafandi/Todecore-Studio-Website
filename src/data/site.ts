@@ -186,32 +186,32 @@ export const supportCapabilities = [
 
 export const approachStages: ApproachStage[] = [
   {
-    id: "plan",
+    id: "listen",
     index: "01",
-    title: "Plan",
+    title: "Listen",
     description:
-      "Brief, site and budget are turned into a clear programme: areas, constraints and the approval route, tested before design begins.",
+      "We begin with the site, the brief and the way you actually want to live or work. Constraints are treated as design material, not obstacles to work around.",
   },
   {
-    id: "design",
+    id: "define",
     index: "02",
-    title: "Design",
+    title: "Define",
     description:
-      "Concept, spatial layout and material direction developed in plan and section, with the building envelope and interiors resolved together.",
+      "A clear spatial idea is established in plan, section and material. The concept is tested until it is strong enough to carry every later decision.",
   },
   {
-    id: "visualize",
+    id: "resolve",
     index: "03",
-    title: "Visualize",
+    title: "Resolve",
     description:
-      "Renders, walkthroughs and material studies developed alongside the design, used to test light and atmosphere and approve decisions before they are fixed.",
+      "Design development moves between drawings, models and visualizations. Architecture, interiors and technical coordination are resolved as one system.",
   },
   {
     id: "deliver",
     index: "04",
     title: "Deliver",
     description:
-      "Coordinated drawings, details and specifications for construction, with consultant coordination and site review where the scope requires it.",
+      "Drawings, specifications and presentation material are coordinated for construction. Where the scope calls for it, we remain involved through site execution.",
   },
 ];
 
@@ -219,9 +219,9 @@ export const experience = {
   eyebrow: "05 / TODECORE Experience",
   title: "Walk the building before it exists.",
   description:
-    "A real-time architectural presentation in Unreal Engine: walk the space, test materials and review dimensions before construction begins.",
+    "TODECORE Experience is a real-time architectural presentation environment developed in Unreal Engine. Walk the space, test materials and finishes, and review dimensions with your team before construction begins.",
   tags: ["Real-time", "Unreal Engine", "Interactive"],
-  note: "For selected projects.",
+  note: "An additional capability for selected projects.",
 };
 
 export const navigation = [
