@@ -23,9 +23,35 @@ npm install
 npm run dev
 ```
 
-The site was last served at `http://127.0.0.1:3000`.
+The site was last served as a production preview at `http://localhost:3001` (run
+`npm run build` first, then `npm run preview -- --port 3001`). `npm run dev` serves
+`http://localhost:3000`; the dev server sometimes served stale CSS, so the preview is the
+reliable way to judge visuals.
 
 ## Current state
+
+### Latest (6 Dec 2026 — branch `immersive-home`, commit `66f5b45`)
+
+- The palette is **true black** now: `--ink: #000000`, `--charcoal: #000000`,
+  `--surface: #0a0a0a`, `--glass: rgba(0,0,0,0.58)`, and `#000000` in `index.html`
+  (theme-color and the boot background). The user asked specifically for pitch black.
+- The **hero is unchanged** from the framed-reveal version: masked line entrance, slow
+  parallax, slideshow with ticks. The earlier idea of a scroll zoom into the hero was
+  removed.
+- A private **hero lab** exists at `/hero-lab` (`src/lab/HeroLab.tsx` +
+  `.module.css`, unlinked, no header/footer): three rough one-screen directions with the
+  real images — 01 kinetic type with a pointer-following circular aperture, 02 spatial
+  project gallery, 03 cinematic film. **The user rejected all three.** It is a scratch
+  page; keep or delete it, but do not present it as the new hero. The next hero direction
+  is still undecided, so do not rebuild the hero without agreeing a direction first.
+- The home wordmark was enlarged (`clamp(1.25rem, 1.6vw, 1.5rem)`), and the custom cursor
+  is a light disc with an ink label (the inverse of the Halden reference) with a spring
+  follow, hidden at rest and on touch/reduced motion.
+- The Studio scene is **text only, centred** — the 3D word ring was removed. The dot of
+  the “i” in “in” is an artificial DOM shape that grows with scroll until it fills the
+  screen and hands over to Services. It is currently a white fill.
+- Typecheck, lint and the production build pass on this state. Lighthouse/axe were last
+  run before the true-black change; re-run them at the next milestone.
 
 - The homepage is now an immersive, art-directed presentation rather than a stack of
   sections. It lives on the `immersive-home` branch; the live `main` site still serves the
@@ -54,8 +80,9 @@ The site was last served at `http://127.0.0.1:3000`.
   `Download`, `Email`). It follows the pointer with a soft spring, updates when the page
   scrolls under it, and is disabled on touch and with reduced motion. The native cursor is
   hidden only on desktop, and the cursor is aria-hidden.
-- The studio statement scales through the viewer into Services; Services pins one stage
-  and wipes the interior scene over the architecture scene; Approach pins four stages;
+- The studio statement now hands over to Services with the growing dot of the “i” in
+  “in” (an artificial shape, not a scaled image); Services pins one stage and wipes the
+  interior scene over the architecture scene; Approach pins four stages;
   Experience is a full-width **19:6** poster/inline player (the frame now matches the
   source, so no side bars) with a large **Download the demo** invitation to
   `https://todecore.systeme.io/c825b03e`; Contact closes into the existing oversized footer
@@ -221,12 +248,12 @@ Lenis, Fontsource Lexend. Three.js + @react-three/fiber are installed only for t
 - No CMS, contact form or analytics.
 - Case-study galleries reuse the existing archive imagery; Marine Research Center has
   only two images and AB Residence has four.
-- The Studio scene is now a **3D word ring** (`StudioScene.tsx`): the sentence is split
-  into five words placed around a tilted ring (25° view, shifted right, about 70% of the
-  rim visible), the copy sits to its left, and scrolling spins the ring through the
-  sentence. At the end the ring fades and the white period grows to fill the screen as the
-  handoff to Services. The static statement/copy fallback is used on phones and with
-  reduced motion. Tune the ring radius/word sizes in the browser; it is a first pass.
+- The Studio scene is **text only and centred**, with the copy beneath. The dot of the
+  “i” in “in” is an artificial DOM shape that grows with scroll to fill the screen and
+  hands over to Services. The old 3D word ring is gone; do not reintroduce it unless the
+  user asks.
+- The hero lab at `/hero-lab` is a scratch comparison page; the user rejected all three
+  directions. Do not build on top of it without a new decision from the user.
 - The home is on the `immersive-home` branch; the live site remains the previous design
   until the new home is approved and merged.
 - The parked Three.js room still depends on `three` and `@react-three/fiber`; those
@@ -236,10 +263,10 @@ Lenis, Fontsource Lexend. Three.js + @react-three/fiber are installed only for t
 
 ## Suggested new-session prompt
 
-> Read `README.md`, `design-system/TODECORE.md`, `design-system/ASSETS.md`,
-> `design-system/QA.md`, `design-system/STRUCTURE.md`, and `HANDOFF.md`. Inspect the
-> current TODECORE site. Continue from the existing implementation without rebuilding
-> from scratch. Preserve the remote-media policy, the TODECOR© text logo, the immersive
-> home order (Hero → Studio → Services → editorial Projects → Approach → Experience →
-> Contact), the home-only chrome and the parked quote-intro code in `Opening.tsx` /
-> `Intro.tsx`.
+> Read `HANDOFF.md` first (especially “Latest”), then skim `README.md` and
+> `design-system/TODECORE.md`. We are continuing the TODECORE homepage on the
+> `immersive-home` branch — do not rebuild from scratch and do not merge to `main`.
+> The palette is true black. The hero is still the original framed-reveal version; I
+> rejected the three directions in the private `/hero-lab`, so do not treat them as the
+> new hero. Today I want to work on: **[say what you want to change]**.
+> Before changing anything, tell me in a few lines what you plan to do and wait for my OK.
