@@ -10,6 +10,7 @@ import { ProjectsPage } from "./components/ProjectsPage";
 import { AboutPage } from "./components/AboutPage";
 import { NotFound } from "./components/NotFound";
 import { SiteFooter } from "./components/SiteFooter";
+import { HeroLab } from "./lab/HeroLab";
 import { useSmoothScroll } from "./hooks/useSmoothScroll";
 import { ScrollTrigger } from "./lib/motion";
 
@@ -17,6 +18,7 @@ export default function App() {
   useSmoothScroll();
   const { pathname } = useLocation();
   const onHome = pathname === "/";
+  const isLab = pathname === "/hero-lab";
 
   useEffect(() => {
     const refresh = () => ScrollTrigger.refresh();
@@ -35,11 +37,12 @@ export default function App() {
         Skip to content
       </a>
 
-      {!onHome && <SiteHeader />}
+      {!onHome && !isLab && <SiteHeader />}
       <ScrollManager />
 
       <main id="main" tabIndex={-1}>        <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/hero-lab" element={<HeroLab />} />
           <Route path="/studio" element={<StudioPage />} />
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/projects" element={<ProjectsPage />} />
@@ -49,7 +52,7 @@ export default function App() {
         </Routes>
       </main>
 
-      <SiteFooter />
+      {!isLab && <SiteFooter />}
     </>
   );
 }

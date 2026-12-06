@@ -1,0 +1,570 @@
+.page {
+  min-height: 100svh;
+  background: #000;
+  color: var(--white);
+}
+
+/* ---- Lab chrome --------------------------------------------------------- */
+
+.bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.8rem var(--gutter);
+  border-bottom: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.brand {
+  color: var(--white);
+  font-size: 1.02rem;
+}
+
+.barTitle {
+  color: var(--white);
+  font-size: 0.56rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-left: auto;
+}
+
+.navButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid transparent;
+  color: var(--muted);
+  font-size: 0.56rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.navButton span {
+  color: rgba(242, 240, 235, 0.4);
+  font-size: 0.5rem;
+  letter-spacing: 0.1em;
+}
+
+.navButton:hover,
+.navButton:focus-visible {
+  color: var(--white);
+}
+
+.navActive {
+  border-color: var(--line-strong);
+  background: rgba(242, 240, 235, 0.06);
+  color: var(--white);
+}
+
+.navActive span {
+  color: var(--sand);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--sand);
+  font-size: 0.56rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.back svg {
+  width: 0.65rem;
+  height: 0.65rem;
+}
+
+/* ---- Stage -------------------------------------------------------------- */
+
+.stage {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  background: #000;
+}
+
+.topline {
+  position: absolute;
+  top: calc(64px + 1.5rem);
+  right: var(--gutter);
+  left: var(--gutter);
+  z-index: 5;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  color: var(--muted);
+  font-size: 0.56rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.topline span {
+  margin: 0 0.4rem;
+  color: var(--line-strong);
+}
+
+.caption {
+  color: var(--white);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.caption span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+}
+
+.ticks {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.tick {
+  position: relative;
+  padding: 0.3rem 0;
+  color: var(--muted);
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.tick::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  opacity: 0;
+  transform: scaleX(0.4);
+  transform-origin: left center;
+  transition:
+    opacity var(--dur-mid) var(--ease-out),
+    transform var(--dur-mid) var(--ease-out);
+}
+
+.tick:hover,
+.tick:focus-visible,
+.tickActive {
+  color: var(--white);
+}
+
+.tickActive::after {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- 01 Kinetic type ---------------------------------------------------- */
+
+.typeStage {
+  position: absolute;
+  inset: 0;
+}
+
+.aperture {
+  position: absolute;
+  top: var(--py, 50%);
+  left: var(--px, 50%);
+  z-index: 1;
+  width: clamp(220px, 27vw, 400px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #111;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6);
+  transition:
+    top 0.5s var(--ease-out),
+    left 0.5s var(--ease-out);
+  will-change: top, left;
+}
+
+.apertureImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.82) saturate(0.9) contrast(1.02);
+}
+
+.apertureRing {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(242, 240, 235, 0.55);
+  border-radius: 50%;
+}
+
+.typeTitle {
+  position: absolute;
+  right: var(--gutter);
+  bottom: clamp(4.5rem, 10vh, 7rem);
+  left: var(--gutter);
+  z-index: 2;
+  color: var(--white);
+  font-size: clamp(3.4rem, 11.4vw, 12rem);
+  font-weight: 500;
+  letter-spacing: -0.062em;
+  line-height: 0.83;
+  pointer-events: none;
+}
+
+.typeLine {
+  display: block;
+  transition: transform 0.35s var(--ease-out);
+  will-change: transform;
+}
+
+.typeLine:first-child {
+  transform: translate3d(
+    calc(var(--mx, 0) * 14px),
+    calc(var(--my, 0) * 8px),
+    0
+  );
+}
+
+.typeLine:last-child {
+  transform: translate3d(
+    calc(var(--mx, 0) * -22px),
+    calc(var(--my, 0) * -12px),
+    0
+  );
+}
+
+.typeBottom {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 3.4rem;
+  left: var(--gutter);
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* ---- 02 Spatial gallery ------------------------------------------------- */
+
+.spatialStage {
+  position: absolute;
+  inset: 0;
+  perspective: 1400px;
+}
+
+.spatialGroup {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateY(calc(var(--mx, 0) * 4deg))
+    rotateX(calc(var(--my, 0) * -3deg));
+  transition: transform 0.4s var(--ease-out);
+  will-change: transform;
+}
+
+.plane {
+  position: absolute;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: #111;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.5);
+  transition: transform 0.4s var(--ease-out);
+  will-change: transform;
+}
+
+.planeImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.78) saturate(0.9) contrast(1.02);
+}
+
+.plane figcaption {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: var(--white);
+  font-size: 0.6rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.plane figcaption span:last-child {
+  color: var(--sand);
+  font-size: 0.5rem;
+  text-align: right;
+}
+
+.plane0 {
+  top: 20%;
+  left: 6%;
+  z-index: 2;
+  width: 34vw;
+  height: 46vh;
+  transform: rotate(-4deg)
+    translate3d(
+      calc(var(--mx, 0) * 18px),
+      calc(var(--my, 0) * 12px),
+      0
+    );
+}
+
+.plane1 {
+  top: 12%;
+  right: 7%;
+  z-index: 3;
+  width: 31vw;
+  height: 40vh;
+  transform: rotate(3deg)
+    translate3d(
+      calc(var(--mx, 0) * -28px),
+      calc(var(--my, 0) * -16px),
+      0
+    );
+}
+
+.plane2 {
+  bottom: 7%;
+  left: 38%;
+  z-index: 1;
+  width: 26vw;
+  height: 42vh;
+  transform: rotate(2deg)
+    translate3d(
+      calc(var(--mx, 0) * 34px),
+      calc(var(--my, 0) * 20px),
+      0
+    );
+}
+
+.spatialTitle {
+  position: absolute;
+  bottom: clamp(4rem, 8vh, 6rem);
+  left: var(--gutter);
+  z-index: 5;
+  color: var(--white);
+  font-size: clamp(3.4rem, 9.5vw, 10rem);
+  font-weight: 500;
+  letter-spacing: -0.062em;
+  line-height: 0.83;
+}
+
+.spatialBottom {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 3.4rem;
+  left: var(--gutter);
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--muted);
+  font-size: 0.55rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ---- 03 Cinematic film -------------------------------------------------- */
+
+.filmStage {
+  position: absolute;
+  inset: 0;
+  background: #000;
+}
+
+.filmMedia {
+  position: absolute;
+  inset: 0;
+}
+
+.filmSlide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.6s var(--ease-in-out);
+}
+
+.filmActive {
+  opacity: 1;
+}
+
+.filmImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.7) saturate(0.9) contrast(1.03);
+}
+
+.filmActive .filmImage {
+  animation: kenburns 9s var(--ease-out) forwards;
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+
+.filmScrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.9) 0%,
+      rgba(0, 0, 0, 0.35) 38%,
+      rgba(0, 0, 0, 0) 68%
+    ),
+    linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.4) 0%,
+      rgba(0, 0, 0, 0) 55%
+    );
+}
+
+.filmContent {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 3.4rem;
+  left: var(--gutter);
+  z-index: 5;
+}
+
+.filmTitle {
+  color: var(--white);
+  font-size: clamp(3.4rem, 11vw, 12rem);
+  font-weight: 500;
+  letter-spacing: -0.062em;
+  line-height: 0.83;
+}
+
+.filmBottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+/* ---- Note --------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .bar {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.7rem var(--gutter);
+  }
+
+  .barTitle {
+    display: none;
+  }
+
+  .nav {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    overflow-x: auto;
+  }
+
+  .back {
+    margin-left: auto;
+  }
+
+  .topline {
+    top: calc(118px + 0.75rem);
+  }
+
+  .aperture {
+    width: 52vw;
+  }
+
+  .typeTitle,
+  .filmTitle {
+    font-size: clamp(2.7rem, 13vw, 4.8rem);
+  }
+
+  .typeTitle {
+    bottom: 9rem;
+  }
+
+  .spatialTitle {
+    font-size: clamp(2.8rem, 13vw, 4.6rem);
+    bottom: 6.5rem;
+  }
+
+  .plane0 {
+    top: 18%;
+    left: 4%;
+    width: 54vw;
+    height: 28vh;
+  }
+
+  .plane1 {
+    top: 12%;
+    right: 5%;
+    width: 44vw;
+    height: 24vh;
+  }
+
+  .plane2 {
+    bottom: 27%;
+    left: 26%;
+    width: 44vw;
+    height: 28vh;
+  }
+
+  .typeBottom,
+  .spatialBottom,
+  .filmContent {
+    bottom: 1.6rem;
+  }
+
+  .typeBottom,
+  .spatialBottom,
+  .filmBottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+}
